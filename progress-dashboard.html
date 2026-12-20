@@ -937,6 +937,7 @@ Float f1 = 127F, f2 = 127F; // assertNotSame(f1, f2) -> true (Float'ta cache yok
         body.appendChild(header.nextSibling);
       }
       card.appendChild(body);
+      card.classList.add('collapsed');
 
       header.addEventListener('click', () => {
         card.classList.toggle('collapsed');
