@@ -369,6 +369,28 @@
       margin: 10px 0;
     }
 
+    .instructor-note {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      margin: 12px 0;
+    }
+
+    .instructor-note-title {
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    .instructor-note p {
+      margin: 6px 0;
+    }
+
     pre {
       background: var(--code-bg);
       border: 1px solid var(--border);
@@ -489,7 +511,7 @@
     <section class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Tamamlanan Konu</div>
-        <div class="stat-value" id="stat-done">6</div>
+        <div class="stat-value" id="stat-done">7</div>
         <div class="stat-note">Commit edilip push'landı</div>
       </div>
       <div class="stat-card">
@@ -499,7 +521,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Test Dosyaları</div>
-        <div class="stat-value">6</div>
+        <div class="stat-value">7</div>
         <div class="stat-note">src/test/java/org/csystem/...</div>
       </div>
       <div class="stat-card">
@@ -537,6 +559,7 @@
             <div class="meta-row">
               <span class="meta-tag">PrecisionTest.java</span>
               <span class="meta-tag">commit: b783f0d</span>
+              <span class="meta-tag">🎥 6.HAFTA - 011-16-09-2025 • 00:28:16 - 00:31:23</span>
               <span>30 Kas 2026</span>
             </div>
             <p>
@@ -547,6 +570,20 @@
               <strong>Altın Kural:</strong> Finansal ve hassas hesaplamalarda <code>double</code> kullanma.
               <code>BigDecimal</code> kullanırken de <code>new BigDecimal(0.1)</code> yerine mutlaka
               <code>new BigDecimal("0.1")</code> (String kurucusu) veya <code>BigDecimal.valueOf(0.1)</code> kullan.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 6. Hafta)</div>
+              <p>“<code>IEEE 754</code> formatında yuvarlama hataları (rounding errors) söz konusu olabilmektedir.
+                <code>BigDecimal</code> sınıfı ile gerçek sayı işlemlerine ilişkin yuvarlamaların (rounding) nasıl
+                yapılacağı belirlenebilir; bu anlamda yuvarlama yapılmaması da belirlenebilir.”</p>
+              <p>“Bu sınıflar (<code>BigDecimal</code> ve <code>BigInteger</code>) ile yapılan işlemler çok fazla makine
+                komutu gerektirdiğinden <strong>maliyetli</strong> oldukları unutulmamalıdır. Gerekmediği halde
+                kullanılması gibi durumlara dikkat edilmelidir. Her ikisi de <code>immutable</code> sınıflardır.”</p>
+              <p>“<code>BigDecimal</code> sınıfının <code>String</code> parametreli ctor'u ile alınan yazı içsel olarak
+                sayı biçiminde ele alınır. Alınan yazı sayıya çevrilemeyecek bir formattaysa exception oluşur. Eşitlik
+                karşılaştırması <code>equals</code> metodu ile belirlenen yuvarlama yöntemine göre yapılır;
+                <code>double</code> karşılaştırmasında ise <code>Math.abs(c - d) &lt; delta</code> yaklaşımı veya JUnit
+                <code>assertEquals</code> delta overload'ları kullanılır.”</p>
             </div>
             <pre>BigDecimal a = new BigDecimal("0.1");
 BigDecimal b = new BigDecimal("0.2");
@@ -561,6 +598,7 @@ assertEquals(new BigDecimal("0.3"), a.add(b));</pre>
             <div class="meta-row">
               <span class="meta-tag">VarargsOverloadTest.java</span>
               <span class="meta-tag">commit: 5084b7d</span>
+              <span class="meta-tag">🎥 12.HAFTA - 021-06-11-1025 • 00:32:26 | 14.HAFTA - 024 • 00:03:49</span>
               <span>01 Ara 2026</span>
             </div>
             <p>
@@ -572,6 +610,19 @@ assertEquals(new BigDecimal("0.3"), a.add(b));</pre>
               (<code>int -&gt; long</code>) &gt; <strong>2) Boxing / Unboxing</strong> (<code>int -&gt; Integer</code>)
               &gt; <strong>3) Varargs</strong> (<code>int...</code>). Bu yüzden <code>foo(10)</code> çağrısı
               <code>foo(int...)</code> yerine <code>foo(long)</code> metodunu seçer.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 12.-14. Hafta)</div>
+              <p>“Değişken sayıda argüman alan metotlara Java dünyasında <strong>variable length arguments
+                  method</strong> ya da kısaca <strong>varargs</strong> method denir. Metot yazılırken
+                <code>... (ellipsis)</code> atomu kullanıldığından bazı kaynaklarda <strong>ellipsis parametreli
+                  metotlar</strong> da denilmektedir.”</p>
+              <p>“Ellipsis parametresi metot bildirimi açısından arka planda aslında bir <strong>dizi
+                  referansıdır</strong> (<code>int... ints</code>). Ellipsis parametresi metodun <strong>son
+                  parametresi</strong> olmalıdır; bu durumda bir metodun birden fazla ellipsis parametresi olamaz.”</p>
+              <p>“Aşırı yükleme (overloading) durumunda derleyici JLS kuralları gereği tekil parametreli ve genişletme
+                (widening) yapılabilen metotları her zaman varargs'tan önce değerlendirir; varargs geriye dönük
+                uyumluluk için en son aşamadır.”</p>
             </div>
             <pre>foo(10); // foo(long) varsa -> "long"
 bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
@@ -585,6 +636,7 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             <div class="meta-row">
               <span class="meta-tag">TimeMeasurementTest.java</span>
               <span class="meta-tag">commit: 32d389c</span>
+              <span class="meta-tag">🎥 3.HAFTA - 006-28-08-2025 • 02:13:31 | 4.HAFTA - 007 • 00:00:07</span>
               <span>01 Ara 2026</span>
             </div>
             <p>
@@ -597,6 +649,18 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
               gidebilir. Performans ölçümünde daima <code>System.nanoTime()</code> ve
               <code>TimeUnit.NANOSECONDS.toMillis(...)</code> kullan.
             </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 3.-4. Hafta)</div>
+              <p>“Bazen program içerisinde bir kod parçasının (code snippet) ne kadar sürede tamamlandığının ölçülmesi
+                gerekebilir. Takvim zamanı (calendar time) çok hassas işlemlerde kullanılamaz. Bu durumda daha hassas
+                ölçümler yapabilen değerler kullanılmalıdır.”</p>
+              <p>“<code>System.currentTimeMillis()</code> metodu <code>01.01.1970 00:00:00 UTC</code> (epoch time)
+                zamanından çağrıldığı ana kadar geçen milisaniye sayısına geri döner. <code>System.nanoTime()</code> ise
+                <code>currentTimeMillis</code> metodundan görece daha hassas olacak şekilde nano-saniye mertebesinde
+                bilgi döndürür; hassas ölçümlerde bu metodun kullanılması tavsiye edilir.”</p>
+              <p>“Ayrıca pratikte <code>Google Guava</code> ve <code>Apache Commons</code> kütüphanelerindeki
+                <code>StopWatch</code> sınıfları da bu iş için tasarlanmıştır.”</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -607,6 +671,7 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             <div class="meta-row">
               <span class="meta-tag">StringPoolTest.java</span>
               <span class="meta-tag">commit: 51bfadc</span>
+              <span class="meta-tag">🎥 45.HAFTA - 073-16-07-2026 • 00:18:05 (Equals)</span>
               <span>02 Ara 2026</span>
             </div>
             <p>
@@ -616,6 +681,15 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             <div class="golden-rule">
               <strong>Altın Kural:</strong> <code>==</code> (<code>assertSame</code>) referans/adres eşitliğine,
               <code>.equals()</code> (<code>assertEquals</code>) ise karakter içerik eşitliğine bakar.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (String &amp; Referans Karşılaştırma)</div>
+              <p>“Java'da referans türleri üzerinde <code>==</code> operatörü iki referansın <strong>aynı nesneyi (aynı
+                  bellek adresini)</strong> gösterip göstermediğini test eder. Nesnelerin içerik eşitliğini kontrol
+                etmek için <code>equals</code> metodu kullanılmalıdır.”</p>
+              <p>“Çift tırnakla yazılan literal String ifadeleri derleme/yükleme aşamasında <strong>String Pool</strong>
+                içinde tutulur ve aynı metin tekrar kullanıldığında yeni nesne açılmaz. Ancak
+                <code>new String(...)</code> çağrısı her zaman Heap üzerinde yeni bir nesne oluşturur.”</p>
             </div>
           </article>
 
@@ -627,6 +701,8 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             <div class="meta-row">
               <span class="meta-tag">StringPerformanceTest.java</span>
               <span class="meta-tag">commit: 75b9cb2</span>
+              <span class="meta-tag">🎥 8.HAFTA - 014-02-10-2025 • 00:24:06 | 12.HAFTA - 021 • 00:16:16
+                (Immutable)</span>
               <span>02 Ara 2026</span>
             </div>
             <p>
@@ -638,6 +714,16 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
               <strong>Altın Kural:</strong> Döngü içinde dinamik metin birleştirirken <code>+</code> yerine daima
               <code>StringBuilder</code> (tek thread) veya <code>StringBuffer</code> (thread-safe gerekiyorsa) kullan.
             </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Immutability &amp; Performans — 8. &amp; 12.
+                Hafta)</div>
+              <p>“<code>String</code> sınıfı <strong>immutable</strong> (değiştirilemez) bir sınıftır. Bir String
+                nesnesi oluşturulduktan sonra içindeki karakter dizisi değiştirilemez; yapılan her değişiklik veya
+                ekleme işlemi bellekte yeni bir nesne üretilmesine yol açar.”</p>
+              <p>“Bu yüzden döngü içinde binlerce kez <code>+=</code> ile String birleştirmek ciddi bellek ve GC
+                (Garbage Collector) maliyeti oluşturur. Değiştirilebilir (mutable) tampon kullanan
+                <code>StringBuilder</code> ile aynı işlem çok daha hızlı ve az bellek harcayarak tamamlanır.”</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -647,6 +733,8 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             </div>
             <div class="meta-row">
               <span class="meta-tag">PassByValueTest.java</span>
+              <span class="meta-tag">commit: 098cb95</span>
+              <span class="meta-tag">🎥 Java Temelleri — Referans &amp; Değer Aktarımı</span>
               <span>20 Ara 2026</span>
             </div>
             <p>
@@ -656,13 +744,56 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
             </p>
             <div class="golden-rule">
               <strong>Mentor Notu:</strong> <code>assertEquals(a, 10)</code> yerine JUnit standardı gereği
-              <code>assertEquals(10, a)</code> (önce beklenen, sonra gerçekleşen) yazılmalı ve dosya commit edilmeli.
+              <code>assertEquals(10, a)</code> (önce beklenen, sonra gerçekleşen) yazıldı ve commit edildi.
             </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Parametre Aktarımı &amp; Referans Mantığı)
+              </div>
+              <p>“Java'da metotlara argüman aktarımı her zaman <strong>Pass-by-Value (Call-by-Value)</strong> ile
+                yapılır; Java'da C++'taki gibi <em>call-by-reference</em> yoktur.”</p>
+              <p>“Bir metoda nesne gönderdiğinizde aslında nesnenin kendisi değil, o nesneyi gösteren <strong>referansın
+                  bir kopyası</strong> aktarılır. Bu kopya üzerinden nesnenin durumunu değiştiren metotlar
+                (<code>sb1.append("!")</code>) dışarıdaki nesneyi etkiler; ancak parametrenin kendisine yeni bir adres
+                atamak (<code>sb2 = new StringBuilder("yeni")</code>) sadece metot içindeki yerel kopyayı değiştirir,
+                çağıran taraftaki referansa dokunmaz.”</p>
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">7. Wrapper Sınıflar &amp; IntegerCache (-128..127)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">IntegerCacheTest.java</span>
+              <span class="meta-tag">🎥 12.HAFTA - 020-04-11-2025 • 01:39:22 - 01:41:04 (Sarmalayan Sınıflar)</span>
+              <span>20 Ara 2026</span>
+            </div>
+            <p>
+              Autoboxing sırasında <code>Integer.valueOf(int)</code> ve <code>Long.valueOf(long)</code> metotları
+              <code>-128</code> ile <code>127</code> aralığındaki değerler için önbellekteki (cache) aynı nesne
+              referansını döndürür. <code>128</code> ve üzeri değerlerde ise her seferinde yeni nesne üretilir.
+              <code>Float</code> ve <code>Double</code> sınıflarında ise wrapper cache yoktur.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Wrapper sınıfları (<code>Integer</code>, <code>Long</code>,
+              <code>Short</code>, <code>Byte</code>, <code>Float</code>, <code>Double</code>) karşılaştırırken
+              <strong>ASLA <code>==</code> kullanma</strong>; içerik karşılaştırması için daima
+              <strong><code>.equals()</code></strong> kullan.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Sarmalayan Sınıflar &amp; Autoboxing — 12. Hafta)</div>
+              <p>“Java'da temel (primitive) türlerin her birinin karşılığı olan <strong>sarmalayan sınıflar (wrapper classes)</strong> vardır ve bunların hepsi <code>immutable</code> sınıflardır.”</p>
+              <p>“Autoboxing mekanizması arka planda <code>new Integer(...)</code> yerine <code>Integer.valueOf(...)</code> fabrika metodunu çağırır. <code>Integer</code> ve <code>Long</code> gibi tam sayı sarmalayıcıları <code>-128..127</code> aralığını önbelleğe alır; ancak bu aralık dışına çıkıldığında yeni nesne yaratıldığı için <code>==</code> operatörü <code>false</code> verir. Bu yüzden referans türlerinde değer eşitliği için her zaman <code>equals</code> kullanılmalıdır.”</p>
+            </div>
+            <pre>Integer a = 127, b = 127; // assertSame(a, b) -> true
+Integer x = 128, y = 128; // assertNotSame(x, y) -> true, assertEquals(x, y) -> true
+Float f1 = 127F, f2 = 127F; // assertNotSame(f1, f2) -> true (Float'ta cache yok)</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">7. Sıradaki Modüller: Date/Time API, Generics &amp; Collections</h3>
+              <h3 class="topic-title">8. Sıradaki Modüller: Date/Time API, Generics &amp; Collections</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -682,7 +813,19 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
         <div class="panel">
           <h2 class="section-title">🔀 Son Git Commit'leri</h2>
           <div class="commit-item">
-            <div class="commit-hash">75b9cb2 (HEAD, origin)</div>
+            <div class="commit-hash">bd301c3 (origin)</div>
+            <div class="commit-msg">docs: add interactive progress dashboard with light/dark mode</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">dd1e6dd</div>
+            <div class="commit-msg">chore: upgrade project to Java 25 and Lombok 1.18.48</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">098cb95</div>
+            <div class="commit-msg">test: verify Java pass-by-value semantics for primitives and references</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">75b9cb2</div>
             <div class="commit-msg">test: benchmark String concatenation vs StringBuilder using nanoTime</div>
           </div>
           <div class="commit-item">
@@ -800,36 +943,36 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
       });
     });
 
-      document.getElementById('expandAllBtn').addEventListener('click', () => {
-        topicCards.forEach(card => card.classList.remove('collapsed'));
-      });
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      topicCards.forEach(card => card.classList.remove('collapsed'));
+    });
 
-      document.getElementById('collapseAllBtn').addEventListener('click', () => {
-        topicCards.forEach(card => card.classList.add('collapsed'));
-      });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      topicCards.forEach(card => card.classList.add('collapsed'));
+    });
 
-      // Gece / Gündüz Modu (Theme Toggle)
-      const THEME_KEY = 'java-core-mastery-theme-v1';
-      const themeToggle = document.getElementById('themeToggle');
+    // Gece / Gündüz Modu (Theme Toggle)
+    const THEME_KEY = 'java-core-mastery-theme-v1';
+    const themeToggle = document.getElementById('themeToggle');
 
-      function applyTheme(theme) {
-        if (theme === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          themeToggle.textContent = '🌙 Gece Modu';
-        } else {
-          document.documentElement.removeAttribute('data-theme');
-          themeToggle.textContent = '☀️ Gündüz Modu';
-        }
-        localStorage.setItem(THEME_KEY, theme);
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeToggle.textContent = '🌙 Gece Modu';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.textContent = '☀️ Gündüz Modu';
       }
+      localStorage.setItem(THEME_KEY, theme);
+    }
 
-      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-      applyTheme(savedTheme);
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    applyTheme(savedTheme);
 
-      themeToggle.addEventListener('click', () => {
-        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        applyTheme(isLight ? 'dark' : 'light');
-      });
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      applyTheme(isLight ? 'dark' : 'light');
+    });
   </script>
 </body>
 
