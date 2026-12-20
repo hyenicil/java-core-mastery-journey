@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Core Mastery Journey — Canlı İlerleme & Ders Notları</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #192240;
+      --border: #28345d;
+      --text: #e8ecf8;
+      --muted: #9aa7c7;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --slate: #64748b;
+      --slate-soft: rgba(100, 116, 139, 0.18);
+      --code-bg: #090d1a;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --bg-gradient: radial-gradient(circle at top right, #182147 0%, var(--bg) 52%);
+      --code-text: #dbeafe;
+      --tag-text: #c7d2fe;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --border: #d8e0f0;
+      --text: #151c32;
+      --muted: #52607d;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --slate: #64748b;
+      --slate-soft: rgba(100, 116, 139, 0.12);
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --bg-gradient: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 55%);
+      --code-text: #1e293b;
+      --tag-text: #3730a3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .title-wrap h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: var(--tag-text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .stat-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-card:hover {
+      border-color: #3f518f;
+    }
+
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .topic-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chevron {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .topic-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .topic-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .topic-card.collapsed .topic-body {
+      display: none;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 650;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-done {
+      background: var(--green-soft);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-wip {
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-next {
+      background: var(--slate-soft);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .meta-tag {
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      color: var(--tag-text);
+    }
+
+    .golden-rule {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      margin: 10px 0 0;
+      color: var(--code-text);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .commit-item {
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .commit-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .commit-hash {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      color: #818cf8;
+    }
+
+    .commit-msg {
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    textarea.notebook {
+      width: 100%;
+      min-height: 150px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea.notebook:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: #4ade80;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="title-wrap">
+        <h1>☕ Java Core Mastery Journey</h1>
+        <p class="subtitle">C ve Sistem Programcıları Derneği • Eğitmen: Oğuz Karan • Canlı İlerleme &amp; Ders Notu
+          Paneli</p>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button">☀️ Gündüz Modu</button>
+        <div class="branch-pill">
+          <span class="dot"></span>
+          <span>branch: feature/01-type-inference-and-numbers</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tamamlanan Konu</div>
+        <div class="stat-value" id="stat-done">6</div>
+        <div class="stat-note">Commit edilip push'landı</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Üzerinde Çalışılan</div>
+        <div class="stat-value" id="stat-wip">0</div>
+        <div class="stat-note">Yeni konu bekleniyor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Dosyaları</div>
+        <div class="stat-value">6</div>
+        <div class="stat-note">src/test/java/org/csystem/...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ders Transkripti</div>
+        <div class="stat-value">138</div>
+        <div class="stat-note">transcripts/ klasöründe hazır</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput"
+          placeholder="Konu, sınıf adı veya altın kural ara (ör. BigDecimal, nanoTime, String)..." />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="done">Tamamlandı</button>
+        <button class="filter-btn" data-filter="wip">Devam Ediyor</button>
+        <button class="filter-btn" data-filter="next">Sıradaki</button>
+        <button class="filter-btn" id="expandAllBtn" type="button">Tümünü Aç</button>
+        <button class="filter-btn" id="collapseAllBtn" type="button">Tümünü Kapat</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <main>
+        <h2 class="section-title">📚 İşlenen Konular &amp; Detaylı Ders Notları</h2>
+        <div class="topics-list" id="topicsList">
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">1. IEEE 754 Kayan Nokta Hassasiyeti &amp; BigDecimal</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">PrecisionTest.java</span>
+              <span class="meta-tag">commit: b783f0d</span>
+              <span>30 Kas 2026</span>
+            </div>
+            <p>
+              <code>double</code> ve <code>float</code> tipleri ikilik (binary) tabanda saklandığı için
+              <code>0.1 + 0.2</code> işlemi tam olarak <code>0.3</code> vermez (<code>0.30000000000000004</code>).
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Finansal ve hassas hesaplamalarda <code>double</code> kullanma.
+              <code>BigDecimal</code> kullanırken de <code>new BigDecimal(0.1)</code> yerine mutlaka
+              <code>new BigDecimal("0.1")</code> (String kurucusu) veya <code>BigDecimal.valueOf(0.1)</code> kullan.
+            </div>
+            <pre>BigDecimal a = new BigDecimal("0.1");
+BigDecimal b = new BigDecimal("0.2");
+assertEquals(new BigDecimal("0.3"), a.add(b));</pre>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">2. Varargs (...) &amp; Overload Çözümleme Hiyerarşisi</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">VarargsOverloadTest.java</span>
+              <span class="meta-tag">commit: 5084b7d</span>
+              <span>01 Ara 2026</span>
+            </div>
+            <p>
+              Java derleyicisi (JLS §15.12.2) aşırı yüklenmiş metotları 3 aşamada seçer. İlk aşamada eşleşme bulunursa
+              sonraki aşamalara geçmez.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Öncelik sırası: <strong>1) Exact / Widening</strong>
+              (<code>int -&gt; long</code>) &gt; <strong>2) Boxing / Unboxing</strong> (<code>int -&gt; Integer</code>)
+              &gt; <strong>3) Varargs</strong> (<code>int...</code>). Bu yüzden <code>foo(10)</code> çağrısı
+              <code>foo(int...)</code> yerine <code>foo(long)</code> metodunu seçer.
+            </div>
+            <pre>foo(10); // foo(long) varsa -> "long"
+bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">3. Monotonik Zaman Ölçümü (System.nanoTime)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">TimeMeasurementTest.java</span>
+              <span class="meta-tag">commit: 32d389c</span>
+              <span>01 Ara 2026</span>
+            </div>
+            <p>
+              Kod çalışma süresi (benchmarking) ölçülürken sistem saatine (NTP, saat dilimi değişiklikleri) bağlı olan
+              <code>System.currentTimeMillis()</code> yerine monotonik ve nanosaniye çözünürlüklü
+              <code>System.nanoTime()</code> kullanılır.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> <code>currentTimeMillis()</code> "duvar saati" (wall-clock) içindir, geri
+              gidebilir. Performans ölçümünde daima <code>System.nanoTime()</code> ve
+              <code>TimeUnit.NANOSECONDS.toMillis(...)</code> kullan.
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">4. String Pool &amp; Referans vs İçerik Eşitliği</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">StringPoolTest.java</span>
+              <span class="meta-tag">commit: 51bfadc</span>
+              <span>02 Ara 2026</span>
+            </div>
+            <p>
+              Literal olarak tanımlanan aynı String'ler (<code>"java"</code>) String Pool'da tek bir nesneyi paylaşır.
+              <code>new String("java")</code> ise Heap üzerinde her seferinde yeni bir nesne oluşturur.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> <code>==</code> (<code>assertSame</code>) referans/adres eşitliğine,
+              <code>.equals()</code> (<code>assertEquals</code>) ise karakter içerik eşitliğine bakar.
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">5. String Birleştirme Performansı (String vs StringBuilder)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">StringPerformanceTest.java</span>
+              <span class="meta-tag">commit: 75b9cb2</span>
+              <span>02 Ara 2026</span>
+            </div>
+            <p>
+              <code>String</code> immutable (değiştirilemez) olduğu için döngü içinde <code>s += "a"</code> yapmak her
+              adımda yeni bir <code>String</code> nesnesi üretir ve maliyeti büyütür. <code>StringBuilder</code> ise
+              mevcut tampon (buffer) üzerinde çalışır.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Döngü içinde dinamik metin birleştirirken <code>+</code> yerine daima
+              <code>StringBuilder</code> (tek thread) veya <code>StringBuffer</code> (thread-safe gerekiyorsa) kullan.
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">6. Pass-by-Value &amp; Referans Kopyalama</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">PassByValueTest.java</span>
+              <span>20 Ara 2026</span>
+            </div>
+            <p>
+              Java'da tüm parametre aktarımları <strong>Pass-by-Value</strong>'dur. Nesne referansları aktarılırken
+              adresin bir kopyası metoda geçer. Bu yüzden metot içinde <code>sb1.append("!")</code> dışarıdaki nesneyi
+              değiştirir, ama <code>sb2 = new StringBuilder("yeni")</code> sadece yerel kopyayı yeniden bağlar.
+            </p>
+            <div class="golden-rule">
+              <strong>Mentor Notu:</strong> <code>assertEquals(a, 10)</code> yerine JUnit standardı gereği
+              <code>assertEquals(10, a)</code> (önce beklenen, sonra gerçekleşen) yazılmalı ve dosya commit edilmeli.
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">7. Sıradaki Modüller: Date/Time API, Generics &amp; Collections</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">feature/02-datetime-and-collections</span>
+            </div>
+            <p>
+              <code>PassByValueTest</code> commit edilip <code>feature/01</code> tamamlandıktan sonra
+              <code>java.time</code> (<code>LocalDateTime</code>, <code>ZonedDateTime</code>, <code>Instant</code>),
+              Exception hiyerarşisi ve Collections/Generics konularına geçilecek.
+            </p>
+          </article>
+
+        </div>
+      </main>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2 class="section-title">🔀 Son Git Commit'leri</h2>
+          <div class="commit-item">
+            <div class="commit-hash">75b9cb2 (HEAD, origin)</div>
+            <div class="commit-msg">test: benchmark String concatenation vs StringBuilder using nanoTime</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">51bfadc</div>
+            <div class="commit-msg">test: verify String pool reference vs content equality</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">32d389c</div>
+            <div class="commit-msg">test: verify monotonic and sub-millisecond timing with System.nanoTime</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">5084b7d</div>
+            <div class="commit-msg">test: verify compiler overload resolution rules for varargs and widening</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">b783f0d</div>
+            <div class="commit-msg">test: demonstrate ieee754 precision issue and bigdecimal fix</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title">📝 Kişisel Defter Notlarım (Canlı)</h2>
+          <p class="subtitle" style="margin-bottom:10px;">Buraya yazdığın notlar tarayıcında otomatik saklanır
+            (<code>localStorage</code>).</p>
+          <textarea id="personalNotes" class="notebook"
+            placeholder="Bugün öğrendiklerim, takıldığım sorular, Oğuz Hoca'dan kritik hatırlatmalar..."></textarea>
+          <div class="btn-row">
+            <button class="btn" id="saveNotesBtn">Notu Kaydet</button>
+            <button class="btn secondary" id="exportNotesBtn">Markdown İndir</button>
+          </div>
+          <div class="save-status" id="saveStatus"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+    const topicCards = document.querySelectorAll('.topic-card');
+    let activeFilter = 'all';
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      topicCards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const text = card.innerText.toLowerCase();
+        const matchesFilter = activeFilter === 'all' || status === activeFilter;
+        const matchesSearch = !q || text.includes(q);
+        card.classList.toggle('hidden', !(matchesFilter && matchesSearch));
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+
+    // Kişisel not defteri (localStorage)
+    const STORAGE_KEY = 'java-core-mastery-notes-v1';
+    const notesArea = document.getElementById('personalNotes');
+    const saveStatus = document.getElementById('saveStatus');
+
+    notesArea.value = localStorage.getItem(STORAGE_KEY) || '';
+
+    function saveNotes() {
+      localStorage.setItem(STORAGE_KEY, notesArea.value);
+      saveStatus.textContent = '✓ Tarayıcıya kaydedildi (' + new Date().toLocaleTimeString('tr-TR') + ')';
+    }
+
+    document.getElementById('saveNotesBtn').addEventListener('click', saveNotes);
+    notesArea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, notesArea.value);
+      saveStatus.textContent = '✓ Otomatik kaydedildi';
+    });
+
+    document.getElementById('exportNotesBtn').addEventListener('click', () => {
+      const blob = new Blob([notesArea.value || '# Java Core Mastery Notlarım\n'], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'java-core-notlarim.md';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Açılır / Kapanır Kartlar (Collapsible)
+    topicCards.forEach(card => {
+      const header = card.querySelector('.topic-header');
+      const badge = header.querySelector('.badge');
+
+      const rightWrap = document.createElement('div');
+      rightWrap.className = 'topic-header-right';
+      const chevron = document.createElement('span');
+      chevron.className = 'chevron';
+      chevron.textContent = '▼';
+      rightWrap.appendChild(badge);
+      rightWrap.appendChild(chevron);
+      header.appendChild(rightWrap);
+
+      const body = document.createElement('div');
+      body.className = 'topic-body';
+      while (header.nextSibling) {
+        body.appendChild(header.nextSibling);
+      }
+      card.appendChild(body);
+
+      header.addEventListener('click', () => {
+        card.classList.toggle('collapsed');
+      });
+    });
+
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        topicCards.forEach(card => card.classList.remove('collapsed'));
+      });
+
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        topicCards.forEach(card => card.classList.add('collapsed'));
+      });
+
+      // Gece / Gündüz Modu (Theme Toggle)
+      const THEME_KEY = 'java-core-mastery-theme-v1';
+      const themeToggle = document.getElementById('themeToggle');
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          themeToggle.textContent = '🌙 Gece Modu';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeToggle.textContent = '☀️ Gündüz Modu';
+        }
+        localStorage.setItem(THEME_KEY, theme);
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        applyTheme(isLight ? 'dark' : 'light');
+      });
+  </script>
+</body>
+
+</html>
