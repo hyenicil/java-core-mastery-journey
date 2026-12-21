@@ -503,7 +503,7 @@
         <button class="theme-toggle" id="themeToggle" type="button">☀️ Gündüz Modu</button>
         <div class="branch-pill">
           <span class="dot"></span>
-          <span>branch: feature/01-type-inference-and-numbers</span>
+          <span>branch: feature/02-datetime-and-collections</span>
         </div>
       </div>
     </header>
@@ -511,7 +511,7 @@
     <section class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Tamamlanan Konu</div>
-        <div class="stat-value" id="stat-done">7</div>
+        <div class="stat-value" id="stat-done">8</div>
         <div class="stat-note">Commit edilip push'landı</div>
       </div>
       <div class="stat-card">
@@ -521,7 +521,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Test Dosyaları</div>
-        <div class="stat-value">7</div>
+        <div class="stat-value">8</div>
         <div class="stat-note">src/test/java/org/csystem/...</div>
       </div>
       <div class="stat-card">
@@ -791,9 +791,41 @@ Integer x = 128, y = 128; // assertNotSame(x, y) -> true, assertEquals(x, y) -> 
 Float f1 = 127F, f2 = 127F; // assertNotSame(f1, f2) -> true (Float'ta cache yok)</pre>
           </article>
 
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">8. Modern Tarih-Zaman API (java.time &amp; Immutability)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">DateTimeApiTest.java</span>
+              <span class="meta-tag">🎥 12.HAFTA - 020-04-11-2025 • 00:13:59 (Gregorian) | 021 • 00:02:40</span>
+              <span>21 Ara 2026</span>
+            </div>
+            <p>
+              Java 8 ile gelen <code>LocalDate</code>, <code>LocalTime</code> ve <code>LocalDateTime</code> sınıfları
+              <strong>immutable</strong> (değiştirilemez) olarak tasarlanmıştır. <code>date.plusDays(10)</code>
+              mevcut nesneyi değiştirmez, yeni bir <code>LocalDate</code> referansı döndürür. Aylar <code>1</code>'den
+              başlar (<code>getMonthValue()</code> → <code>12</code>, <code>getMonth()</code> → <code>Month.DECEMBER</code>).
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Eski <code>Date</code> ve <code>Calendar</code> sınıfları mutable ve kötü
+              tasarımlıdır. Yeni kodlarda daima <code>java.time</code> sınıflarını kullan; <code>plus*</code>/<code>minus*</code>
+              metotlarının dönüş değerini mutlaka bir değişkene ata.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 12. Hafta)</div>
+              <p>“<code>Java 1.0</code> ile eklenen <code>java.util.Date</code> sınıfının pek çok elemanı deprecated olmuştur. <code>Java 1.1</code> ile eklenen <code>Calendar</code> ve <code>GregorianCalendar</code> sınıflarının genel olarak tasarımları kötüdür ve tarih ile zaman kavramlarını ayırmaz. Ayrıca <code>Date</code> ve <code>Calendar</code> sınıfları <strong>immutable değildir</strong>.”</p>
+              <p>“<code>Java 8</code> ile eklenen <code>LocalDate</code>, <code>LocalTime</code> ve <code>LocalDateTime</code> sınıflarının ctor'ları <strong>private</strong> olarak bildirilmiştir; nesne yaratmak için <code>of</code> <strong>factory</strong> metotları kullanılır. Ay bilgisi <code>1</code> değerinden başlar; <code>Month</code> enum sınıfı ile de verilebilir veya elde edilebilir.”</p>
+              <p>“Bu sınıflar immutable olduğundan veri elemanlarını değiştiren metotlar <strong>yeni bir nesne referansına</strong> dönerler. Nano-saniye mertebesinde değer tutabilirler ve <code>toString</code> metotları <code>ISO-8601</code> standardına göre formatlı bir yazıya geri döner.”</p>
+            </div>
+            <pre>LocalDate date = LocalDate.of(2026, Month.DECEMBER, 20);
+LocalDate newDate = date.plusDays(10); // date değişmez, newDate = 2026-12-30
+assertNotSame(date, newDate);</pre>
+          </article>
+
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">8. Sıradaki Modüller: Date/Time API, Generics &amp; Collections</h3>
+              <h3 class="topic-title">9. Sıradaki Modüller: ZonedDateTime, Instant, Generics &amp; Collections</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -813,7 +845,15 @@ Float f1 = 127F, f2 = 127F; // assertNotSame(f1, f2) -> true (Float'ta cache yok
         <div class="panel">
           <h2 class="section-title">🔀 Son Git Commit'leri</h2>
           <div class="commit-item">
-            <div class="commit-hash">bd301c3 (origin)</div>
+            <div class="commit-hash">4949045 (feature/01)</div>
+            <div class="commit-msg">docs: start topic cards collapsed by default in dashboard</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">c455578</div>
+            <div class="commit-msg">test: verify Integer, Long and Float wrapper cache behavior</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">bd301c3</div>
             <div class="commit-msg">docs: add interactive progress dashboard with light/dark mode</div>
           </div>
           <div class="commit-item">
