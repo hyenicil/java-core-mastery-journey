@@ -549,7 +549,7 @@
     <div class="layout">
       <main>
         <h2 class="section-title">📚 İşlenen Konular &amp; Detaylı Ders Notları</h2>
-                                        <div class="topics-list" id="topicsList">
+                                                <div class="topics-list" id="topicsList">
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
@@ -563,9 +563,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Maven Kütüphane Kullanım Yolları:</strong> (1) Host makinedeki <code>.m2</code> local repository, (2) Proje içi <code>&lt;systemPath&gt;</code>, (3) GitHub gibi özel remote repository, (4) Apache Maven Central.</li>
-                <li style="margin-bottom:5px;"><strong>Kritik Uyarı (&lt;systemPath&gt; Deprecation):</strong> Kütüphaneyi proje içine koyup <code>&lt;systemPath&gt;</code> ile bağlamak sürüm yönetimini zorlaştırır; Maven bu kullanım için uzun süredir deprecated uyarısı vermektedir.</li>
-                <li style="margin-bottom:5px;"><strong>GitHub Remote Repo &amp; Arama Sırası:</strong> <code>mvn install:install-file</code> ile kurulup <code>raw.github.com</code> üzerinden bağlanır. Maven bağımlılığı sırasıyla <strong>local (.m2) → Maven Central → remote repo</strong> düzeninde arar.</li>
+                <li style="margin-bottom:6px;"><strong>Maven Kütüphane Kullanımının 4 Yolu:</strong> (1) Host makinedeki <code>.m2</code> local repository (<code>mvn install</code> ile yüklenir, varsayılan yeri/ismi özel durumlar dışında değiştirilmez), (2) Proje içi yerel yoldan <code>&lt;systemPath&gt;</code> ile kullanım, (3) GitHub gibi özel yapılandırılmış remote repository kullanımı, (4) Apache Maven Central kullanımı.</li>
+                <li style="margin-bottom:6px;"><strong>Kritik Uyarı (&lt;systemPath&gt; Deprecation):</strong> Kütüphaneyi proje içine koyup <code>&lt;systemPath&gt;</code> ile bağlamak sürüm/güncelleme yönetimini zorlaştırır. Bu nedenle Maven bu kullanım için uzun süredir <code>deprecated</code> uyarısı vermektedir ve ileride tamamen devre dışı bırakacaktır (<code>001-DemoMavenLocalAndSystemScope</code>).</li>
+                <li style="margin-bottom:6px;"><strong>GitHub Üzerinde Remote Maven Repo:</strong> <code>mvn install:install-file -DgroupId=... -DartifactId=... -Dversion=... -Dfile=... -Dpackaging=jar -DgeneratePom=true -DlocalRepositoryPath=. -DcreateChecksum=true</code> ile yerel repo dizinine kurulup <code>git push</code> ile GitHub'a aktarılır ve <code>pom.xml</code> içinde <code>https://raw.github.com/&lt;user&gt;/&lt;repo&gt;/&lt;branch&gt;</code> şablonuyla bağlanır.</li>
+                <li style="margin-bottom:6px;"><strong>Bağımlılık Arama Sırası &amp; Executable JAR:</strong> <code>&lt;systemPath&gt;</code> yoksa Maven bağımlılığı sırasıyla <strong>local repository (.m2) → Maven Central → remote repositories</strong> düzeninde arar; uzak repoda bulsa bile önce <code>.m2</code> içine indirip oradan kullanır. Ayrıca <code>JAR</code> arşiv yapısı, <code>MANIFEST.MF</code> metadata dosyası ve <code>main</code> giriş noktalı <code>Executable JAR</code> kavramı işlenir.</li>
               </ul>
             </div>
           </article>
@@ -582,9 +583,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Test Aşamaları:</strong> Programcının kendi yazdığı metodu test ettiği <strong>birim testi (unit test)</strong> ile başlar; ardından entegrasyon, modül, kabul (acceptance), kurum içi <strong>alfa</strong> ve gerçek kullanıcı <strong>beta</strong> testleri gelir.</li>
-                <li style="margin-bottom:5px;"><strong>3 Pratik Yaklaşım:</strong> Hiç yapmamak (deadline baskısı), katı katıya her şeyi test etmek ve en ideali olan <strong>gereken birimler için birim testi yapmak</strong>.</li>
-                <li style="margin-bottom:5px;"><strong>JUnit &amp; V&amp;V Ayrımı:</strong> <em>setup, teardown, input, expected, actual</em> kavramları. <strong>Verification</strong> kodun teknik olarak <em>doğru çalışması</em>, <strong>Validation</strong> ise <em>doğru işi (gereksinimi) yapması</em>dır.</li>
+                <li style="margin-bottom:6px;"><strong>Yazılım Test Piramidi:</strong> Test işlemi en alt düzeyde programcının kendi yazdığı metodu (birimi) test ettiği <strong>birim testi (unit testing)</strong> ile başlar. Parçalar bir araya getirildiğinde <strong>entegrasyon testi</strong>, büyük bileşenler için <strong>modül testi</strong>, ürünün bütünü için <strong>kabul testleri (acceptance)</strong>, kurum içi <strong>alfa testi</strong> ve seçilmiş son kullanıcılarla gerçek hayat <strong>beta testi</strong> uygulanır.</li>
+                <li style="margin-bottom:6px;"><strong>Birim Testinde 3 Pratik Yaklaşım:</strong> (1) Hiç birim testi yapmamak (kısa deadline, küçük ekip, pazara erken çıkma baskısı — programcıdan test beklentisi olmaması), (2) Katı katıya her birimi test etmek (ayrı test ekibi veya geniş zaman gerektirir), (3) <strong>Gereken birimler için birim testi yapmak</strong> (en ideal ama tecrübe gerektiren yaklaşım).</li>
+                <li style="margin-bottom:6px;"><strong>JUnit ve Temel Test Terimleri:</strong> Otomatik test araçları tekrarlı şablon kodları ortadan kaldırıp programcıyı senaryolara odaklar. Temel terimler: <strong>setup</strong> (test öncesi hazırlık), <strong>teardown</strong> (test sonrası temizlik), <strong>input</strong> (girdi), <strong>expected</strong> (beklenen çıktı) ve <strong>actual</strong> (elde edilen gerçek çıktı).</li>
+                <li style="margin-bottom:6px;"><strong>Verification &amp; Validation (V&amp;V) Ayrımı:</strong> <strong>Verification</strong> yazılmış olan kodun teknik olarak <em>doğru çalışması</em>, <strong>Validation</strong> ise kodun <em>doğru işi (müşteri gereksinimini/amacı) yapması</em> anlamına gelir.</li>
               </ul>
             </div>
           </article>
@@ -601,9 +603,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>var &amp; Contextual Keyword:</strong> Geriye dönük uyumluluk için bağlamsal anahtar sözcüktür. Yalnızca yerel değişkenlerde, döngülerde ve Java 11+ lambda parametrelerinde kullanılabilir; sınıf alanı veya metot parametresi olamaz.</li>
-                <li style="margin-bottom:5px;"><strong>Kesin Yasaklar:</strong> İlk değer verilmeden (<code>var a;</code>) veya tek deyimde virgülle (<code>var a = 10, b = 20;</code>) bildirilemez. Tür derleme zamanında sabitlenir, çalışma zamanında değişmez.</li>
-                <li style="margin-bottom:5px;"><strong>always applicable:</strong> Oğuz Hoca derste tür ne olursa olsun kullanılabildiği her yerde <code>var</code> tercih edileceğini vurgular.</li>
+                <li style="margin-bottom:6px;"><strong>var ve Contextual Keyword Kavramı:</strong> Java 10 ile dile sonradan eklendiği için geriye dönük uyumluluk amacıyla <strong>contextual keyword</strong> (bağlamsal anahtar sözcük) olarak tasarlanmıştır; kullanıldığı bağlama göre anahtar sözcük veya değişken adı olabilir. Yalnızca yerel değişkenlerde, döngülerde ve Java 11+ ile lambda ifadelerinde kullanılabilir; sınıf veri elemanı, metot parametresi veya geri dönüş türü olamaz.</li>
+                <li style="margin-bottom:6px;"><strong>Type Inference (Tür Çıkarımı) &amp; Kesin Yasaklar:</strong> Derleyici ilk değer atama ifadesinin türüne bakarak değişkenin türünü derleme zamanında sabitler (çalışma zamanında asla değişmez). (1) İlk değer verilmeden <code>var a; a = 10;</code> şeklinde bildirilemez, (2) Virgülle ayrılarak <code>var a = 10, b = 20;</code> biçiminde tek deyimde birden fazla <code>var</code> bildirilemez.</li>
+                <li style="margin-bottom:6px;"><strong>always applicable Yaklaşımı:</strong> <code>for (var i = 0; ...)</code> ve <code>for (var val : arr)</code> döngülerinde de kullanılır. Oğuz Hoca, bazı geliştiricilerin primitive türler dışında <code>var</code> kullandığını ancak derste tür ne olursa olsun kullanılabildiği her yerde <strong>always applicable</strong> yaklaşımıyla <code>var</code> tercih edileceğini vurgular.</li>
               </ul>
             </div>
           </article>
@@ -620,9 +622,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Süre Ölçümü &amp; StopWatch:</strong> Takvim zamanı (<code>currentTimeMillis</code>) hassas ölçümlerde kullanılmaz; <code>System.nanoTime()</code>, Guava <code>Stopwatch</code> veya Apache Commons <code>StopWatch</code> tercih edilir.</li>
-                <li style="margin-bottom:5px;"><strong>Varargs / Ellipsis Kuralları:</strong> Arka planda dizi referansıdır. Metodun <strong>son parametresi</strong> olmak zorundadır, birden fazla ellipsis olamaz ve aynı türden dizi parametresiyle (<code>int[]</code> vs <code>int...</code>) overload edilemez.</li>
-                <li style="margin-bottom:5px;"><strong>Overload Önceliği:</strong> <code>foo(10)</code> çağrısında <strong>Exact (int) &gt; Widening (long) &gt; int... &gt; long...</strong> sırası işler.</li>
+                <li style="margin-bottom:6px;"><strong>Çalışma Süresi Ölçümü (currentTimeMillis vs nanoTime):</strong> Takvim zamanı (calendar time) hassas ölçümlerde kullanılamaz. <code>System.currentTimeMillis()</code> 1 Ocak 1970 UTC epoch'tan geçen milisaniyeyi döndürürken, <code>System.nanoTime()</code> nanosaniye mertebesinde daha hassas ölçüm sağlar (<code>NumberUtil.isPrime(6750161072220585911L)</code> testiyle gösterilir).</li>
+                <li style="margin-bottom:6px;"><strong>StopWatch Sınıfları:</strong> <strong>Google Guava</strong> (<code>Stopwatch.createStarted()</code>), <strong>Apache Commons Lang</strong> (<code>org.apache.commons.lang3.time.StopWatch</code>) ve ders kütüphanesi <code>org.csystem.diagnostics.StopWatch</code> (<code>m_start</code>, <code>m_stop</code>, <code>TimeUnit.convert</code>, fluent <code>return this</code> tasarımı) karşılaştırmalı incelenir.</li>
+                <li style="margin-bottom:6px;"><strong>Varargs (Ellipsis ...) Kesin Kuralları:</strong> <code>&lt;tür&gt;... &lt;isim&gt;</code> parametresi metot bildirimi açısından aslında bir <strong>dizi referansıdır</strong>. (1) Metodun <strong>son parametresi</strong> olmak zorundadır, (2) Bir metotta birden fazla ellipsis olamaz, (3) Aynı türden dizi parametreli ve ellipsis parametreli iki metot (<code>int[]</code> vs <code>int...</code>) <strong>overload edilemez</strong>.</li>
+                <li style="margin-bottom:6px;"><strong>Varargs Overload Çözümleme Sırası:</strong> <code>Sample.foo(10)</code> çağrısında dönüşüm kalitesi sırası: <strong>Tam eşleşme (int) &gt; Genişletme (long) &gt; int... &gt; long...</strong></li>
               </ul>
             </div>
           </article>
@@ -639,9 +642,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Dağıtık Mimari (Linus Torvalds, 2005):</strong> Her geliştiricinin kendi lokalinde tüm branch ve commit geçmişi bulunur.</li>
-                <li style="margin-bottom:5px;"><strong>Kritik Komutlar &amp; Tuzaklar:</strong> <code>git checkout -b</code> (yeni dal açıp geçme) vs <code>git checkout</code>, <code>git rm -r --cached .</code> (stage'den recursive geri alma).</li>
-                <li style="margin-bottom:5px;"><strong>GitHub Case-Study:</strong> Öğrencilerin feature branch açıp PR göndermesi, PR incelemeleri ve merge conflict çözümü uygulamalı işlenir.</li>
+                <li style="margin-bottom:6px;"><strong>git Tarihçesi ve Dağıtık Mimari:</strong> 2005'te Linus Torvalds tarafından Linux çekirdeği için geliştirilmiştir. Dağıtık (distributed) yapısı sayesinde her geliştirici kendi lokalinde tüm branch ve commit geçmişine (history) sahiptir.</li>
+                <li style="margin-bottom:6px;"><strong>Temel Kavramlar:</strong> Local &amp; Remote Repository, Commit (unique hash + mesaj içeren anlık snapshot), Branch (<code>main</code> ve feature dalları), Merge &amp; Conflict, Clone, Pull ve Push.</li>
+                <li style="margin-bottom:6px;"><strong>Uygulamalı Komutlar ve Tuzaklar:</strong> <code>git checkout -b feature/...</code> (yeni dal açıp geçme) vs <code>git checkout ...</code> (var olan dala geçme), <code>git branch</code> (<code>*</code> ile aktif dal), <code>git rm -r --cached .</code> (stage edilmiş dosyaları <code>-r</code> recursive olarak unstage etme).</li>
+                <li style="margin-bottom:6px;"><strong>GitHub Pull Request (PR) Süreci:</strong> <code>JavaApp1-Aug-2025-case-study.git</code> reposu üzerinden branch açma, PR gönderme, PR inceleme ve 2FA/authentication süreçleri uygulamalı yürütülür.</li>
               </ul>
             </div>
           </article>
@@ -658,9 +662,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>IEEE 754 Tuzağı:</strong> <code>double</code> toplamalarında yuvarlama hatası oluşur; klasik çözüm <code>Math.abs(c - d) &lt; delta</code> (veya JUnit delta overload'u) yaklaşımıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Maliyet &amp; Immutability:</strong> <code>BigDecimal</code> <code>Number</code>'dan türer, <strong>immutable</strong>'dır ancak çok makine komutu gerektirdiğinden <strong>gerekmediği yerde kullanılmamalıdır</strong>.</li>
-                <li style="margin-bottom:5px;"><strong>divide() &amp; RoundingMode:</strong> Tek parametreli <code>a.divide(b)</code> sonsuz ondalıkta (<code>1/3</code>) exception fırlatır; <code>divide(b, 10, RoundingMode.HALF_UP)</code> veya <code>setScale</code> kullanılmalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>IEEE 754 Yuvarlama Hataları:</strong> <code>double</code> ile yapılan <code>a + b == c</code> karşılaştırmalarında binary temsil nedeniyle yuvarlama hatası oluşur. Klasik çözüm <code>Math.abs(c - d) &lt; 0.000001</code> (delta yaklaşımı — JUnit <code>assertEquals</code> delta overload'ları da buradan gelir).</li>
+                <li style="margin-bottom:6px;"><strong>BigDecimal Temelleri ve Maliyet Uyarısı:</strong> <code>java.math.BigDecimal</code> sınıfı <code>Number</code>'dan türetilmiştir ve <strong>immutable</strong>'dır. Çok fazla makine komutu gerektirdiğinden <strong>gerekmediği yerde kesinlikle kullanılmamalıdır</strong>.</li>
+                <li style="margin-bottom:6px;"><strong>String Ctor &amp; Karşılaştırma:</strong> Yuvarlama hatası almamak için <code>String</code> parametreli constructor kullanılmalı (geçersiz formatta exception oluşur); <code>add</code>, <code>equals</code> ve <code>compareTo</code> (<code>-1</code>, <code>0</code>, <code>1</code>) metotları işlenir.</li>
+                <li style="margin-bottom:6px;"><strong>divide() ve RoundingMode Kuralı:</strong> Tek parametreli <code>a.divide(b)</code> çağrısında sonuç sonsuz ondalıklıysa (<code>1 / 3</code>) exception oluşur. Çözüm: <code>a.divide(b, 10, RoundingMode.HALF_UP)</code> veya <code>setScale(20, RoundingMode.HALF_UP)</code> (yeni referans döndürür).</li>
               </ul>
             </div>
           </article>
@@ -677,9 +682,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Kapasite &amp; Sabitler:</strong> <code>long</code> sınırlarını aşan dev tamsayıları tutar; <code>BigInteger.ZERO</code>, <code>ONE</code>, <code>TWO</code>, <code>TEN</code> sabitlerine sahiptir ve <code>immutable</code>'dır.</li>
-                <li style="margin-bottom:5px;"><strong>Rassal Üretim &amp; Aritmetik:</strong> <code>new BigInteger(256, random)</code>, <code>negate()</code>, <code>multiply()</code>, <code>remainder()</code> ve <code>compareTo()</code> metotları işlenir.</li>
-                <li style="margin-bottom:5px;"><strong>StopWatch Performans Testi:</strong> Aynı büyük sayı için <code>long</code> tabanlı <code>isPrime</code> ile <code>BigInteger</code> tabanlı <code>isPrime</code> süreleri ölçülerek maliyet farkı somutlaştırılır.</li>
+                <li style="margin-bottom:6px;"><strong>BigInteger Kapasitesi ve Sabitleri:</strong> <code>long</code> sınırlarını aşan dev tamsayıları tutabilir, <code>immutable</code>'dır ve sık kullanılan değerler için <code>BigInteger.ZERO</code>, <code>ONE</code>, <code>TWO</code>, <code>TEN</code> sabitlerine (<code>public static final</code>) sahiptir.</li>
+                <li style="margin-bottom:6px;"><strong>Rassal Üretim &amp; Aritmetik:</strong> <code>new BigInteger(256, random)</code> constructor'ı ile düzgün dağılımlı rassal sayı üretimi, <code>negate()</code>, <code>multiply()</code>, <code>remainder()</code>, <code>compareTo()</code> ve <code>factorial(BigInteger)</code> metotları yazılır.</li>
+                <li style="margin-bottom:6px;"><strong>Asallık Testi (isPrime) &amp; Maliyet Ölçümü:</strong> 2, 3, 5, 7 katlarını eleyip kareköke (<code>i.multiply(i).compareTo(a) &lt;= 0</code>) kadar giden <code>isPrime(BigInteger)</code> yazılır. <code>710584055392819667L</code> sayısı için <code>long</code> vs <code>BigInteger</code> süreleri <code>StopWatch</code> ile ölçülerek hız farkı kanıtlanır.</li>
               </ul>
             </div>
           </article>
@@ -696,9 +701,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Sanallaştırma Hazırlığı:</strong> İlerideki UNIX/Linux sistem programlama ve dosya erişim konuları için VirtualBox ve VMware Workstation/Player ile Ubuntu kurulumu anlatılır.</li>
-                <li style="margin-bottom:5px;"><strong>String Immutability:</strong> <code>String</code> değiştirilemez olduğu için döngüde <code>+=</code> her adımda yeni nesne açar; dinamik birleştirmede <code>StringBuilder</code> kullanılır.</li>
-                <li style="margin-bottom:5px;"><strong>GitHub PR Kontrolleri:</strong> <code>StopWatch</code> ve <code>BigInteger</code> ödev PR'ları incelenir.</li>
+                <li style="margin-bottom:6px;"><strong>Sanallaştırma ve Ubuntu Hazırlığı:</strong> İlerleyen haftalarda işlenecek Linux/UNIX sistem programlama ve dosya erişim hakları konularına hazırlık olarak <strong>VirtualBox</strong> ve <strong>VMware Workstation/Player</strong> üzerinden Ubuntu sanal makine kurulumu anlatılır.</li>
+                <li style="margin-bottom:6px;"><strong>String Immutability &amp; Performans:</strong> <code>String</code> sınıfı değiştirilemez olduğu için döngüde <code>+=</code> her adımda yeni nesne üretip GC baskısı yaratır; dinamik birleştirmede <code>StringBuilder</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Case Study Kontrolleri:</strong> Öğrencilerin GitHub PR'ları üzerinden <code>StopWatch</code> ve <code>BigInteger</code> uygulamaları gözden geçirilir.</li>
               </ul>
             </div>
           </article>
@@ -715,9 +720,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Dizin Yapısı:</strong> <code>/bin</code>, <code>/sbin</code>, <code>/boot</code>, <code>/dev</code>, <code>/etc</code> (editable text config), <code>/home</code>, <code>/root</code>, <code>/usr</code>, <code>/var</code> (loglar), <code>/tmp</code> dizinlerinin görevleri.</li>
-                <li style="margin-bottom:5px;"><strong>/etc/passwd &amp; /etc/shadow:</strong> <code>passwd</code> dosyası 7 sütunludur (<code>root</code> UID=0); güvenlik için şifre özetleri yalnızca yetkili okunan <code>/etc/shadow</code>'da tutulur.</li>
-                <li style="margin-bottom:5px;"><strong>Kullanıcı Yönetimi:</strong> <code>useradd -m ... -s /bin/bash</code>, <code>passwd</code>, <code>groupadd</code> ve <code>sudoer</code> yetkisi.</li>
+                <li style="margin-bottom:6px;"><strong>FHS Dizin Görevleri:</strong> <code>/bin</code> (kabuk komutları), <code>/sbin</code> (root araçları), <code>/boot</code> (grub/kernel), <code>/lib</code>, <code>/dev</code> (aygıt sürücüleri), <code>/etc</code> (<em>editable text configuration</em>), <code>/home</code>, <code>/mnt</code> &amp; <code>/media</code>, <code>/root</code>, <code>/usr</code>, <code>/var</code> (loglar), <code>/sys</code>, <code>/tmp</code>.</li>
+                <li style="margin-bottom:6px;"><strong>Sisteme Giriş (Login) Yolları:</strong> Text tabanlı terminal (sunucular), GUI (Xwindow) ve uzak bağlantı (<code>ssh oguz@192.168.1.123</code>, <code>telnet</code>, grafiksel için <code>VNC</code>).</li>
+                <li style="margin-bottom:6px;"><strong>/etc/passwd &amp; /etc/shadow:</strong> <code>passwd</code> normal kullanıcılar için read-only olup <code>:</code> ile ayrılmış 7 sütun içerir (<code>root</code> UID=0). Tek yönlü şifrelenmiş parolalar güvenlik için normal kullanıcıların okuyamadığı <code>/etc/shadow</code>'a taşınmıştır.</li>
+                <li style="margin-bottom:6px;"><strong>Kullanıcı/Grup &amp; sudoer:</strong> <code>useradd -m bekir -s /bin/bash -d /home/bekir</code>, <code>passwd</code>, <code>groupadd</code> komutları ve Ubuntu/Mint'te ilk kullanıcının otomatik <code>sudoer</code> olması.</li>
               </ul>
             </div>
           </article>
@@ -734,9 +740,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>VFS &amp; Dosya Türleri:</strong> UNIX/Linux'ta normal dosya (<code>-</code>), dizin (<code>d</code>), pipe (<code>p</code>), soket (<code>s</code>), device (<code>c/b</code>) ve symlink (<code>l</code>) polimorfik biçimde dosya gibi ele alınır.</li>
-                <li style="margin-bottom:5px;"><strong>Kritik İzin Kuralı:</strong> <code>rwx</code> haklarında özellikle <strong>dizinlerde <code>x</code> hakkı o dizinden geçiş (traverse) hakkıdır</strong>; ara dizinde <code>x</code> yoksa içindeki dosyaya erişilemez (<code>chmod 0751</code>).</li>
-                <li style="margin-bottom:5px;"><strong>Standart Akışlar &amp; Pipe:</strong> Java'da <code>System.in</code>, <code>System.out</code>, <code>System.err</code>; kabukta <code>&lt;</code>, <code>&gt;</code>, <code>2&gt;</code> ve <code>prog1 | prog2</code> pipe kullanımı.</li>
+                <li style="margin-bottom:6px;"><strong>Virtual File System (VFS):</strong> İkincil bellekteki en küçük okuma/yazma birimi <strong>sektör</strong>dür. UNIX/Linux'ta klasik dosya (<code>-</code>), dizin (<code>d</code>), pipe (<code>p</code>), soket (<code>s</code>), character/block device (<code>c/b</code>) ve symlink (<code>l</code>) bir çeşit <strong>polymorphism</strong> ile dosya gibi ele alınır.</li>
+                <li style="margin-bottom:6px;"><strong>Kritik İzin Kuralı (chmod):</strong> 9 karakterlik <code>rwx</code> hakları <strong>owner / group / others</strong> üçlüsünü temsil eder. Özellikle <strong>dizinlerde <code>x</code> hakkı o dizinden geçiş (traverse) hakkıdır</strong>; ara dizinlerde <code>x</code> yoksa <code>/a/b/c/test.txt</code> dosyasına erişilemez (<code>chmod 0751</code>).</li>
+                <li style="margin-bottom:6px;"><strong>stdin, stdout, stderr &amp; Pipe:</strong> Java'da <code>System.in</code> (<code>InputStream</code>), <code>System.out</code> ve <code>System.err</code> (<code>PrintStream</code>). Hata mesajlarını <code>stderr</code>'a basmak bir convention'dır. Kabukta <code>&lt; input.txt &gt; output.txt 2&gt; error.txt</code> ve <code>prog1.jar | prog2.jar</code> (pipe) gösterilir.</li>
               </ul>
             </div>
           </article>
@@ -753,9 +759,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>java.util.Date:</strong> Java 1.0 ile eklendi, çoğu metodu deprecated'dır; ancak JDBC taban sınıfı olduğu için <code>getTime()</code> (1970 Epoch ms) bilinmelidir.</li>
-                <li style="margin-bottom:5px;"><strong>Calendar Tasarım Eleştirisi:</strong> <strong>Mutable</strong>'dır, tarih ve zamanı ayırmaz, aylar <strong>0-indexed (0–11)</strong> tutulur ve geçersiz tarih sınırlarını kontrol etmez (<code>new GregorianCalendar(2025, -26, 567)</code> hata fırlatmaz!).</li>
-                <li style="margin-bottom:5px;"><strong>Ayın Son Günü:</strong> Eski API'de <code>getActualMaximum(Calendar.DAY_OF_MONTH)</code> kullanılırdı.</li>
+                <li style="margin-bottom:6px;"><strong>java.util.Date:</strong> Java 1.0 ile eklendi ve pek çok metodu Java 1.1 ile <strong>deprecated</strong> oldu (doğru çalışmıyor). Ancak JDBC sınıflarına taban sınıf teşkil ettiği için <code>new Date()</code>, <code>getTime()</code> (1 Ocak 1970 GMT ms) ve <code>new Date(ms)</code> bilinmelidir.</li>
+                <li style="margin-bottom:6px;"><strong>Calendar Tasarım Eleştirisi:</strong> <strong>Mutable</strong>'dır, tarih ile zamanı ayırmaz, her alan için ayrı getter yerine <code>get(Calendar.DAY_OF_MONTH)</code> gibi sabit <code>int</code> alır, aylar <strong>0–11 (0-indexed)</strong> tutulur ve geçersiz sınırları kontrol etmez (<code>new GregorianCalendar(2025, -26, 567)</code> hata fırlatmaz!).</li>
+                <li style="margin-bottom:6px;"><strong>Uygulamalar:</strong> <code>Calendar.getTimeInMillis()</code>, <code>before()</code>, <code>after()</code>, <code>compareTo()</code> ve <code>getActualMaximum(Calendar.DAY_OF_MONTH)</code> ile yaş ve kredi kartı son kullanma tarihi kontrolleri yapılır.</li>
               </ul>
             </div>
           </article>
@@ -772,9 +778,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Modern Tasarım:</strong> <code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code> <strong>immutable</strong>'dır, ctor'ları <code>private</code>'tır, <code>of()</code>/<code>now()</code> factory metotlarıyla üretilir, aylar <strong>1'den başlar</strong> ve <code>ISO-8601</code> formatında string döner.</li>
-                <li style="margin-bottom:5px;"><strong>Süre &amp; Ayın Son Günü:</strong> <code>ChronoUnit.DAYS.between(...)</code> ve <code>DateTimeFormatter</code>. Ayın son günü için en düşük maliyetli yol: <code>today.withDayOfMonth(today.lengthOfMonth())</code>.</li>
-                <li style="margin-bottom:5px;"><strong>Wrapper &amp; String Pool:</strong> <code>Integer</code>/<code>Long</code> <code>-128..127</code> aralığını cache'ler; referans eşitliği değil içerik için <code>.equals()</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Modern java.time Mimarisi:</strong> <code>LocalDate</code>, <code>LocalTime</code> ve <code>LocalDateTime</code> <strong>immutable</strong>'dır, ctor'ları <code>private</code>'tır, <code>of()</code>/<code>now()</code> factory metotlarıyla üretilir, aylar <strong>1'den başlar</strong>, nanosaniye hassasiyetindedir ve <code>toString()</code> çıktıları <strong>ISO-8601</strong> standardındadır.</li>
+                <li style="margin-bottom:6px;"><strong>Geçerlilik &amp; Süre Hesabı:</strong> Eski sınıflardan farklı olarak geçersiz tarihlerde <code>DateTimeException</code> fırlatılır. <code>ChronoUnit.DAYS.between(...)</code> ile fark hesaplanır; <code>DateTimeFormatter.ofPattern(&quot;dd-MM-yyyy&quot;)</code> ile parse edilir (<code>DateTimeParseException</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Ayın Son Günü (Maliyet):</strong> <code>TemporalAdjusters.lastDayOfMonth()</code> veya <code>plusMonths(1).minusDays(1)</code> yerine en düşük maliyetli yol <code>today.withDayOfMonth(today.lengthOfMonth())</code> (veya <code>YearMonth.of(y, m).atEndOfMonth()</code>) şeklindedir.</li>
+                <li style="margin-bottom:6px;"><strong>Wrapper Cache &amp; Pass-by-Value:</strong> <code>Integer</code>/<code>Long</code> <code>-128..127</code> aralığını önbelleğe alır, <code>Float</code>/<code>Double</code> almaz; referanslarda içerik için <code>.equals()</code>, metotlarda ise referansın kopyası aktarılır.</li>
               </ul>
             </div>
           </article>
@@ -791,9 +798,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Library vs Framework:</strong> Framework yalnızca karmaşıklığı gizlemez, <strong>kod akışını ele geçirir (Inversion of Control - IoC)</strong> ve yeri geldiğinde programcının kodunu çağırır (Spring, Android, Qt).</li>
-                <li style="margin-bottom:5px;"><strong>Nested Types Sınıflandırması:</strong> <em>local classes, nested (static) classes, inner classes, anonymous classes, lambda expressions, method reference</em>.</li>
-                <li style="margin-bottom:5px;"><strong>Capture &amp; Effectively Final:</strong> Yerel sınıfın dış blok değişkenini yakalamasına <strong>capture</strong> denir (arka planda <code>private final</code> alan + ctor parametresi). Yakalanan değişken <strong>effectively final</strong> olmalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>Library vs Framework (IoC):</strong> Framework yalnızca karmaşıklığı gizlemez, <strong>kod akışını ele geçirir (Inversion of Control)</strong> ve yeri geldiğinde programcının kodunu çağırır (Spring, Android, Qt).</li>
+                <li style="margin-bottom:6px;"><strong>Fighter &amp; Enum Tasarımı:</strong> Yeni yetenek eklendiğinde <code>abilityTotal()</code> ve <code>abilityAverage()</code> metotlarının değişmemesi için değerler dizide, indeksler sınıf içi <code>private enum ABILITY</code> içinde tutulur.</li>
+                <li style="margin-bottom:6px;"><strong>Local Classes &amp; Bytecode:</strong> Hiçbir UDT içinde bildirilmeyen sınıflara <em>top-level class</em> denir. Blok içi local class'lar derleyicide <code>Application.class</code>, <code>Application.class</code> diye isimlendirilir ve <code>static</code> metotlara sahip olabilir.</li>
+                <li style="margin-bottom:6px;"><strong>Capture &amp; Effectively Final:</strong> Yerel sınıfın dış blok değişkenini/parametresini kullanmasına <strong>capture</strong> denir (derleyici arka planda <code>private final</code> alan + ctor parametresi üretir). Yakalanan değişken <strong>effectively final</strong> olmalıdır (Java 8 öncesi <code>final</code> zorunluydu).</li>
               </ul>
             </div>
           </article>
@@ -810,9 +818,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Static Nested &amp; Name Lookup:</strong> Dış sınıfla aynı isimde metot varsa içteki çağrı kendini çağırarak <strong>recursion</strong> yapar; dış sınıf için nitelikli çağrı (<code>A.bar()</code>) gerekir.</li>
-                <li style="margin-bottom:5px;"><strong>Fluent Builder:</strong> <code>Sample.Builder</code> ve <code>Prompt.Builder</code> örneklerinde dış sınıf ctor'u <code>private</code> yapılır.</li>
-                <li style="margin-bottom:5px;"><strong>Inner Class &amp; Memory Leak:</strong> <code>a.new B()</code> sentaksıyla yaratılır, gizlice dış nesne referansı tutar (<code>A.this.foo()</code>). Dış nesne inner'ı, inner da dış nesneyi tutarsa GC toplayamaz ve <strong>bellek sızıntısı</strong> oluşur.</li>
+                <li style="margin-bottom:6px;"><strong>Static Nested &amp; Name Lookup:</strong> <code>static</code> iç sınıfta niteliksiz isim aramada dış sınıfla aynı isimde metot varsa (<code>A.bar()</code> ve <code>A.B.bar()</code>) içteki <code>bar()</code> çağrısı kendini çağırarak <strong>recursion</strong> oluşturur; dış sınıftaki için <code>A.bar()</code> gerekir. Nested sınıflar dış sınıfın <code>private</code> üyelerine erişebilir.</li>
+                <li style="margin-bottom:6px;"><strong>Fluent Builder Pattern:</strong> <code>Sample.Builder</code> ve <code>Prompt.Builder</code> örneklerinde dış sınıf constructor'ı <code>private</code> yapılır; seçenekler <code>PromptInfo</code> enum'ı ve <code>m_values</code> dizisi ile default değerler üzerinden yönetilir (<code>Prompt.Builder.builder().setTitle(...).build()</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Inner Classes (non-static) &amp; this Expression:</strong> Dışarıdan <code>a.new B()</code> ile yaratılır; derleyici <code>A</code> içine dış sınıf türünden <code>private final</code> alan ve ctor'a <code>+1</code> parametre ekler. İsim çakışmasında dış nesne için <code>A.this.foo()</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Inner Class Bellek Sızıntısı (Memory Leak):</strong> Dış sınıf <code>m_b = new B()</code> ile inner'ı, inner da gizlice dış nesneyi tutarsa döngüde yaratılan dış nesnelerin hiçbiri GC tarafından toplanamaz! Çözüm: <code>m_b = null</code> veya domain uygunsa <code>static</code> nested kullanmak.</li>
               </ul>
             </div>
           </article>
@@ -829,9 +838,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Anonim Sınıflar:</strong> <code>new &lt;UDT&gt;(...) { ... };</code> tek adımda hem sınıf bildirir hem nesne yaratır; derleyici <code>Sınıf</code>, <code>Sınıf</code> diye isimlendirir.</li>
-                <li style="margin-bottom:5px;"><strong>Callback / VIP Metotlar:</strong> Soyut referans alıp içeride sanal metodu çağıran metotlar (<code>Demo.doWork(A a)</code>) <em>high-order</em> metottur.</li>
-                <li style="margin-bottom:5px;"><strong>Timer &amp; TimerTask:</strong> Ana akışı bloke etmeden periyodik işler için <code>TimerTask.run()</code> override edilip <code>scheduleAtFixedRate(..., 1000, 1000)</code> ile çalıştırılır.</li>
+                <li style="margin-bottom:6px;"><strong>Anonim Sınıflar:</strong> <code>new &lt;UDT&gt;([argümanlar]) { ... };</code> sentaksı tek adımda hem <code>final</code> olmayan sınıf/interface'ten türeyen isimsiz bir sınıf bildirir hem nesne yaratır. Derleyici bunları <code>&lt;Sınıf&gt;</code>, <code>&lt;Sınıf&gt;</code> diye adlandırır ve <code>effectively final</code> yakalama (capture) kuralı burada da geçerlidir.</li>
+                <li style="margin-bottom:6px;"><strong>Callback / VIP (High-Order) Metotlar:</strong> Soyut bir türden referans alıp içeride sanal metodu çağıran metotlar (<code>Demo.doWork(A a)</code>) işin detayını dışarıdan aldıkları için high-order metotlardır (<code>AFactory.createA(a, b)</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Timer &amp; TimerTask ile Asenkron İşler:</strong> Periyodik işleri ana akışı bloke etmeden yürütmek için <code>java.util.Timer</code> ve <code>TimerTask.run()</code> override edilerek <code>scheduleAtFixedRate(..., 1000, 1000)</code> kullanılır.</li>
               </ul>
             </div>
           </article>
@@ -848,9 +857,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>TimeUnit &amp; Dijital Saat:</strong> <code>TimeUnit.convert</code> / <code>toHours</code> ile birim dönüşümleri ve <code>timer.cancel()</code> ile sonlandırma.</li>
-                <li style="margin-bottom:5px;"><strong>Alarm Tasarım Dersi:</strong> <code>start</code> metodunun <code>TimerTask</code> (abstract sınıf) yerine <strong><code>Runnable</code> (interface)</strong> almasının NYPT açısından daha profesyonel olduğu vurgulanır.</li>
-                <li style="margin-bottom:5px;"><strong>CountDownScheduler:</strong> <code>onTick(long)</code> ve <code>onFinish()</code> abstract şablon metotlarıyla geri sayım kütüphanesi yazılır.</li>
+                <li style="margin-bottom:6px;"><strong>Dijital Saat, Timeout &amp; TimeUnit:</strong> <code>\r</code> ve <code>DateTimeFormatter</code> ile konsolda dijital saat, 2 parametreli <code>timer.schedule(task, 5000)</code> ile timeout ve <code>timer.cancel()</code> ile sonlandırma. <code>java.util.concurrent.TimeUnit</code> ile <code>convert(...)</code> / <code>toHours(...)</code> dönüşümleri işlenir.</li>
+                <li style="margin-bottom:6px;"><strong>Alarm Sınıfı &amp; Önemli NYPT Dersi:</strong> <code>LocalTime</code>/<code>LocalDateTime</code>/<code>LocalDate</code> alan constructor'larla hedef zamanda callback çalıştırıp <code>m_timer.cancel()</code> yapan <code>Alarm</code> yazılır. <code>start</code> metodunun <code>TimerTask</code> (abstract sınıf) yerine <strong><code>Runnable</code> (interface)</strong> almasının NYPT açısından daha profesyonel olduğu vurgulanır.</li>
+                <li style="margin-bottom:6px;"><strong>CountDownScheduler &amp; CountDownSchedulerX:</strong> <code>onTick(long remainingMs)</code> ve <code>onFinish()</code> abstract şablon metotlarıyla geri sayım kütüphanesi (<code>final start()</code>, <code>final cancel()</code>) ve başlangıçta tek sefer çalışan <code>onStart()</code> eklenen <code>CountDownSchedulerX</code> yazılır.</li>
               </ul>
             </div>
           </article>
@@ -867,9 +876,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Functional Interface &amp; 8 Biçim:</strong> Yalnızca bir tane <code>abstract</code> metodu olan arayüze atanır. Tek ifadeli biçimde (<code>-&gt; expr</code>) <code>return</code> yazmak derleme hatasıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Closure &amp; Effectively Final:</strong> Derleyici ayrı <code>.class</code> üretmez (<em>closure</em>); yerel değişkenleri <code>effectively final</code> olarak yakalar.</li>
-                <li style="margin-bottom:5px;"><strong>Tür Çıkarımı:</strong> Açık tür yazılırsa tüm parametreler için yazılmalıdır; Java 11+ ile parametrelerde <code>var</code> kullanılabilir.</li>
+                <li style="margin-bottom:6px;"><strong>8 Genel Biçim &amp; Functional Interface:</strong> Lambda yalnızca bir ve yalnız bir <code>abstract</code> metodu olan arayüze atanabilir. Tek ifadeli (<code>-&gt; expr</code>) biçimde <code>return</code> yazmak derleme hatasıdır; blok (<code>-&gt; {...}</code>) biçiminde ise değer dönen metotta her dalda <code>return</code> zorunludur.</li>
+                <li style="margin-bottom:6px;"><strong>Closure, Bytecode &amp; Effectively Final:</strong> Derleyicinin ürettiği koda <em>closure</em> denir ve genel olarak ayrı <code>.class</code> dosyası üretilmez. Lambda'lar da dış yerel değişkenleri/parametreleri <code>effectively final</code> olarak yakalar.</li>
+                <li style="margin-bottom:6px;"><strong>Type Inference &amp; Java 11 var:</strong> Parametre türleri hedef arayüzden çıkarılır; açık tür yazılırsa tüm parametreler için yazılmalıdır (Java 11+ ile parametrelerde <code>var</code> kullanılabilir). <code>AddOperator</code> -&gt; anonim sınıf -&gt; lambda dönüşümü ve <code>AlarmLocalTimeConstructorTest</code> sadeleştirmesi yapılır.</li>
               </ul>
             </div>
           </article>
@@ -886,9 +895,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Lambda Overload Ambiguity:</strong> Farklı fonksiyonel arayüzlerle overload varsa türsüz lambda <code>(a, b) -&gt; ...</code> belirsizlik hatası verir; açık tür gerekir.</li>
-                <li style="margin-bottom:5px;"><strong>4 Tür Method Reference:</strong> (1) Static (<code>Integer::sum</code>), (2) Belirli nesne instance (<code>random::nextInt</code>), (3) Türün herhangi bir nesnesi (<code>String::length</code>), (4) Constructor (<code>IntValue::new</code>).</li>
-                <li style="margin-bottom:5px;"><strong>Kullanım Önceliği:</strong> <strong>1. Method Reference, 2. Lambda Expression, 3. Anonymous Class</strong>. <code>java.util.function</code> grupları tanıtılır.</li>
+                <li style="margin-bottom:6px;"><strong>Lambda Overload Ambiguity Tuzağı:</strong> Farklı fonksiyonel arayüzlerle (<code>IIntBinaryOperator</code> ve <code>IDoubleBinaryOperator</code>) overload varsa türsüz lambda <code>(a, b) -&gt; ...</code> belirsizlik hatası verir; çözüm olarak <code>(int a, int b) -&gt; ...</code> şeklinde açık tür belirtilir.</li>
+                <li style="margin-bottom:6px;"><strong>Scheduler Sınıfı:</strong> <code>Timer</code>'dan türetme yapmadan composition ile fluent <code>Scheduler</code> (<code>schedule(Runnable)</code>, <code>Scheduler.of(...)</code>) yazılır.</li>
+                <li style="margin-bottom:6px;"><strong>Method Reference (4 Çeşidi):</strong> (1) Static metot (<code>Integer::sum</code>, <code>NumberUtil::isPrime</code>), (2) Belirli nesnenin instance metodu (<code>random::nextInt</code>), (3) Türün herhangi bir nesnesinin instance metodu (<code>Random::nextInt</code>, <code>String::length</code>), (4) Constructor (<code>IntValue::new</code>). Öncelik: <strong>1. MR, 2. LE, 3. Anonymous class</strong>.</li>
+                <li style="margin-bottom:6px;"><strong>java.util.function Grupları:</strong> <code>Function</code>/<code>BiFunction</code> (<code>apply</code>), <code>Operator</code>, <code>Predicate</code> (<code>test</code>), <code>Consumer</code> (<code>accept</code>), <code>Supplier</code> (<code>get</code>) ve <code>Runnable</code>.</li>
               </ul>
             </div>
           </article>
@@ -905,9 +915,10 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>@Target &amp; @Retention:</strong> <code>RUNTIME</code> (reflection ile okunur), <code>CLASS</code> (varsayılan, bytecode'a yazılır ama runtime'da okunamaz), <code>SOURCE</code> (bytecode'a yazılmaz).</li>
-                <li style="margin-bottom:5px;"><strong>Standartlar:</strong> <code>@FunctionalInterface</code> (derleyici kontrolü + tasarım niyeti), <code>@Deprecated(since, forRemoval)</code>, <code>@Override</code> (<code>SOURCE</code>).</li>
-                <li style="margin-bottom:5px;"><strong>Logging Severity:</strong> <code>FATAL/OFF &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</code> hiyerarşisi ve <code>java.util.logging.Logger</code>.</li>
+                <li style="margin-bottom:6px;"><strong>@interface Kuralları:</strong> Elemanlarına <em>attribute/parameter</em> denir; gövdesiz ve erişim belirleyicisiz metot gibi bildirilirler, <code>default</code> değerleri sabit ifadesi olmalıdır. Tek <code>value</code> attribute'unda isim yazılmayabilir; dizilerde tek elemanda <code>{}</code> opsiyoneldir.</li>
+                <li style="margin-bottom:6px;"><strong>@Target ve @Retention Politikaları:</strong> <code>RUNTIME</code> (bytecode'a yazılır, reflection ile okunur), <code>CLASS</code> (varsayılan, bytecode'a yazılır ama runtime'da okunamaz), <code>SOURCE</code> (bytecode'a yazılmaz).</li>
+                <li style="margin-bottom:6px;"><strong>Standart Annotation'lar:</strong> <code>@FunctionalInterface</code> (<code>RUNTIME</code> olmasına rağmen derleyici tek abstract metodu denetler), <code>@Deprecated(since, forRemoval)</code>, <code>@Override</code> (<code>SOURCE</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Logging Giriş:</strong> <code>Logger</code> alanları genelde <code>static final</code> olur. Severity hiyerarşisi (<code>FATAL/OFF &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</code>) ve harici bağımlılık gerektirmeyen <code>java.util.logging.Logger</code> tanıtılır.</li>
               </ul>
             </div>
           </article>
@@ -924,9 +935,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Log4j2 &amp; log4j.xml:</strong> <code>Appenders</code> (stdout, stderr, File), <code>PatternLayout</code> ve <code>LevelRangeFilter</code> ile seviye bazlı log yönlendirme.</li>
-                <li style="margin-bottom:5px;"><strong>SLF4J (Facade):</strong> Uygulama kodunu Logback/Log4j2 bağımlılığından ayırır; alttaki motor değişse bile <code>LoggerFactory.getLogger(...)</code> değişmez.</li>
-                <li style="margin-bottom:5px;"><strong>Lombok:</strong> <code>SOURCE</code> retention kullanır, çalışma zamanı maliyeti yoktur; <code>@Slf4j</code>, <code>@Log4j2</code> ile logger alanını build aşamasında üretir.</li>
+                <li style="margin-bottom:6px;"><strong>Apache Log4j2 &amp; log4j.xml:</strong> <code>LogManager.getLogger(...)</code> kullanımı; <code>resources/log4j.xml</code> içinde <code>Appenders</code> (<code>SYSTEM_OUT</code>, <code>SYSTEM_ERR</code>, <code>File</code>), <code>PatternLayout</code> ve <code>LevelRangeFilter</code> ile <code>INFO+</code> logların dosyaya/stdout'a, <code>DEBUG</code> logların stderr'ye yönlendirilmesi.</li>
+                <li style="margin-bottom:6px;"><strong>SLF4J (Simple Logging Facade for Java):</strong> Doğrudan motor değil bir <em>facade</em>'dır; alttaki motor (<code>slf4j-simple</code>, Logback veya <code>log4j-slf4j2-impl</code>) değişse bile <code>LoggerFactory.getLogger(...)</code> kodları değişmez.</li>
+                <li style="margin-bottom:6px;"><strong>Lombok Giriş:</strong> Build aşamasında <code>annotationProcessorPaths</code> üzerinden boilerplate kod üretir. <code>SOURCE</code> retention kullandığı için çalışma zamanı maliyeti yoktur (<code>@Log</code>, <code>@Log4j2</code>, <code>@Slf4j</code>).</li>
               </ul>
             </div>
           </article>
@@ -943,9 +954,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Bytecode Metadata &amp; Class&lt;T&gt;:</strong> Çalışma zamanında kullanılan her tür (ilkel türler ve diziler <code>[I</code> dahil) için JVM tekil bir <code>Class</code> nesnesi yaratır.</li>
-                <li style="margin-bottom:5px;"><strong>Class Elde Etmenin 3 Yolu:</strong> (1) <code>int.class</code> / <code>String.class</code>, (2) <code>Class.forName(&quot;...&quot;)</code> (sadece UDT'ler için), (3) <code>obj.getClass()</code> (dinamik tür).</li>
-                <li style="margin-bottom:5px;"><strong>İstisna:</strong> İlkel tür <code>Class</code> nesnesi <code>Class&lt;Integer&gt;</code> referansına atanabilir.</li>
+                <li style="margin-bottom:6px;"><strong>Bytecode Metadata &amp; Class&lt;T&gt;:</strong> Derleyici sınıf, alan, metot, erişim belirleyici ve tür bilgilerini bytecode'a <em>metadata</em> olarak yazar. Çalışma zamanında kullanılan her tür (ilkel türler ve diziler <code>[I</code>, <code>[Ljava/lang/String;</code> dahil) için JVM tekil bir <code>Class</code> nesnesi üretir.</li>
+                <li style="margin-bottom:6px;"><strong>Class Referansı Elde Etmenin 3 Yolu:</strong> (1) <code>class expression</code> (<code>int.class</code>, <code>String.class</code>, <code>int[].class</code>), (2) <code>Class.forName(&quot;...&quot;)</code> (sadece UDT'ler için çalışır, yoksa <code>ClassNotFoundException</code>), (3) <code>obj.getClass()</code> (dinamik türü verir; <code>ObjectArrayGenerator</code>).</li>
+                <li style="margin-bottom:6px;"><strong>İlkel Tür İstisnası:</strong> İlkel tür <code>Class</code> nesnesi (<code>int.class</code>), <code>Class&lt;?&gt;</code> yanında ilgili wrapper açılımına (<code>Class&lt;Integer&gt;</code>) da atanabilir.</li>
               </ul>
             </div>
           </article>
@@ -962,9 +973,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>getDeclaredXXX vs getXXX:</strong> <code>getDeclared*</code> taban sınıflar hariç <code>private</code> dahil tüm üyeleri; <code>get*</code> taban sınıf dahil yalnızca <code>public</code> üyeleri döndürür.</li>
-                <li style="margin-bottom:5px;"><strong>Singleton Kırma Demosu:</strong> <code>getDeclaredConstructor().setAccessible(true)</code> ve <code>getDeclaredField(&quot;ms_created&quot;).set(null, false)</code> ile flag korumalı Singleton bile aşılır.</li>
-                <li style="margin-bottom:5px;"><strong>Enum Singleton:</strong> JVM enum'da reflection ile nesne yaratımını engeller; ancak Oğuz Hoca enum'ın asıl okunabilirlik için kullanıldığını vurgular.</li>
+                <li style="margin-bottom:6px;"><strong>getDeclaredXXX vs getXXX:</strong> <code>getDeclaredMethods/Fields/Constructors</code> taban sınıflar hariç sınıfın <code>private</code> dahil tüm üyelerini döndürür; <code>getMethods/...</code> ise taban sınıf dahil yalnızca <code>public</code> üyeleri döndürür (yoksa <code>length == 0</code> dizi).</li>
+                <li style="margin-bottom:6px;"><strong>Singleton Kırma Demoları:</strong> <code>getDeclaredConstructor(int.class)</code> + <code>setAccessible(true)</code> ile <code>private</code> ctor çağrılır; hatta <code>getDeclaredField(&quot;ms_created&quot;).set(null, false)</code> ile flag korumalı Singleton bile aşılır!</li>
+                <li style="margin-bottom:6px;"><strong>Enum Singleton &amp; Önemli Uyarı:</strong> <code>enum Singleton { INSTANCE; }</code> yapısında JVM reflection ile nesne yaratımını engeller. Ancak Oğuz Hoca pratikte <code>enum</code>'ın reflection'dan korunmak için değil, eager Singleton'da okunabilirliği artırmak için kullanıldığını vurgular.</li>
               </ul>
             </div>
           </article>
@@ -981,9 +992,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Utility Sınıf Tasarımı:</strong> <code>private</code> ctor + <code>UnsupportedOperationException</code>; içinde <code>IMethodCallback</code>, <code>IMethodFilter</code>, <code>IFieldCallback</code>, <code>IFieldFilter</code> tanımlanır.</li>
-                <li style="margin-bottom:5px;"><strong>Metadata Okuma:</strong> <code>Modifier.toString</code>, <code>getReturnType()</code>, <code>getParameterTypes()</code> ve <code>getExceptionTypes()</code> ile prototip çıkarımı.</li>
-                <li style="margin-bottom:5px;"><strong>Güvenli Arama:</strong> <code>doWithMethods</code> / <code>findDeclaredMethod</code> ile checked exception yönetimi ve JUnit testleri.</li>
+                <li style="margin-bottom:6px;"><strong>ReflectionUtil Sınıfı:</strong> <code>private</code> constructor + <code>UnsupportedOperationException</code> ile utility sınıfı olarak tasarlanır; içinde <code>@FunctionalInterface</code> <code>IMethodCallback</code>, <code>IMethodFilter</code>, <code>IFieldCallback</code>, <code>IFieldFilter</code> tanımlanır.</li>
+                <li style="margin-bottom:6px;"><strong>Metadata Biçimlendirme:</strong> <code>Modifier.toString(...)</code>, <code>getReturnType()</code>, <code>getParameterTypes()</code> ve <code>getExceptionTypes()</code> ile <code>getMethodPrototypeAsString</code> ve <code>getFieldDeclerationAsString</code> yazılır.</li>
+                <li style="margin-bottom:6px;"><strong>Güvenli Arama:</strong> <code>doWithMethods</code>, <code>doWithDeclaredMethods</code>, <code>findMethod</code> (önce public, bulunamazsa declared arama) ve checked exception sarmalama JUnit testleriyle doğrulanır.</li>
               </ul>
             </div>
           </article>
@@ -1000,9 +1011,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Repeatable Yapı:</strong> Aynı elemana birden fazla annotation eklemek için <code>@Repeatable(Container.class)</code> ve container içinde <code>value()</code> dizisi tanımlanır.</li>
-                <li style="margin-bottom:5px;"><strong>Uyum Kuralı:</strong> Container'ın <code>@Target</code> kümesi repeatable'ın alt kümesi olmalı; pratikte ikisinin <code>Target</code> ve <code>Retention</code> değerleri aynı tutulur.</li>
-                <li style="margin-bottom:5px;"><strong>Runtime Okuma:</strong> <code>getDeclaredAnnotationsByType(Command.class)</code> ile tekrarlanan annotation'lar reflection üzerinden okunur.</li>
+                <li style="margin-bottom:6px;"><strong>Repeatable Annotation Bildirimi:</strong> Aynı elemana birden fazla annotation eklemek için <code>@Repeatable(Container.class)</code> ve container içinde repeatable dizi türünden <code>value()</code> attribute'u tanımlanır (<code>@Command</code> / <code>@Commands</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Target &amp; Retention Uyum Kuralları:</strong> Container <code>@Target</code> kümesi repeatable'ın alt kümesi olmalıdır; pratikte (<em>best practice</em>) ikisinin <code>Target</code> ve <code>Retention</code> değerleri aynı tanımlanır.</li>
+                <li style="margin-bottom:6px;"><strong>Runtime Okuma:</strong> <code>getDeclaredAnnotations()</code> ve <code>getDeclaredAnnotationsByType(Command.class)</code> metotları <code>ReflectionUtil.doWithDeclaredMethods</code> ile çalışma zamanında okunur.</li>
               </ul>
             </div>
           </article>
@@ -1019,8 +1030,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Plugin Mimarisi:</strong> Çalışma zamanında annotation'larla işaretlenen sınıfların ve metotların reflection ile keşfedilip dinamik çalıştırılması.</li>
-                <li style="margin-bottom:5px;"><strong>Gerçek Proje Disiplini:</strong> <code>CSDFrameworkLibs</code> üzerinden Maven bağımlılıkları, Lombok ve SLF4J loglamanın framework yapısında konumlandırılması.</li>
+                <li style="margin-bottom:6px;"><strong>CSDFrameworkLibs &amp; Runtime Plugin:</strong> Öğrenilen reflection ve runtime annotation mekanizmalarını birleştiren <code>CSDFrameworkLibs</code> ve <code>004-DemoRuntimePluginApp</code> geliştirilir.</li>
+                <li style="margin-bottom:6px;"><strong>Dinamik Keşif &amp; Entegrasyon:</strong> Çalışma zamanında annotation'larla işaretlenen sınıfların/metotların reflection ile keşfedilip dinamik çalıştırılması; Maven, Lombok ve SLF4J loglamanın gerçek framework yapısında konumlandırılması.</li>
               </ul>
             </div>
           </article>
@@ -1037,8 +1048,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Command Prompt Framework:</strong> Komut metotlarının runtime annotation'larla işaretlenip komut adına göre reflection ile eşleştirilmesi.</li>
-                <li style="margin-bottom:5px;"><strong>Builder Evrimi:</strong> 14. haftadaki ilkel <code>Prompt</code>/<code>Builder</code> yaklaşımının framework seviyesine taşınması.</li>
+                <li style="margin-bottom:6px;"><strong>Command Prompt Framework:</strong> <code>CSDFrameworkLibs</code> altyapısı ile <code>005-DemoCommandPromptApp</code> (<code>CommandPrompt</code> / <code>CSD Menu</code>) komut yorumlayıcı framework'ü tasarlanır.</li>
+                <li style="margin-bottom:6px;"><strong>Dinamik Komut Eşleştirme:</strong> Komut metotları runtime annotation'larla işaretlenip reflection ile komut adına göre çalıştırılır; 14. haftadaki ilkel <code>Prompt</code>/<code>Builder</code> yaklaşımı framework düzeyine taşınır.</li>
               </ul>
             </div>
           </article>
@@ -1055,8 +1066,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Framework Tamamlama:</strong> <code>register</code>, Builder ile prompt/suffix yapılandırması ve geçersiz komut (<code>Invalid command</code>) senaryoları.</li>
-                <li style="margin-bottom:5px;"><strong>Kritik Performans Uyarısı:</strong> Reflection göreli yavaş bir işlemdir; framework/plugin/komut yorumlayıcı gibi somut bir gerekçe yoksa normal çağrıların yerine kullanılmamalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>Framework Tamamlama:</strong> <code>register</code>, Builder ile prompt/suffix yapılandırması ve geçersiz komut (<code>Invalid command</code>) senaryolarının yönetimi tamamlanır.</li>
+                <li style="margin-bottom:6px;"><strong>Reflection Performans Uyarısı:</strong> Reflection göreli yavaş bir işlemdir; framework/plugin/komut yorumlayıcı gibi somut bir gerekçe yoksa normal çözümlerin yerine gereksiz yere kullanılmamalıdır.</li>
               </ul>
             </div>
           </article>
@@ -1073,9 +1084,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Iterator &amp; for-each:</strong> Derleyici <code>for (T t : a)</code> döngüsünü <code>Iterator</code> while döngüsüne çevirir. <strong>Kritik tuzak:</strong> Diziler <code>for-each</code> ile gezilse de <code>Iterable</code> arayüzünü desteklemez!</li>
-                <li style="margin-bottom:5px;"><strong>NoSuchElementException &amp; remove():</strong> Eleman kalmadığında <code>next()</code> exception fırlatır; <code>remove()</code> Java 8'de varsayılan olarak <code>UnsupportedOperationException</code> fırlatır.</li>
-                <li style="margin-bottom:5px;"><strong>Optional Giriş:</strong> <code>RandomIntGenerator.findFirst</code> ile <code>OptionalInt</code>, <code>isPresent</code>, <code>isEmpty</code>, <code>ifPresentOrElse</code>.</li>
+                <li style="margin-bottom:6px;"><strong>Iterator Kalıbı:</strong> Elemanları içeride nasıl tutulduğundan bağımsız dolaşmayı sağlar. <code>Iterator</code>'da <code>hasNext()</code> ve <code>next()</code> (eleman yoksa <code>NoSuchElementException</code>) vardır; <code>remove()</code> Java 8'de varsayılan olarak <code>UnsupportedOperationException</code> fırlatır.</li>
+                <li style="margin-bottom:6px;"><strong>for-each &amp; Dizi Tuzağı:</strong> Derleyici <code>for (T t : a)</code> döngüsünü <code>Iterator</code> while döngüsüne çevirir. <strong>Kritik tuzak:</strong> Diziler sentaktik olarak <code>for-each</code> ile gezilebilse de <code>Iterable</code> arayüzünü <strong>desteklemezler</strong>.</li>
+                <li style="margin-bottom:6px;"><strong>Üretici Sınıflar &amp; Optional Giriş:</strong> <code>RandomIntGenerator</code>, <code>IntRange</code>, <code>DoubleRange</code> <code>Iterable</code> olarak yazılır; <code>findFirst(NumberUtil::isPrime)</code> ile <code>OptionalInt</code>, <code>isEmpty()</code> (Java 11) ve <code>ifPresentOrElse()</code> (Java 9) gösterilir.</li>
               </ul>
             </div>
           </article>
@@ -1092,9 +1103,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Neden Optional?:</strong> Adres anlamında <code>null</code>'ı değil, <em>olmama (nullable)</em> durumunu tür sisteminde ifade eder; primitive'lerde gereksiz boxing'den kaçınmak için <code>OptionalInt</code>/<code>Long</code>/<code>Double</code> kullanılır.</li>
-                <li style="margin-bottom:5px;"><strong>Güvenli Akış:</strong> <code>empty</code>, <code>of</code>, <code>ofNullable</code>; <code>orElse</code> vs tembel çalışan <code>orElseGet</code>, <code>orElseThrow</code>, <code>map</code>, <code>filter</code>.</li>
-                <li style="margin-bottom:5px;"><strong>Tasarım Kuralı:</strong> Metot parametresi olarak <code>Optional</code> almak yerine metodu <strong>overload etmek</strong> daha okunabilir bir tasarımdır.</li>
+                <li style="margin-bottom:6px;"><strong>Neden Optional?:</strong> Adres anlamında <code>null</code>'ı değil, <em>olmama (nullable type)</em> kavramını temsil eder; ilkel türlerde unboxing riski ve okunabilirlik için <code>OptionalInt</code>, <code>OptionalDouble</code>, <code>OptionalLong</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Oluşturma &amp; Güvenli Akış:</strong> Ctor'ları <code>private</code>'tır (<code>empty</code>, <code>of</code>, <code>ofNullable</code>). Boşta <code>get()</code> çağırmak <code>NoSuchElementException</code> fırlatır. <code>orElse</code> vs tembel çalışan <code>orElseGet</code>, <code>orElseThrow</code>, <code>or</code>, <code>filter</code>, <code>map</code> (<code>EquationUtil.solveQuadraticEquation</code>) işlenir.</li>
+                <li style="margin-bottom:6px;"><strong>Alan &amp; Parametre Kuralı:</strong> Sınıf alanını <code>Optional</code> yapmak statik analiz uyarısı üretebilir; metot parametresi olarak <code>Optional</code> almak yerine metodu <strong>overload etmek</strong> (<code>write(Point, LocalDate)</code> ve <code>write(Point)</code>) çok daha okunabilir bir tasarımdır.</li>
               </ul>
             </div>
           </article>
@@ -1111,9 +1122,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Invariance:</strong> <code>ArrayList&lt;Integer&gt;</code> doğrudan <code>ArrayList&lt;Number&gt;</code>'a atanamaz (diziler ise covariant'tır: <code>String[] -&gt; Object[]</code>).</li>
-                <li style="margin-bottom:5px;"><strong>? extends (Covariance):</strong> Üst sınır, <strong>read-only / read-safe</strong> yapıdır (<code>add</code> yapılamaz).</li>
-                <li style="margin-bottom:5px;"><strong>? super (Contravariance) &amp; PECS:</strong> Alt sınır, <strong>writable</strong> yapıdır. <strong>PECS: Producer Extends, Consumer Super</strong> (<code>NumberUtil.copy</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Invariance (Varsayılan):</strong> <code>B</code> sınıfı <code>A</code>'dan türese bile <code>ArrayList&lt;Integer&gt;</code> doğrudan <code>ArrayList&lt;Number&gt;</code>'a atanamaz (buna karşılık referans dizileri covariant'tır: <code>String[] -&gt; Object[]</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Covariance (? extends) &amp; Contravariance (? super):</strong> <code>? extends A</code> <strong>read-only / read-safe</strong> yapıdır (<code>add</code> yapılamaz). <code>? super B</code> ise <strong>writable-friendly</strong> yapıdır (ekleme yapılabilir).</li>
+                <li style="margin-bottom:6px;"><strong>PECS &amp; Use-Site Variance:</strong> <strong>Producer Extends, Consumer Super</strong> kuralı <code>NumberUtil.copy(List&lt;? extends Number&gt; src, List&lt;? super Number&gt; dest)</code> ile kanıtlanır. Java'daki yaklaşım <em>use-site variance</em> olup Kotlin'deki <em>declaration-site variance</em> Java'da yoktur.</li>
               </ul>
             </div>
           </article>
@@ -1130,8 +1141,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Objects Sınıfı (Java 7–9):</strong> Null-safe <code>Objects.equals</code>, <code>Objects.compare</code>; method reference için <code>isNull</code>/<code>nonNull</code>; tembel mesajlı <code>requireNonNull(ref, Supplier)</code> ve <code>requireNonNullElseGet</code>.</li>
-                <li style="margin-bottom:5px;"><strong>Comparable vs Comparator:</strong> Doğal sıralama (natural ordering) için sınıf <code>Comparable&lt;T&gt;</code> implemente eder; harici/çoklu sıralama kriterleri için <code>Comparator</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Objects Sınıfı (Java 7–9):</strong> <code>Objects.equals(a, b)</code> (ikisi null ise <code>true</code>), <code>Objects.compare(a, b, cmp)</code>, <code>Predicate</code> method reference'ı için eklenen <code>isNull</code>/<code>nonNull</code>, <code>requireNonNull(ref, Supplier&lt;String&gt;)</code> ve Java 9 <code>requireNonNullElse</code> / <code>requireNonNullElseGet(ref, Random::new)</code>.</li>
+                <li style="margin-bottom:6px;"><strong>Comparable vs Comparator:</strong> Doğal sıralama (<em>natural ordering</em>) için sınıfın <code>Comparable&lt;T&gt;</code> implemente etmesi bir convention'dır (<code>Fraction.compareTo</code>, sarmalayıcılar, <code>String</code>, <code>enum</code>); farklı sıralama kriterleri için fonksiyonel <code>Comparator</code> kullanılır.</li>
               </ul>
             </div>
           </article>
@@ -1148,9 +1159,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Collection Sözleşmesi:</strong> <code>add()</code> dönüşü algoritmaya bağlıdır (<code>ArrayList</code> <code>true</code>, <code>HashSet</code> tekrarda <code>false</code>).</li>
-                <li style="margin-bottom:5px;"><strong>Vector &amp; Stack:</strong> Zorunlu olmadıkça <code>Vector</code> yerine <code>ArrayList</code> kullanılmalıdır. <code>Stack</code>, <code>Vector</code>'dan türemiş bir LIFO adapter sınıfıdır (boşsa <code>EmptyStackException</code>).</li>
-                <li style="margin-bottom:5px;"><strong>LinkedList Gerçeği:</strong> Düğümler peş peşe bellek gerektirmez (fragmentation yok). İndeks erişimi <code>O(n)</code>'dir; JavaSE <code>LinkedList</code>'te düğüme doğrudan erişilemediği için index ile araya ekleme de <code>O(n)</code>'dir.</li>
+                <li style="margin-bottom:6px;"><strong>Collection Sözleşmesi:</strong> <code>add()</code> dönüşü algoritmaya bağlıdır (<code>ArrayList</code> daima <code>true</code>, <code>HashSet</code> tekrarda <code>false</code>). <code>contains</code> ve <code>remove</code>, <code>null</code> aranmıyorsa <code>equals</code> çağırır.</li>
+                <li style="margin-bottom:6px;"><strong>Vector &amp; Stack:</strong> Zorunlu olmadıkça <code>Vector</code> yerine <code>ArrayList</code> kullanılmalıdır. <code>Stack</code>, <code>Vector</code>'dan türemiş bir <em>adapter collection class</em>'tır (<code>push</code>, <code>pop</code>, <code>peek</code> -&gt; boşsa <code>EmptyStackException</code>, <code>search</code> -&gt; 1-tabanlı); <code>Vector</code> gibi kullanılması tasarım açısından anlamsızdır.</li>
+                <li style="margin-bottom:6px;"><strong>LinkedList Gerçeği:</strong> Peş peşe bellek gerektirmediği için <em>fragmentation</em>'dan kaçar; indeks erişimi <code>O(n)</code>, baş/son ekleme <code>O(1)</code>'dir. Ancak JavaSE <code>LinkedList</code>'te düğüme (node) doğrudan erişilemediği için index ile araya ekleme de <code>O(n)</code> maliyetlidir.</li>
               </ul>
             </div>
           </article>
@@ -1167,8 +1178,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>@SuppressWarnings:</strong> JLS'e göre <code>unchecked</code>, <code>deprecation</code>, <code>removal</code> ve <code>preview</code> desteklenir; programcı kesin emin olmadan <code>unchecked</code> bastırmamalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Queue Metot Çiftleri:</strong> İstisna fırlatanlar (<code>add</code>, <code>element</code>, <code>remove</code>) vs özel değer (<code>false</code>/<code>null</code>) dönenler (<code>offer</code>, <code>peek</code>, <code>poll</code>).</li>
+                <li style="margin-bottom:6px;"><strong>@SuppressWarnings &amp; JLS:</strong> Yalnızca <code>unchecked</code>, <code>deprecation</code>, <code>removal</code> ve <code>preview</code> uyarıları desteklenir. <code>A&lt;T&gt;</code> (güvensiz dışarıdan <code>Object[]</code>) vs <code>B&lt;T&gt;</code> (<code>(T[]) new Object[size]</code>) ile programcının kesin emin olmadan <code>unchecked</code> bastırmaması gerektiği vurgulanır.</li>
+                <li style="margin-bottom:6px;"><strong>Queue (FIFO) Metot Çiftleri:</strong> Baştan silme maliyetli olduğu için <code>ArrayList</code>/<code>Vector</code> <code>Queue</code>'yu implemente etmez. İstisna fırlatanlar: <code>add</code> (<code>IllegalStateException</code>), <code>element</code>, <code>remove</code> (<code>NoSuchElementException</code>) vs Özel değer dönenler: <code>offer</code> (<code>false</code>), <code>peek</code>, <code>poll</code> (<code>null</code>).</li>
               </ul>
             </div>
           </article>
@@ -1185,8 +1196,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>PriorityQueue&lt;T&gt;:</strong> Elemanların <code>Comparable</code> olmasını bekler (değilse <code>ClassCastException</code>) veya <code>Comparator</code> ile özelleştirilir.</li>
-                <li style="margin-bottom:5px;"><strong>Gerçek Hayat Senaryosu:</strong> Banka müşteri öncelikleri, OS process yönetimi ve <code>CountDownScheduler</code> ile cihaz verisi önceliklendirme demosu.</li>
+                <li style="margin-bottom:6px;"><strong>PriorityQueue&lt;T&gt;:</strong> Öncelikli elemanları kuyruğun başına çeker. Varsayılan olarak elemanların <code>Comparable</code> olmasını bekler (değilse eklemede <code>ClassCastException</code> fırlatır) veya <code>Comparator&lt;T&gt;</code> callback'i ile özelleştirilir.</li>
+                <li style="margin-bottom:6px;"><strong>Uygulama Senaryoları:</strong> Banka müşteri öncelikleri, işletim sistemlerinde <em>process management</em> ve <code>CountDownScheduler</code> + <code>DeviceDataSource</code> üzerinden cihaz verilerini önceliğe göre çekme demosu.</li>
               </ul>
             </div>
           </article>
@@ -1203,8 +1214,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Deque (Double-Ended Queue):</strong> Hem FIFO hem LIFO olarak kullanılabilir (<code>addFirst/offerFirst</code>, <code>removeLast/pollLast</code>).</li>
-                <li style="margin-bottom:5px;"><strong>ArrayDeque&lt;E&gt;:</strong> Baştan ve sondan <em>amortized O(1)</em> ile büyür, ancak <code>List</code>'i implemente etmez ve <code>remove</code>/<code>contains</code> <code>O(n)</code>'dir.</li>
+                <li style="margin-bottom:6px;"><strong>Deque (Double-Ended Queue):</strong> Hem baştan hem sondan ekleme/çıkarma yapabildiği için hem FIFO hem LIFO olarak kullanılır (<code>addFirst/offerFirst</code>, <code>removeLast/pollLast</code>).</li>
+                <li style="margin-bottom:6px;"><strong>ArrayDeque&lt;E&gt; vs LinkedList&lt;E&gt;:</strong> <code>ArrayDeque</code> baştan ve sondan capacity ile <em>amortized O(1)</em> büyür; ancak <strong><code>List</code> arayüzünü implemente etmez</strong> ve <code>remove</code>/<code>contains</code>/<code>iterator</code> işlemleri <code>O(n)</code>'dir. <code>CSDMinStack</code> ve <code>CSDBoundedQueue</code> çalışmaları verilir.</li>
               </ul>
             </div>
           </article>
@@ -1221,9 +1232,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Hash Fonksiyonu:</strong> İndeksli arama ile doğrusal aramanın orta noktasıdır; hızlı olmalı ve anahtarları yansız dağıtmalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Separate Chaining:</strong> Kovalar bağlı liste başı tutar; ortalama liste boyu 10'u geçmezse çok etkindir (Linux kernel buffer/dentry/inode cache).</li>
-                <li style="margin-bottom:5px;"><strong>Open Addressing:</strong> Tüm elemanlar tabloda tutulur (linear/quadratic/double probing); tablo yeterince geniş tutulmazsa performans hızla düşer.</li>
+                <li style="margin-bottom:6px;"><strong>Hash Fonksiyonu:</strong> İndeksli arama ile doğrusal aramanın orta noktasıdır; hızlı olmalı ve anahtarları tabloya yansız/dengeli dağıtmalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>Separate Chaining:</strong> Dizi elemanları (bucket) bağlı listelerin <code>head</code> referansını tutar. Knuth'a göre ortalama liste boyu 10'u geçmezse çok etkindir (Linux kernel <em>buffer/dentry/inode cache</em>).</li>
+                <li style="margin-bottom:6px;"><strong>Open Addressing:</strong> Tüm elemanlar tabloda tutulur (<em>linear, quadratic, double probing</em>). Linear probing'de ilk boş hücrede eleman yok denilip durulur; tablo yeterince geniş tutulmazsa performans hızla düşer.</li>
               </ul>
             </div>
           </article>
@@ -1240,8 +1251,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Altın Sözleşme:</strong> <code>equals</code> override eden her value class (<code>Complex</code>, <code>Fraction</code> vb.) <strong>kesinlikle <code>hashCode</code>'u da override etmelidir</strong>; aksi halde HashSet farklı kovalara koyar.</li>
-                <li style="margin-bottom:5px;"><strong>Objects.hash vs Objects.hashCode:</strong> Birden fazla alan için varargs <code>Objects.hash(...)</code>, tek alan varsa doküman önerisi gereği <code>Objects.hashCode(m_r)</code> kullanılmalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>equals &amp; hashCode Birlikteliği:</strong> <code>Object.hashCode()</code> varsayılan olarak bellek adresine göre değer üretir. Value/data class'larda (<code>Complex</code>, <code>Fraction</code>, <code>Point</code>, <code>Circle</code>) <code>equals</code> override ediliyorsa <strong>kesinlikle <code>hashCode</code> da override edilmelidir</strong> (tersi de geçerlidir).</li>
+                <li style="margin-bottom:6px;"><strong>Objects.hash vs Objects.hashCode:</strong> Birden fazla alan varsa varargs alan <code>Objects.hash(...)</code>, tek bir alan varsa doküman önerisi gereği <code>Objects.hashCode(m_r)</code> kullanılmalıdır.</li>
               </ul>
             </div>
           </article>
@@ -1258,8 +1269,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>TreeSet&lt;E&gt;:</strong> Elemanları doğal sıralı tutar (<code>Comparable</code> değilse <code>ClassCastException</code>). <code>null</code> eklenirse exception oluşur; çözüm <code>Comparator.nullsFirst/nullsLast</code>.</li>
-                <li style="margin-bottom:5px;"><strong>NavigableSet &amp; HashSet:</strong> <code>floor</code>, <code>ceiling</code>, <code>subSet</code> ile etkin erişim; <code>HashSet</code> sıra garantisi vermez, <code>null</code> kabul eder ve hız odaklıdır.</li>
+                <li style="margin-bottom:6px;"><strong>Set &amp; TreeSet&lt;E&gt;:</strong> Eleman tekrarı yoktur. <code>TreeSet</code> doğal sıralı tutar; <code>Comparable</code> değilse <code>ClassCastException</code> fırlatır. <code>null</code> eklenirse exception oluşur; çözüm <code>Comparator.nullsFirst(...)</code> / <code>nullsLast(...)</code>.</li>
+                <li style="margin-bottom:6px;"><strong>NavigableSet &amp; HashSet:</strong> <code>TreeSet</code> <code>NavigableSet</code> üzerinden <code>floor</code>, <code>ceiling</code>, <code>subSet</code>, <code>headSet</code>, <code>tailSet</code> sunar (<code>NumericLottery</code>). <code>HashSet</code> sıra garantisi vermez, <code>null</code> kabul eder ve hız odaklıdır.</li>
               </ul>
             </div>
           </article>
@@ -1276,8 +1287,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>areAllDistinct:</strong> <code>HashSet.add</code>'in tekrarda <code>false</code> dönmesiyle <code>StringUtil</code>, <code>ArrayUtil</code> ve <code>CollectionUtil.areAllDistinct</code> yazılır.</li>
-                <li style="margin-bottom:5px;"><strong>Map Hiyerarşisi:</strong> <code>Map&lt;K, V&gt;</code> <code>Collection</code>'dan türemez; anahtarlar <code>Set</code> mantığıyla tekil tutulduğu için anahtar türünde <code>equals</code>/<code>hashCode</code> kritiktir.</li>
+                <li style="margin-bottom:6px;"><strong>areAllDistinct Çalışmaları:</strong> <code>HashSet.add</code>'in tekrarda <code>false</code> dönmesinden yararlanılarak <code>StringUtil.areAllDistinct</code>, <code>ArrayUtil.areAllDistinct</code> ve <code>CollectionUtil.areAllDistinct</code> (<code>new HashSet&lt;&gt;(c).size() == c.size()</code>) yazılır.</li>
+                <li style="margin-bottom:6px;"><strong>Map&lt;K, V&gt; Giriş:</strong> <code>Collection</code>'dan <strong>türetilmez</strong> (dictionary). Anahtarlar arka planda <code>Set</code> mantığıyla tekil tutulduğu için anahtar türünde <code>equals</code> ve <code>hashCode</code> kritiktir.</li>
               </ul>
             </div>
           </article>
@@ -1294,9 +1305,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>null Tuzağı:</strong> Değer olarak <code>null</code> tutulabiliyorsa <code>get(k) == null</code> anahtarın yokluğunu kanıtlamaz; mutlaka <strong><code>containsKey(k)</code></strong> kullanılmalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>NavigableMap &amp; Anagram:</strong> <code>Score</code> enum'ında <code>floorKey(grade)</code> ile harf notu; <code>HashMap&lt;Character, Integer&gt;</code> ile anagram kontrolü.</li>
-                <li style="margin-bottom:5px;"><strong>Javadoc:</strong> <code>@param</code>, <code>@return</code>, <code>@throws</code>, <code>{@link}</code>, <code>{@code}</code>, <code>@apiNote</code>, <code>@implSpec</code>.</li>
+                <li style="margin-bottom:6px;"><strong>put/get null Tuzağı:</strong> Değer olarak <code>null</code> tutulabiliyorsa <code>get(k)</code> veya <code>put</code> dönüşüne bakarak anahtarın yokluğu anlaşılamaz; mutlaka <strong><code>containsKey(k)</code></strong> kontrolü yapılmalıdır (<code>CarInfo</code> plaka-tarih demosu).</li>
+                <li style="margin-bottom:6px;"><strong>NavigableMap &amp; Anagram:</strong> <code>Score</code> enum'ında <code>TreeMap.floorKey(grade)</code> ile not aralığı bulma, <code>StringMap&lt;V&gt;</code> ve <code>HashMap&lt;Character, Integer&gt;</code> ile <code>areAllAnagram</code>.</li>
+                <li style="margin-bottom:6px;"><strong>Javadoc:</strong> <code>javadoc -d doc *.java</code>, HTML etiketleri (<code>&lt;ul&gt;</code>, <code>&lt;pre&gt;</code>), <code>{@link}</code>, <code>{@code}</code>, <code>{@inheritDoc}</code> ve <code>@apiNote</code>/<code>@implSpec</code>.</li>
               </ul>
             </div>
           </article>
@@ -1313,8 +1324,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Kütüphane Belgeleme:</strong> <code>CollectionUtil</code> gibi yardımcı sınıflarda sözleşme (contract) ve HTML etiketli Javadoc disiplini.</li>
-                <li style="margin-bottom:5px;"><strong>Koleksiyon Altyapısı:</strong> <code>? extends</code> / <code>? super</code>, <code>ArrayList</code> vs <code>LinkedList</code> ve <code>TreeSet(Comparator)</code> ile Stream API'ye hazırlık.</li>
+                <li style="margin-bottom:6px;"><strong>Kütüphane Belgeleme:</strong> İyi bir kütüphane geliştiricisinin <code>CollectionUtil</code> gibi sınıflarda sözleşme (contract) ve HTML etiketli Javadoc açıklamalarını eksiksiz yazması gerekir.</li>
+                <li style="margin-bottom:6px;"><strong>Koleksiyon &amp; DTO Hazırlığı:</strong> <code>? extends</code> / <code>? super</code>, <code>ArrayList</code> vs <code>LinkedList</code> farkları, <code>TreeSet(Comparator)</code> ve katmanlar arası veri taşımada DTO kavramına ön hazırlık.</li>
               </ul>
             </div>
           </article>
@@ -1331,8 +1342,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Stream Kavramı:</strong> Veri tutmaz, kaynağı değiştirmez, <code>AutoCloseable</code> türevli <code>BaseStream</code>'den gelir.</li>
-                <li style="margin-bottom:5px;"><strong>Lazy Evaluation:</strong> Ara işlemlerdeki (<code>intermediate</code>) callback'ler ancak zincir sonuna <strong>terminal operation</strong> eklendiğinde çalışır. Terminal sonrası stream kapanır ve tekrar kullanılamaz.</li>
+                <li style="margin-bottom:6px;"><strong>Stream Kavramı:</strong> I/O stream'lerinden farklıdır; veri tutmazlar, kaynağı değiştirmezler (immutable bakış), <code>AutoCloseable</code> türevli <code>BaseStream</code>'den gelirler.</li>
+                <li style="margin-bottom:6px;"><strong>Intermediate vs Terminal &amp; Lazy Evaluation:</strong> Ara işlemlere geçilen callback'ler ara işlem çağrıldığında değil, yalnızca zincirin sonuna bir <strong>terminal operation</strong> eklendiğinde çalışır! Terminal işlemi sonrası stream kapanır ve aynı referansla ikinci pipeline kurulamaz.</li>
               </ul>
             </div>
           </article>
@@ -1349,8 +1360,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Metot Sınıflandırması:</strong> Static stream dönen = başlatıcı, non-static stream dönen = intermediate, stream dönmeyen = terminal.</li>
-                <li style="margin-bottom:5px;"><strong>Zincirleme filter:</strong> Tek <code>filter</code> içinde <code>&amp;&amp;</code> yerine art arda <code>.filter(...)</code> zincirlemek okunabilirliği artırır.</li>
+                <li style="margin-bottom:6px;"><strong>Pipeline Sınıflandırması:</strong> Static stream dönen = başlatıcı, non-static stream dönen = intermediate, stream dönmeyen = terminal.</li>
+                <li style="margin-bottom:6px;"><strong>ProductFactory &amp; StaffFactory:</strong> <code>BigDecimal.compareTo</code> ile maliyet aralığı ve <code>LocalDate.parse</code> ile doğum tarihi aralığı sorguları. Tek <code>filter</code> içinde <code>&amp;&amp;</code> yerine art arda <code>.filter(...)</code> zincirlemenin okunabilirliği artırdığı gösterilir.</li>
               </ul>
             </div>
           </article>
@@ -1367,8 +1378,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Enum Doğrulama:</strong> <code>DayOfWeek.valueOf</code> ile tam gün eşleme (geçersizde <code>IllegalArgumentException</code>) ve 3 harfli kısaltmalar için <code>isValid</code> kontrolü.</li>
-                <li style="margin-bottom:5px;"><strong>Stream İyileştirme Notu:</strong> Klasik <code>isValid</code> döngüsünün <code>anyMatch</code> ile çok daha yalın yazılabileceği işaret edilir.</li>
+                <li style="margin-bottom:6px;"><strong>DayOfWeek.valueOf &amp; Kısaltmalar:</strong> Tam gün adları <code>DayOfWeek.valueOf</code> ile eşlenir (geçersizde <code>IllegalArgumentException</code>); 3 harfli kısaltmalar (<code>SUN</code>, <code>MON</code>) için <code>isValid</code> kontrolü yapılır.</li>
+                <li style="margin-bottom:6px;"><strong>Geliştirme Notu:</strong> <code>isValid</code> döngüsünün ilerideki <code>anyMatch</code> metoduyla doğrudan Stream API içinde çok daha yalın yazılabileceği işaret edilir.</li>
               </ul>
             </div>
           </article>
@@ -1385,8 +1396,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>DTO Pattern:</strong> Katmanlar arası veri taşıyan, iş kuralı barındırmayan nesnelerdir.</li>
-                <li style="margin-bottom:5px;"><strong>Stream Projeksiyonu:</strong> Tüm entity'yi taşımak yerine <code>map(s -&gt; new StaffNameAgeDTO(...))</code> ile yalnızca gereken alanlar projekte edilir.</li>
+                <li style="margin-bottom:6px;"><strong>map &amp; mapToXXX:</strong> <code>Function</code> alarak elemanları başka bir türe 1-1 dönüştürür (<code>map(StaffInfo::getName)</code>, <code>mapToDouble(StaffInfo::getAge)</code>).</li>
+                <li style="margin-bottom:6px;"><strong>DTO (Data Transfer Object):</strong> İş kuralı barındırmayan veri taşıma nesneleridir. Tüm entity'yi taşımak yerine <code>map(s -&gt; new StaffNameAgeDTO(...))</code> ile yalnızca gereken alanlar projekte edilir.</li>
               </ul>
             </div>
           </article>
@@ -1403,8 +1414,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>DirectoryStream Tuzağı:</strong> İsminde <code>Stream</code> geçse de Java 8 Stream API değildir; <code>Closeable</code> olduğu için mutlaka <code>try-with-resources</code> ile açılmalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Özyinelemeli Kopyalama:</strong> <code>Files.walk(src)</code> ve <code>dest.resolve(src.relativize(p))</code> kalıbıyla dizin ağacı kopyalanır.</li>
+                <li style="margin-bottom:6px;"><strong>listFiles &amp; DirectoryStream Tuzağı:</strong> <code>File.listFiles</code>'ta <code>Objects.requireNonNull</code> uyarısı. <code>DirectoryStream</code> isminde <code>Stream</code> geçse de Java 8 Stream API değildir; <code>Closeable</code> olduğu için mutlaka <code>try-with-resources</code> içinde açılmalıdır.</li>
+                <li style="margin-bottom:6px;"><strong>Files.walk:</strong> <code>destPath.resolve(srcPath.relativize(p))</code> kalıbıyla kaynak dizin ağacı hedefe birebir kopyalanır.</li>
               </ul>
             </div>
           </article>
@@ -1421,8 +1432,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>walk vs walkFileTree:</strong> Modern kodda <code>Files.walk</code> tercih edilir; ancak dizin silme gibi çıkış anında (<code>postVisitDirectory</code>) işlem gerektiren durumlarda <code>walkFileTree</code> kullanılır.</li>
-                <li style="margin-bottom:5px;"><strong>count() Tuzağı:</strong> Kaynak boyutu biliniyorsa (<code>List</code>/dizi) <code>count()</code> ara <code>peek</code> işlemini hiç çalıştırmadan sonucu doğrudan döndürebilir.</li>
+                <li style="margin-bottom:6px;"><strong>walkFileTree &amp; FileVisitor:</strong> <code>preVisitDirectory</code>, <code>visitFile</code>, <code>visitFileFailed</code>, <code>postVisitDirectory</code>. Dizin silme gibi çıkışta (<code>postVisitDirectory</code>) işlem gerektiren senaryolarda <code>walkFileTree</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>count() Optimizasyon Tuzağı:</strong> Kaynak boyutu önceden biliniyorsa (<code>List</code>, dizi) <code>count()</code> ara <code>peek</code> işlemini hiç çalıştırmadan sonucu doğrudan döndürebilir!</li>
               </ul>
             </div>
           </article>
@@ -1439,8 +1450,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Short-Circuiting:</strong> <code>anyMatch</code> ilk <code>true</code>'da, <code>allMatch</code>/<code>noneMatch</code> ise ilk <code>false</code>'da akışı durdurup hemen döner.</li>
-                <li style="margin-bottom:5px;"><strong>Okunabilirlik &amp; peek:</strong> Mantıken birbirine çevrilebilseler de en doğal okunan seçilir; <code>peek</code> ise debug/loglama içindir.</li>
+                <li style="margin-bottom:6px;"><strong>Short-Circuiting Terminal İşlemler:</strong> <code>anyMatch</code> ilk <code>true</code>'da, <code>allMatch</code> ve <code>noneMatch</code> ise koşulu bozan ilk elemanda akışı durdurup hemen <code>boolean</code> döner.</li>
+                <li style="margin-bottom:6px;"><strong>Okunabilirlik &amp; peek:</strong> Üçü mantıken birbirine çevrilebilse de okunabilirlik için en doğal olan seçilir; <code>peek(Consumer)</code> temel olarak loglama/debug içindir.</li>
               </ul>
             </div>
           </article>
@@ -1457,8 +1468,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>takeWhile &amp; generate:</strong> Koşul bozulunca akışı kesen <code>takeWhile</code> ve <code>Stream.generate</code> + <code>limit(n)</code> ile kontrollü sonsuz akış üretimi.</li>
-                <li style="margin-bottom:5px;"><strong>findFirst Uyarısı:</strong> Boş dönebileceği için <code>Optional</code> döner; sonsuz stream'de koşul hiç sağlanmazsa sonsuza kadar bekler (mutlaka <code>limit</code> gerekir).</li>
+                <li style="margin-bottom:6px;"><strong>takeWhile &amp; generate:</strong> Koşul sağlandığı sürece alıp ilk <code>false</code>'da akışı kesen <code>takeWhile</code> (<code>while</code> döngüsü karşılığı) ve <code>Stream.generate(Supplier)</code> + <code>limit(n)</code>.</li>
+                <li style="margin-bottom:6px;"><strong>findFirst vs findAny:</strong> Her ikisi de <em>short-circuiting</em> olup <code>Optional</code> döner. Sonsuz <code>generate</code> stream'inde aranan eleman yoksa <code>findFirst</code> sonsuza kadar bekler; mutlaka <code>limit(n)</code> gerekir. <code>findAny</code> aynı sonucu garanti etmez.</li>
               </ul>
             </div>
           </article>
@@ -1475,8 +1486,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>reduce Overload'ları:</strong> Tek parametreli <code>Optional</code> döner; <code>identity</code> alan 2 parametreli overload doğrudan değer döner.</li>
-                <li style="margin-bottom:5px;"><strong>range &amp; iterate:</strong> <code>rangeClosed</code> kapalı aralık üretir; Java 9 üç parametreli <code>iterate(seed, pred, next)</code> klasik <code>for</code> döngüsünün fonksiyonel karşılığıdır.</li>
+                <li style="margin-bottom:6px;"><strong>reduce &amp; sum:</strong> Tek parametreli <code>reduce(BinaryOperator)</code> <code>Optional</code>, <code>identity</code> alan 2 parametreli overload doğrudan değer döner. <code>sum()</code> metodu <code>reduce(0, sum)</code> eşdeğeridir.</li>
+                <li style="margin-bottom:6px;"><strong>rangeClosed &amp; iterate:</strong> <code>rangeClosed</code> <code>[a, b]</code> kapalı aralık üretir. Java 9 üç parametreli <code>iterate(seed, pred, next)</code> doğrudan <code>for</code> döngüsünün fonksiyonel karşılığıdır.</li>
               </ul>
             </div>
           </article>
@@ -1493,8 +1504,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Byte Chunk Okuma:</strong> <code>IntStream.generate(() -&gt; fis.read(buf)).takeWhile(r -&gt; r != -1)</code> ile blok bazlı dosya okuma.</li>
-                <li style="margin-bottom:5px;"><strong>toArray Tuzağı:</strong> Parametresiz <code>Stream.toArray()</code> <code>Object[]</code> döner ve <code>(String[])</code> cast'i <strong>her zaman <code>ClassCastException</code> fırlatır</strong>; çözüm <code>toArray(String[]::new)</code>.</li>
+                <li style="margin-bottom:6px;"><strong>Byte Chunk Okuma:</strong> <code>FileInputStream</code> + <code>IntStream.generate(() -&gt; fis.read(buf)).takeWhile(r -&gt; r != -1)</code> ile bloklar halinde okuma.</li>
+                <li style="margin-bottom:6px;"><strong>toArray() &amp; ClassCastException Tuzağı:</strong> <code>Stream&lt;T&gt;.toArray()</code> <code>Object[]</code> döner ve bunu <code>(String[])</code> cast etmek <strong>her zaman <code>ClassCastException</code> fırlatır</strong>! Doğru yol: <code>toArray(String[]::new)</code>.</li>
               </ul>
             </div>
           </article>
@@ -1511,8 +1522,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>ordered vs unordered:</strong> <code>List</code> sıralı, <code>HashSet</code> sırasızdır; <code>distinct()</code> nesne eşitliğinde <code>equals</code>/<code>hashCode</code> kullanır.</li>
-                <li style="margin-bottom:5px;"><strong>sorted():</strong> Parametresiz çağrıda elemanlar <code>Comparable</code> olmalıdır; yoksa <code>Comparator</code> verilir (<code>ints(1, 50).distinct().limit(6).sorted()</code>).</li>
+                <li style="margin-bottom:6px;"><strong>ordered vs unordered &amp; distinct():</strong> <code>List</code> sıralı, <code>HashSet</code> sırasızdır (<code>unordered()</code> ile bilerek sırasız yapılabilir). <code>distinct()</code> <code>equals</code>/<code>hashCode</code> kullanır ve <code>ordered</code> stream'de ilk karşılaşılanı korur (<em>stable</em>).</li>
+                <li style="margin-bottom:6px;"><strong>sorted() &amp; NumericLottery:</strong> Parametresiz <code>sorted()</code> için elemanlar <code>Comparable</code> olmalıdır. <code>ints(1, 50).distinct().limit(6).sorted()</code> ile sayısal loto örneği.</li>
               </ul>
             </div>
           </article>
@@ -1529,8 +1540,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>toList vs Stream.toList():</strong> <code>Collectors.toList()</code> mutability garantisi vermez; Java 16+ için değiştirilemez <code>Stream.toList()</code> tercih edilir.</li>
-                <li style="margin-bottom:5px;"><strong>toMap &amp; flatMap:</strong> <code>toMap</code>'te aynı anahtarda <code>IllegalStateException</code> olmaması için 3. parametre merge function verilir. <code>flatMap</code> 1-N akışları düzleştirir.</li>
+                <li style="margin-bottom:6px;"><strong>toList() vs Stream.toList():</strong> <code>Collectors.toList()</code> mutable/immutable garantisi vermez; <code>toUnmodifiableList()</code> <code>null</code> kabul etmez; Java 16+ için <code>Stream.toList()</code> tercih edilir.</li>
+                <li style="margin-bottom:6px;"><strong>toMap Çakışması &amp; flatMap:</strong> 2 parametreli <code>toMap</code>'te aynı anahtarda <code>IllegalStateException</code> fırlatılır (çözüm 3. parametre <code>BinaryOperator</code> merge function). <code>flatMap</code> 1-N dönüşüm yaparak iç içe akışları düzleştirir.</li>
               </ul>
             </div>
           </article>
@@ -1547,7 +1558,7 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Hedef Tür Kontrolü:</strong> <code>toList()</code>/<code>toSet()</code> somut sınıfı garanti etmez; belirli veya mutable bir koleksiyon gerekiyorsa <code>Collectors.toCollection(ArrayList::new)</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Hedef Koleksiyon Seçimi:</strong> <code>toList()</code>/<code>toSet()</code> hangi somut sınıfın döneceğini garanti etmez; belirli veya sonradan mutasyon yapılacak bir koleksiyon isteniyorsa <code>Collectors.toCollection(ArrayList::new)</code> (veya <code>LinkedList::new</code>, <code>HashSet::new</code>) kullanılır.</li>
               </ul>
             </div>
           </article>
@@ -1564,8 +1575,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>boxed() &amp; summaryStatistics:</strong> Primitif stream'den kutulama için <code>boxed()</code> kullanılır. <code>summaryStatistics()</code> tek geçişte min/max/avg/sum/count verir.</li>
-                <li style="margin-bottom:5px;"><strong>Collectors.joining:</strong> Ayraç, ön ek ve son ek desteğiyle metinleri birleştirir; <code>Homework-004</code> döngüsüz tamamen Stream API ile çözülür.</li>
+                <li style="margin-bottom:6px;"><strong>boxed() &amp; summaryStatistics():</strong> Primitif stream'den kutulama için <code>mapToObj(p -&gt; p)</code> yerine doğrudan <code>boxed()</code> kullanılır. <code>summaryStatistics()</code> tek geçişte min/max/avg/sum/count verir.</li>
+                <li style="margin-bottom:6px;"><strong>joining &amp; Homework-004:</strong> <code>joining(&quot;, &quot;, &quot;[[ &quot;, &quot; ]]&quot;)</code> overload'ları ve <code>Homework-004</code>'ün döngüsüz tamamen Stream API ile çözümü.</li>
               </ul>
             </div>
           </article>
@@ -1582,7 +1593,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>İkili Bölümleme:</strong> Bir <code>Predicate</code>'e göre elemanları <code>true</code>/<code>false</code> gruplarına ayırır; 2. parametre olarak <code>counting()</code> veya <code>toUnmodifiableSet()</code> alabilir.</li>
+                <li style="margin-bottom:6px;"><strong>partitioningBy(Predicate):</strong> Elemanları <code>boolean</code> koşula göre <code>Map&lt;Boolean, List&lt;T&gt;&gt;</code> içinde <code>true</code>/<code>false</code> olarak iki gruba ayırır (geçen/kalan öğrenci, yaş eşiği, kâr eşiği).</li>
+                <li style="margin-bottom:6px;"><strong>İki Parametreli Overload:</strong> 2. parametre olarak <code>counting()</code> veya <code>toUnmodifiableSet()</code> verilerek alt gruplar özelleştirilir.</li>
               </ul>
             </div>
           </article>
@@ -1599,8 +1611,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>groupingBy Overload'ları:</strong> Tek parametreli <code>Map&lt;K, List&lt;T&gt;&gt;</code> üretir; 3 parametreli overload ile <code>TreeMap::new</code> gibi özel <code>Map</code> fabrikası verilir.</li>
-                <li style="margin-bottom:5px;"><strong>Score Enum:</strong> Not aralıklarını (AA–FF) filtreleyerek harf notu bulma ve geçersiz notta <code>IllegalArgumentException</code> fırlatma.</li>
+                <li style="margin-bottom:6px;"><strong>groupingBy 3 Overload:</strong> Tek parametreli <code>Map&lt;K, List&lt;T&gt;&gt;</code> üretir; 2 parametreli alt collector alır; 3 parametreli overload ise <code>TreeMap::new</code> gibi özel <code>Map</code> fabrikası alır.</li>
+                <li style="margin-bottom:6px;"><strong>Score Enum:</strong> AA–FF not aralıklarını <code>Arrays.stream(values()).filter(...)</code> ile bulma ve geçersiz notta <code>IllegalArgumentException</code> fırlatma.</li>
               </ul>
             </div>
           </article>
@@ -1617,8 +1629,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>O(log n) Score Optimizasyonu:</strong> Her sorguda stream kurmak yerine <code>static</code> blokta doldurulan <code>TreeMap</code> üzerinde <code>floorKey(grade)</code> ile nesne üretmeden harf notu bulunur.</li>
-                <li style="margin-bottom:5px;"><strong>Iterable &lt;-&gt; Stream:</strong> <code>StreamSupport.stream(iterable.spliterator(), false)</code> ve tersi için <code>stream::iterator</code> method reference'ı kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>O(log n) Score Optimizasyonu:</strong> Her sorguda stream kurmak yerine <code>static</code> blokta doldurulan <code>NavigableMap&lt;Integer, Score&gt;</code> (<code>TreeMap</code>) üzerinde <code>floorKey(grade)</code> ile ek nesne üretmeden harf notu bulunur.</li>
+                <li style="margin-bottom:6px;"><strong>Iterable &lt;-&gt; Stream &amp; DirectoryList:</strong> <code>StreamSupport.stream(iterable.spliterator(), false)</code> ve tersi için <code>stream::iterator</code> method reference'ı; <code>DirectoryList</code>'in 3 farklı yolla yazımı.</li>
               </ul>
             </div>
           </article>
@@ -1635,8 +1647,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Collectors.teeing:</strong> Tek stream geçişinde iki farklı <code>Collector</code>'ı (ör. <code>maxBy</code> + <code>minBy</code>) çalıştırıp <code>BiFunction</code> ile DTO'da birleştirir.</li>
-                <li style="margin-bottom:5px;"><strong>collectingAndThen &amp; flatMapping:</strong> Collector sonucunu son bir fonksiyondan geçirir (<code>Optional::orElseThrow</code>); <code>flatMapping</code> ise <code>groupingBy</code> içinde alt akışları düzleştirir.</li>
+                <li style="margin-bottom:6px;"><strong>Collectors.teeing (Java 12):</strong> Tek bir stream geçişi üzerinde <strong>aynı anda iki farklı <code>Collector</code></strong> (ör. <code>maxBy</code> + <code>minBy</code>) çalıştırıp sonuçlarını <code>BiFunction</code> ile <code>MinMaxProductDTO</code>'da birleştirir.</li>
+                <li style="margin-bottom:6px;"><strong>collectingAndThen &amp; flatMapping (Java 9):</strong> Collector sonucunu son fonksiyondan geçirir (<code>Optional::orElseThrow</code>, <code>Double::intValue</code>); <code>flatMapping</code> ise <code>groupingBy</code> içinde alt akışları düzleştirir.</li>
               </ul>
             </div>
           </article>
@@ -1653,8 +1665,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Paralellik &amp; Durumsuzluk:</strong> Çok çekirdekli yürütmede <code>reduce</code>/<code>collect</code> işlemleri <em>associative</em> ve <em>stateless</em> olmalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Performans Uyarısı:</strong> Küçük veri setlerinde ForkJoinPool koordinasyon maliyeti seri akıştan daha yavaş olabilir; <code>forEachOrdered</code> sıra korur ama paralelliği kısıtlar.</li>
+                <li style="margin-bottom:6px;"><strong>Paralel Akış Kuralları:</strong> <code>parallel()</code> / <code>parallelStream()</code> çok çekirdekli işlemcilerde çalışır; <code>reduce</code>/<code>collect</code> işlemleri <em>associative</em> ve <em>stateless</em> olmalıdır. <code>forEach</code> vs <code>forEachOrdered</code> farkı vurgulanır.</li>
+                <li style="margin-bottom:6px;"><strong>Performans Uyarısı:</strong> Küçük veri setlerinde thread/ForkJoinPool koordinasyon maliyeti seri akıştan daha yavaş olabilir; paylaşılabilen mutable durumlardan kaçınılmalıdır.</li>
               </ul>
             </div>
           </article>
@@ -1671,8 +1683,8 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>Yarış Durumu &amp; Lock:</strong> Paylaşılan değiştirilebilir veriye birden fazla thread erişirken oluşan <em>race condition</em>'ı önlemek için <code>Lock</code> ve senkronizasyon mekanizmaları gerekir.</li>
-                <li style="margin-bottom:5px;"><strong>Callable vs Thread:</strong> Değer döndüren ve checked exception fırlatabilen asenkron görevlerde <code>Callable</code> + <code>Future</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>Yarış Durumu (Race Condition) &amp; Lock:</strong> Birden fazla thread'in aynı paylaşılan kaynağa erişiminde oluşan yarış durumlarını önlemek için <code>Lock</code> ve senkronizasyon mekanizmaları gerekir.</li>
+                <li style="margin-bottom:6px;"><strong>Callable &amp; Proje Disiplini:</strong> Değer döndüren asenkron görevlerde <code>Callable</code>; ders içinde <code>branch</code>, <code>pull</code>, <code>commit</code> ve Maven entegrasyonu ile gerçek proje disiplini pekiştirilir.</li>
               </ul>
             </div>
           </article>
@@ -1689,9 +1701,9 @@
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Detaylı Ders Özeti)</div>
               <ul style="margin:6px 0 0; padding-left:18px;">
-                <li style="margin-bottom:5px;"><strong>I/O &amp; NIO.2 (01–15):</strong> <code>File.delete()</code> dolu dizini silemez; <code>Files.walk</code>/<code>walkFileTree</code> ile silinir. Byte akışları <code>try-with-resources</code> içinde kapatılmalı ve <code>read(buf) != -1</code> ile okunmalıdır.</li>
-                <li style="margin-bottom:5px;"><strong>Charset &amp; DataStream (16–25):</strong> Platform varsayılan charset'ine güvenmek bozulmaya yol açar (<code>StandardCharsets.UTF_8</code> kullan). <code>DataOutputStream.writeUTF</code> Modified UTF-8 yazar, sonu <code>EOFException</code> ile yakalanır.</li>
-                <li style="margin-bottom:5px;"><strong>Reader/Writer, Serialization &amp; Virtual Threads (26–31):</strong> <code>FileReader</code> yerine <code>Charset</code> alan <code>InputStreamReader</code> + <code>BufferedReader.readLine()</code> tercih edilir; serileştirme ve Java 21 Virtual Threads işlenir.</li>
+                <li style="margin-bottom:6px;"><strong>File &amp; NIO.2 (Ders 01–10):</strong> <code>File.delete()</code> dolu dizini silemez; <code>Path.of</code>, <code>Files.copy</code>, <code>Files.move</code>, <code>Files.newDirectoryStream</code>, <code>Files.walk</code> ve <code>Files.walkFileTree</code> ile dizin yedekleme ve özyinelemeli silme.</li>
+                <li style="margin-bottom:6px;"><strong>Byte Akışları &amp; Charset (Ders 11–22):</strong> <code>FileInputStream</code>/<code>OutputStream</code> mutlaka <code>try-with-resources</code> ile kapatılır ve <code>read(buf) != -1</code> ile okunur. İşletim sisteminin varsayılan charset'ine güvenmek bozulmaya yol açar; <code>StandardCharsets.UTF_8</code> ve <code>ByteBuffer</code> kullanılır.</li>
+                <li style="margin-bottom:6px;"><strong>DataStream, Buffered I/O &amp; Virtual Threads (Ders 23–31):</strong> <code>DataOutputStream.writeUTF</code> Modified UTF-8 yazar (sonu <code>EOFException</code>). <code>FileReader</code> yerine <code>Charset</code> alan <code>InputStreamReader</code> + <code>BufferedReader.readLine()</code> tercih edilir; ayrıca Serialization, Executors ve Java 21 Virtual Threads işlenir.</li>
               </ul>
             </div>
           </article>
