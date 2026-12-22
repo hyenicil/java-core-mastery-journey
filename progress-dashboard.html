@@ -511,7 +511,7 @@
     <section class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Tamamlanan Konu</div>
-        <div class="stat-value" id="stat-done">9</div>
+        <div class="stat-value" id="stat-done">10</div>
         <div class="stat-note">Commit edilip push'landı</div>
       </div>
       <div class="stat-card">
@@ -521,7 +521,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Test Dosyaları</div>
-        <div class="stat-value">9</div>
+        <div class="stat-value">10</div>
         <div class="stat-note">src/test/java/org/csystem/...</div>
       </div>
       <div class="stat-card">
@@ -854,9 +854,39 @@ ZonedDateTime utcTime = instant.atZone(ZoneId.of("UTC"));                // 05:4
 assertEquals(istanbulTime.toInstant(), utcTime.toInstant());</pre>
           </article>
 
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">10. Collections: HashSet &amp; equals() / hashCode() Sözleşmesi</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">HashCodeEqualsContractTest.java</span>
+              <span class="meta-tag">🎥 24.HAFTA - 040-28-01-2026 • 01:55:58 | 32.HAFTA - 052 • 00:14:03 (hashCode)</span>
+              <span>22 Ara 2026</span>
+            </div>
+            <p>
+              <code>HashSet</code> ve <code>HashMap</code> elemanları 2 aşamada işler: Önce <code>hashCode()</code> ile
+              ilgili <strong>kovayı (bucket)</strong> bulur, sonra sadece aynı kovadaki elemanlarla <code>equals()</code>
+              karşılaştırması yapar. <code>equals()</code> override edilip <code>hashCode()</code> edilmezse, içerik aynı
+              olsa bile iki nesne farklı kovalara düşer ve <code>HashSet</code> ikisini de ayrı eleman olarak ekler.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Sözleşme:</strong> <code>a.equals(b) == true</code> ise kesinlikle
+              <code>a.hashCode() == b.hashCode()</code> olmalıdır. <code>equals()</code> override edilen her sınıfta
+              mutlaka <code>hashCode()</code> da override edilmelidir.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Hash Tabloları &amp; Sözleşme — 24. &amp; 32. Hafta)</div>
+              <p>“Hash tabanlı koleksiyonlarda (<code>HashSet</code>, <code>HashMap</code>) arama ve tekillik kontrolünün hızlı çalışması için ilk olarak <code>hashCode()</code> metodu çağrılır. Eğer <code>hashCode()</code> iki eşit nesne için farklı değer döndürürse, koleksiyon bu nesnelerin aynı kovada olmadığını varsayar ve <code>equals()</code> metodunu hiç çağırmaz.”</p>
+              <p>“Bu yüzden <code>Objects.hash(...)</code> veya IDE/Lombok üretimi ile <code>equals</code> ve <code>hashCode</code> metotları her zaman aynı alanlar üzerinden birlikte tanımlanmalıdır.”</p>
+            </div>
+            <pre>BrokenStudent: sadece equals() var -> set.size() == 2 (farklı kovalara düştü!)
+ValidStudent: equals() + Objects.hash(id, name) -> set.size() == 1 (aynı kovada yakalandı!)</pre>
+          </article>
+
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">10. Sıradaki Modüller: Generics, Collections &amp; Exception Hiyerarşisi</h3>
+              <h3 class="topic-title">11. Sıradaki Modüller: Generics, Wildcards &amp; Exception Hiyerarşisi</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -876,7 +906,15 @@ assertEquals(istanbulTime.toInstant(), utcTime.toInstant());</pre>
         <div class="panel">
           <h2 class="section-title">🔀 Son Git Commit'leri</h2>
           <div class="commit-item">
-            <div class="commit-hash">c1502dc (feature/02)</div>
+            <div class="commit-hash">e1466cd (feature/02)</div>
+            <div class="commit-msg">docs: add Instant and ZonedDateTime topic to dashboard</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">28af9d9</div>
+            <div class="commit-msg">test: verify Instant to ZonedDateTime conversion across timezones</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">c1502dc</div>
             <div class="commit-msg">docs: add DateTime API topic and Oguz Hoca notes to dashboard</div>
           </div>
           <div class="commit-item">
