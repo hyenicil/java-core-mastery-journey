@@ -503,7 +503,7 @@
         <button class="theme-toggle" id="themeToggle" type="button">☀️ Gündüz Modu</button>
         <div class="branch-pill">
           <span class="dot"></span>
-          <span>branch: feature/02-datetime-and-collections</span>
+          <span>branch: feature/03-nested-classes-and-builder</span>
         </div>
       </div>
     </header>
@@ -516,8 +516,8 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Üzerinde Çalışılan</div>
-        <div class="stat-value" id="stat-wip">0</div>
-        <div class="stat-note">Yeni konu bekleniyor</div>
+        <div class="stat-value" id="stat-wip">1</div>
+        <div class="stat-note">13. Hafta: Nested Types</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Test Dosyaları</div>
@@ -575,7 +575,8 @@
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 6. Hafta)</div>
               <p>“<code>IEEE 754</code> formatında yuvarlama hataları (rounding errors) söz konusu olabilmektedir.
                 <code>BigDecimal</code> sınıfı ile gerçek sayı işlemlerine ilişkin yuvarlamaların (rounding) nasıl
-                yapılacağı belirlenebilir; bu anlamda yuvarlama yapılmaması da belirlenebilir.”</p>
+                yapılacağı belirlenebilir; bu anlamda yuvarlama yapılmaması da belirlenebilir.”
+              </p>
               <p>“Bu sınıflar (<code>BigDecimal</code> ve <code>BigInteger</code>) ile yapılan işlemler çok fazla makine
                 komutu gerektirdiğinden <strong>maliyetli</strong> oldukları unutulmamalıdır. Gerekmediği halde
                 kullanılması gibi durumlara dikkat edilmelidir. Her ikisi de <code>immutable</code> sınıflardır.”</p>
@@ -583,7 +584,8 @@
                 sayı biçiminde ele alınır. Alınan yazı sayıya çevrilemeyecek bir formattaysa exception oluşur. Eşitlik
                 karşılaştırması <code>equals</code> metodu ile belirlenen yuvarlama yöntemine göre yapılır;
                 <code>double</code> karşılaştırmasında ise <code>Math.abs(c - d) &lt; delta</code> yaklaşımı veya JUnit
-                <code>assertEquals</code> delta overload'ları kullanılır.”</p>
+                <code>assertEquals</code> delta overload'ları kullanılır.”
+              </p>
             </div>
             <pre>BigDecimal a = new BigDecimal("0.1");
 BigDecimal b = new BigDecimal("0.2");
@@ -616,7 +618,8 @@ assertEquals(new BigDecimal("0.3"), a.add(b));</pre>
               <p>“Değişken sayıda argüman alan metotlara Java dünyasında <strong>variable length arguments
                   method</strong> ya da kısaca <strong>varargs</strong> method denir. Metot yazılırken
                 <code>... (ellipsis)</code> atomu kullanıldığından bazı kaynaklarda <strong>ellipsis parametreli
-                  metotlar</strong> da denilmektedir.”</p>
+                  metotlar</strong> da denilmektedir.”
+              </p>
               <p>“Ellipsis parametresi metot bildirimi açısından arka planda aslında bir <strong>dizi
                   referansıdır</strong> (<code>int... ints</code>). Ellipsis parametresi metodun <strong>son
                   parametresi</strong> olmalıdır; bu durumda bir metodun birden fazla ellipsis parametresi olamaz.”</p>
@@ -657,9 +660,11 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
               <p>“<code>System.currentTimeMillis()</code> metodu <code>01.01.1970 00:00:00 UTC</code> (epoch time)
                 zamanından çağrıldığı ana kadar geçen milisaniye sayısına geri döner. <code>System.nanoTime()</code> ise
                 <code>currentTimeMillis</code> metodundan görece daha hassas olacak şekilde nano-saniye mertebesinde
-                bilgi döndürür; hassas ölçümlerde bu metodun kullanılması tavsiye edilir.”</p>
+                bilgi döndürür; hassas ölçümlerde bu metodun kullanılması tavsiye edilir.”
+              </p>
               <p>“Ayrıca pratikte <code>Google Guava</code> ve <code>Apache Commons</code> kütüphanelerindeki
-                <code>StopWatch</code> sınıfları da bu iş için tasarlanmıştır.”</p>
+                <code>StopWatch</code> sınıfları da bu iş için tasarlanmıştır.”
+              </p>
             </div>
           </article>
 
@@ -689,7 +694,8 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
                 etmek için <code>equals</code> metodu kullanılmalıdır.”</p>
               <p>“Çift tırnakla yazılan literal String ifadeleri derleme/yükleme aşamasında <strong>String Pool</strong>
                 içinde tutulur ve aynı metin tekrar kullanıldığında yeni nesne açılmaz. Ancak
-                <code>new String(...)</code> çağrısı her zaman Heap üzerinde yeni bir nesne oluşturur.”</p>
+                <code>new String(...)</code> çağrısı her zaman Heap üzerinde yeni bir nesne oluşturur.”
+              </p>
             </div>
           </article>
 
@@ -722,7 +728,8 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
                 ekleme işlemi bellekte yeni bir nesne üretilmesine yol açar.”</p>
               <p>“Bu yüzden döngü içinde binlerce kez <code>+=</code> ile String birleştirmek ciddi bellek ve GC
                 (Garbage Collector) maliyeti oluşturur. Değiştirilebilir (mutable) tampon kullanan
-                <code>StringBuilder</code> ile aynı işlem çok daha hızlı ve az bellek harcayarak tamamlanır.”</p>
+                <code>StringBuilder</code> ile aynı işlem çok daha hızlı ve az bellek harcayarak tamamlanır.”
+              </p>
             </div>
           </article>
 
@@ -782,9 +789,15 @@ bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
               <strong><code>.equals()</code></strong> kullan.
             </div>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Sarmalayan Sınıflar &amp; Autoboxing — 12. Hafta)</div>
-              <p>“Java'da temel (primitive) türlerin her birinin karşılığı olan <strong>sarmalayan sınıflar (wrapper classes)</strong> vardır ve bunların hepsi <code>immutable</code> sınıflardır.”</p>
-              <p>“Autoboxing mekanizması arka planda <code>new Integer(...)</code> yerine <code>Integer.valueOf(...)</code> fabrika metodunu çağırır. <code>Integer</code> ve <code>Long</code> gibi tam sayı sarmalayıcıları <code>-128..127</code> aralığını önbelleğe alır; ancak bu aralık dışına çıkıldığında yeni nesne yaratıldığı için <code>==</code> operatörü <code>false</code> verir. Bu yüzden referans türlerinde değer eşitliği için her zaman <code>equals</code> kullanılmalıdır.”</p>
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Sarmalayan Sınıflar &amp; Autoboxing — 12.
+                Hafta)</div>
+              <p>“Java'da temel (primitive) türlerin her birinin karşılığı olan <strong>sarmalayan sınıflar (wrapper
+                  classes)</strong> vardır ve bunların hepsi <code>immutable</code> sınıflardır.”</p>
+              <p>“Autoboxing mekanizması arka planda <code>new Integer(...)</code> yerine
+                <code>Integer.valueOf(...)</code> fabrika metodunu çağırır. <code>Integer</code> ve <code>Long</code>
+                gibi tam sayı sarmalayıcıları <code>-128..127</code> aralığını önbelleğe alır; ancak bu aralık dışına
+                çıkıldığında yeni nesne yaratıldığı için <code>==</code> operatörü <code>false</code> verir. Bu yüzden
+                referans türlerinde değer eşitliği için her zaman <code>equals</code> kullanılmalıdır.”</p>
             </div>
             <pre>Integer a = 127, b = 127; // assertSame(a, b) -> true
 Integer x = 128, y = 128; // assertNotSame(x, y) -> true, assertEquals(x, y) -> true
@@ -805,18 +818,28 @@ Float f1 = 127F, f2 = 127F; // assertNotSame(f1, f2) -> true (Float'ta cache yok
               Java 8 ile gelen <code>LocalDate</code>, <code>LocalTime</code> ve <code>LocalDateTime</code> sınıfları
               <strong>immutable</strong> (değiştirilemez) olarak tasarlanmıştır. <code>date.plusDays(10)</code>
               mevcut nesneyi değiştirmez, yeni bir <code>LocalDate</code> referansı döndürür. Aylar <code>1</code>'den
-              başlar (<code>getMonthValue()</code> → <code>12</code>, <code>getMonth()</code> → <code>Month.DECEMBER</code>).
+              başlar (<code>getMonthValue()</code> → <code>12</code>, <code>getMonth()</code> →
+              <code>Month.DECEMBER</code>).
             </p>
             <div class="golden-rule">
               <strong>Altın Kural:</strong> Eski <code>Date</code> ve <code>Calendar</code> sınıfları mutable ve kötü
-              tasarımlıdır. Yeni kodlarda daima <code>java.time</code> sınıflarını kullan; <code>plus*</code>/<code>minus*</code>
+              tasarımlıdır. Yeni kodlarda daima <code>java.time</code> sınıflarını kullan;
+              <code>plus*</code>/<code>minus*</code>
               metotlarının dönüş değerini mutlaka bir değişkene ata.
             </div>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 12. Hafta)</div>
-              <p>“<code>Java 1.0</code> ile eklenen <code>java.util.Date</code> sınıfının pek çok elemanı deprecated olmuştur. <code>Java 1.1</code> ile eklenen <code>Calendar</code> ve <code>GregorianCalendar</code> sınıflarının genel olarak tasarımları kötüdür ve tarih ile zaman kavramlarını ayırmaz. Ayrıca <code>Date</code> ve <code>Calendar</code> sınıfları <strong>immutable değildir</strong>.”</p>
-              <p>“<code>Java 8</code> ile eklenen <code>LocalDate</code>, <code>LocalTime</code> ve <code>LocalDateTime</code> sınıflarının ctor'ları <strong>private</strong> olarak bildirilmiştir; nesne yaratmak için <code>of</code> <strong>factory</strong> metotları kullanılır. Ay bilgisi <code>1</code> değerinden başlar; <code>Month</code> enum sınıfı ile de verilebilir veya elde edilebilir.”</p>
-              <p>“Bu sınıflar immutable olduğundan veri elemanlarını değiştiren metotlar <strong>yeni bir nesne referansına</strong> dönerler. Nano-saniye mertebesinde değer tutabilirler ve <code>toString</code> metotları <code>ISO-8601</code> standardına göre formatlı bir yazıya geri döner.”</p>
+              <p>“<code>Java 1.0</code> ile eklenen <code>java.util.Date</code> sınıfının pek çok elemanı deprecated
+                olmuştur. <code>Java 1.1</code> ile eklenen <code>Calendar</code> ve <code>GregorianCalendar</code>
+                sınıflarının genel olarak tasarımları kötüdür ve tarih ile zaman kavramlarını ayırmaz. Ayrıca
+                <code>Date</code> ve <code>Calendar</code> sınıfları <strong>immutable değildir</strong>.”</p>
+              <p>“<code>Java 8</code> ile eklenen <code>LocalDate</code>, <code>LocalTime</code> ve
+                <code>LocalDateTime</code> sınıflarının ctor'ları <strong>private</strong> olarak bildirilmiştir; nesne
+                yaratmak için <code>of</code> <strong>factory</strong> metotları kullanılır. Ay bilgisi <code>1</code>
+                değerinden başlar; <code>Month</code> enum sınıfı ile de verilebilir veya elde edilebilir.”</p>
+              <p>“Bu sınıflar immutable olduğundan veri elemanlarını değiştiren metotlar <strong>yeni bir nesne
+                  referansına</strong> dönerler. Nano-saniye mertebesinde değer tutabilirler ve <code>toString</code>
+                metotları <code>ISO-8601</code> standardına göre formatlı bir yazıya geri döner.”</p>
             </div>
             <pre>LocalDate date = LocalDate.of(2026, Month.DECEMBER, 20);
 LocalDate newDate = date.plusDays(10); // date değişmez, newDate = 2026-12-30
@@ -844,9 +867,15 @@ assertNotSame(date, newDate);</pre>
               kullanıcıya bölgesel saat göstermek veya saat dilimi çevirmek için <code>ZonedDateTime</code> kullan.
             </div>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Zone Zamanları &amp; Java 8 Tasarımı — 12. Hafta)</div>
-              <p>“Java 8 tarih-zaman mimarisi yerel tarih-zaman (<code>LocalDateTime</code>), makine/evrensel zaman (<code>Instant</code>) ve bölge/zone zamanı (<code>ZonedDateTime</code>) kavramlarını birbirinden net şekilde ayırmıştır.”</p>
-              <p>“Aynı <code>Instant</code> farklı <code>ZoneId</code> değerleriyle <code>atZone(...)</code> üzerinden dönüştürüldüğünde farklı yerel saatler (ör. UTC 05:45 vs İstanbul 08:45) verir, ancak <code>toInstant()</code> ile tekrar evrensel ana dönüldüğünde ikisi de birebir aynı anı işaret eder.”</p>
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Zone Zamanları &amp; Java 8 Tasarımı — 12.
+                Hafta)</div>
+              <p>“Java 8 tarih-zaman mimarisi yerel tarih-zaman (<code>LocalDateTime</code>), makine/evrensel zaman
+                (<code>Instant</code>) ve bölge/zone zamanı (<code>ZonedDateTime</code>) kavramlarını birbirinden net
+                şekilde ayırmıştır.”</p>
+              <p>“Aynı <code>Instant</code> farklı <code>ZoneId</code> değerleriyle <code>atZone(...)</code> üzerinden
+                dönüştürüldüğünde farklı yerel saatler (ör. UTC 05:45 vs İstanbul 08:45) verir, ancak
+                <code>toInstant()</code> ile tekrar evrensel ana dönüldüğünde ikisi de birebir aynı anı işaret eder.”
+              </p>
             </div>
             <pre>Instant instant = Instant.parse("2026-12-21T05:45:00Z");
 ZonedDateTime istanbulTime = instant.atZone(ZoneId.of("Europe/Istanbul")); // 08:45
@@ -861,13 +890,16 @@ assertEquals(istanbulTime.toInstant(), utcTime.toInstant());</pre>
             </div>
             <div class="meta-row">
               <span class="meta-tag">HashCodeEqualsContractTest.java</span>
-              <span class="meta-tag">🎥 24.HAFTA - 040-28-01-2026 • 01:55:58 | 32.HAFTA - 052 • 00:14:03 (hashCode)</span>
+              <span class="meta-tag">🎥 24.HAFTA - 040-28-01-2026 • 01:55:58 | 32.HAFTA - 052 • 00:14:03
+                (hashCode)</span>
               <span>22 Ara 2026</span>
             </div>
             <p>
               <code>HashSet</code> ve <code>HashMap</code> elemanları 2 aşamada işler: Önce <code>hashCode()</code> ile
-              ilgili <strong>kovayı (bucket)</strong> bulur, sonra sadece aynı kovadaki elemanlarla <code>equals()</code>
-              karşılaştırması yapar. <code>equals()</code> override edilip <code>hashCode()</code> edilmezse, içerik aynı
+              ilgili <strong>kovayı (bucket)</strong> bulur, sonra sadece aynı kovadaki elemanlarla
+              <code>equals()</code>
+              karşılaştırması yapar. <code>equals()</code> override edilip <code>hashCode()</code> edilmezse, içerik
+              aynı
               olsa bile iki nesne farklı kovalara düşer ve <code>HashSet</code> ikisini de ayrı eleman olarak ekler.
             </p>
             <div class="golden-rule">
@@ -876,26 +908,57 @@ assertEquals(istanbulTime.toInstant(), utcTime.toInstant());</pre>
               mutlaka <code>hashCode()</code> da override edilmelidir.
             </div>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Hash Tabloları &amp; Sözleşme — 24. &amp; 32. Hafta)</div>
-              <p>“Hash tabanlı koleksiyonlarda (<code>HashSet</code>, <code>HashMap</code>) arama ve tekillik kontrolünün hızlı çalışması için ilk olarak <code>hashCode()</code> metodu çağrılır. Eğer <code>hashCode()</code> iki eşit nesne için farklı değer döndürürse, koleksiyon bu nesnelerin aynı kovada olmadığını varsayar ve <code>equals()</code> metodunu hiç çağırmaz.”</p>
-              <p>“Bu yüzden <code>Objects.hash(...)</code> veya IDE/Lombok üretimi ile <code>equals</code> ve <code>hashCode</code> metotları her zaman aynı alanlar üzerinden birlikte tanımlanmalıdır.”</p>
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Hash Tabloları &amp; Sözleşme — 24. &amp;
+                32. Hafta)</div>
+              <p>“Hash tabanlı koleksiyonlarda (<code>HashSet</code>, <code>HashMap</code>) arama ve tekillik
+                kontrolünün hızlı çalışması için ilk olarak <code>hashCode()</code> metodu çağrılır. Eğer
+                <code>hashCode()</code> iki eşit nesne için farklı değer döndürürse, koleksiyon bu nesnelerin aynı
+                kovada olmadığını varsayar ve <code>equals()</code> metodunu hiç çağırmaz.”</p>
+              <p>“Bu yüzden <code>Objects.hash(...)</code> veya IDE/Lombok üretimi ile <code>equals</code> ve
+                <code>hashCode</code> metotları her zaman aynı alanlar üzerinden birlikte tanımlanmalıdır.”</p>
             </div>
             <pre>BrokenStudent: sadece equals() var -> set.size() == 2 (farklı kovalara düştü!)
 ValidStudent: equals() + Objects.hash(id, name) -> set.size() == 1 (aynı kovada yakalandı!)</pre>
           </article>
 
+          <article class="topic-card" data-status="wip">
+            <div class="topic-header">
+              <h3 class="topic-title">11. 13. Hafta: Nested Types (Static Nested, Inner &amp; Local Classes)</h3>
+              <span class="badge badge-wip">Devam Ediyor</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">feature/03-nested-classes-and-builder</span>
+              <span class="meta-tag">🎥 13.HAFTA - 022 • 00:55:09 | 023 • 00:26:32</span>
+              <span>22 Ara 2026</span>
+            </div>
+            <p>
+              Top-level türler dışında Java'da sınıf içinde sınıf bildirimleri yapılabilir:
+              <strong>Local Classes</strong>, <strong>Nested (Static) Classes</strong>,
+              <strong>Inner (Non-static) Classes</strong>, <strong>Anonymous Classes</strong>,
+              <strong>Lambda Expressions</strong> ve <strong>Method References</strong>.
+            </p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Nested Types — 13. Hafta)</div>
+              <p>“Herhangi bir user defined type (UDT) içerisinde bildirilmemiş türlere <strong>top level types</strong>, hiçbir UDT içinde bildirilmemiş sınıflara <strong>top level classes</strong> denir.”</p>
+              <p>“İç içe sınıf bildirimleri şunlardır: <em>local classes, nested classes, inner classes, anonymous classes, lambda expressions (Java 8) ve method reference (Java 8)</em>.”</p>
+            </div>
+          </article>
+
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">11. Sıradaki Modüller: Generics, Wildcards &amp; Exception Hiyerarşisi</h3>
+              <h3 class="topic-title">12. Hafta Hafta Yol Haritası (14.–61. Haftalar &amp; Dosyalar Serisi)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">feature/02-datetime-and-collections</span>
+              <span class="meta-tag">CURRICULUM_ROADMAP.md</span>
+              <span class="meta-tag">138 Video Transkripti Eşlendi</span>
             </div>
             <p>
-              <code>PassByValueTest</code> commit edilip <code>feature/01</code> tamamlandıktan sonra
-              <code>java.time</code> (<code>LocalDateTime</code>, <code>ZonedDateTime</code>, <code>Instant</code>),
-              Exception hiyerarşisi ve Collections/Generics konularına geçilecek.
+              <strong>14.–15. Hafta:</strong> Inner Classes, Builder Pattern, Anonim Sınıflar, Timer &amp; TimeUnit.<br />
+              <strong>16.–18. Hafta:</strong> Alarm/GeriSayım Projeleri, Lambda Expressions, Method Reference.<br />
+              <strong>19.–20. Hafta:</strong> @Annotation, Reflection Temelleri, Logging (SLF4J), Lombok.<br />
+              <strong>21.–40. Hafta:</strong> Iterable/Iterator, Optional, Generics (Invariance/Covariance), Comparable, Collections &amp; Hashing.<br />
+              <strong>41.–61. Hafta &amp; Dosyalar:</strong> Stream API, NIO.2/I/O, Serialization, Concurrency, Virtual Threads &amp; TCP.
             </p>
           </article>
 
@@ -906,16 +969,16 @@ ValidStudent: equals() + Objects.hash(id, name) -> set.size() == 1 (aynı kovada
         <div class="panel">
           <h2 class="section-title">🔀 Son Git Commit'leri</h2>
           <div class="commit-item">
-            <div class="commit-hash">e1466cd (feature/02)</div>
-            <div class="commit-msg">docs: add Instant and ZonedDateTime topic to dashboard</div>
+            <div class="commit-hash">2bb4c71 (feature/02)</div>
+            <div class="commit-msg">docs: update curriculum roadmap with all 61 weeks from SRT transcripts</div>
           </div>
           <div class="commit-item">
-            <div class="commit-hash">28af9d9</div>
-            <div class="commit-msg">test: verify Instant to ZonedDateTime conversion across timezones</div>
+            <div class="commit-hash">f106c3a</div>
+            <div class="commit-msg">docs: add HashSet equals/hashCode contract topic to dashboard</div>
           </div>
           <div class="commit-item">
-            <div class="commit-hash">c1502dc</div>
-            <div class="commit-msg">docs: add DateTime API topic and Oguz Hoca notes to dashboard</div>
+            <div class="commit-hash">a3eff47</div>
+            <div class="commit-msg">test: verify HashSet equals and hashCode contract</div>
           </div>
           <div class="commit-item">
             <div class="commit-hash">b91ac70</div>
