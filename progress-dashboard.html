@@ -511,7 +511,7 @@
     <section class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Tamamlanan Konu</div>
-        <div class="stat-value" id="stat-done">8</div>
+        <div class="stat-value" id="stat-done">9</div>
         <div class="stat-note">Commit edilip push'landı</div>
       </div>
       <div class="stat-card">
@@ -521,7 +521,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Test Dosyaları</div>
-        <div class="stat-value">8</div>
+        <div class="stat-value">9</div>
         <div class="stat-note">src/test/java/org/csystem/...</div>
       </div>
       <div class="stat-card">
@@ -823,9 +823,40 @@ LocalDate newDate = date.plusDays(10); // date değişmez, newDate = 2026-12-30
 assertNotSame(date, newDate);</pre>
           </article>
 
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">9. Instant &amp; ZonedDateTime (Evrensel An vs Saat Dilimi)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">ZonedAndInstantTest.java</span>
+              <span class="meta-tag">🎥 12.HAFTA - 021-06-11-1025 • 00:03:01 - 00:03:29 (Zone Zamanları)</span>
+              <span>22 Ara 2026</span>
+            </div>
+            <p>
+              <code>Instant</code>, <code>01.01.1970 UTC</code> (Epoch) anından itibaren geçen zamanı saat diliminden
+              bağımsız (evrensel an) olarak tutar. <code>ZonedDateTime</code> ise bir anı belirli bir
+              <code>ZoneId</code> (<code>Europe/Istanbul</code>, <code>UTC</code> vb.) ile birleştirerek bölgesel saat
+              gösterimi ve yaz/kış saati (DST) dönüşümleri yapar.
+            </p>
+            <div class="golden-rule">
+              <strong>Altın Kural:</strong> Veritabanı ve loglarda evrensel an için daima <code>Instant</code>,
+              kullanıcıya bölgesel saat göstermek veya saat dilimi çevirmek için <code>ZonedDateTime</code> kullan.
+            </div>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Zone Zamanları &amp; Java 8 Tasarımı — 12. Hafta)</div>
+              <p>“Java 8 tarih-zaman mimarisi yerel tarih-zaman (<code>LocalDateTime</code>), makine/evrensel zaman (<code>Instant</code>) ve bölge/zone zamanı (<code>ZonedDateTime</code>) kavramlarını birbirinden net şekilde ayırmıştır.”</p>
+              <p>“Aynı <code>Instant</code> farklı <code>ZoneId</code> değerleriyle <code>atZone(...)</code> üzerinden dönüştürüldüğünde farklı yerel saatler (ör. UTC 05:45 vs İstanbul 08:45) verir, ancak <code>toInstant()</code> ile tekrar evrensel ana dönüldüğünde ikisi de birebir aynı anı işaret eder.”</p>
+            </div>
+            <pre>Instant instant = Instant.parse("2026-12-21T05:45:00Z");
+ZonedDateTime istanbulTime = instant.atZone(ZoneId.of("Europe/Istanbul")); // 08:45
+ZonedDateTime utcTime = instant.atZone(ZoneId.of("UTC"));                // 05:45
+assertEquals(istanbulTime.toInstant(), utcTime.toInstant());</pre>
+          </article>
+
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">9. Sıradaki Modüller: ZonedDateTime, Instant, Generics &amp; Collections</h3>
+              <h3 class="topic-title">10. Sıradaki Modüller: Generics, Collections &amp; Exception Hiyerarşisi</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -845,7 +876,15 @@ assertNotSame(date, newDate);</pre>
         <div class="panel">
           <h2 class="section-title">🔀 Son Git Commit'leri</h2>
           <div class="commit-item">
-            <div class="commit-hash">4949045 (feature/01)</div>
+            <div class="commit-hash">c1502dc (feature/02)</div>
+            <div class="commit-msg">docs: add DateTime API topic and Oguz Hoca notes to dashboard</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">b91ac70</div>
+            <div class="commit-msg">test: verify java.time immutability, factory methods and 1-based months</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-hash">4949045</div>
             <div class="commit-msg">docs: start topic cards collapsed by default in dashboard</div>
           </div>
           <div class="commit-item">
