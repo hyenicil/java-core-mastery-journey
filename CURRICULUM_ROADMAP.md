@@ -1,65 +1,74 @@
-# Oğuz Karan — Java ile Uygulama Geliştirme 1: Tam Haftalık Müfredat Haritası (SRT + Ders Notları)
+# Oğuz Karan — Java ile Uygulama Geliştirme 1: Hafta Hafta Müfredat (1.–61. Hafta + Dosyalar)
 
-Bu harita, `transcripts/` altındaki **138 adet video transkriptinin** (`1.HAFTA`–`61.HAFTA` + `Dosyalar` serisi) ve `OzetNotlar.md` dosyasının taranmasıyla **birebir video zaman damgalarına** göre çıkarılmıştır.
+Her hafta tek tek 	ranscripts/ altındaki 138 video transkripti ve OzetNotlar.md ile eşleştirilerek çıkarılmıştır.
 
----
-
-## ✅ 1.–12. Haftalar (Tamamlandı)
-* **1.–2. Hafta (`001`–`004`):** Maven (`.m2`, `<systemPath>`, GitHub Remote Repo, Central), Git/GitHub temelleri, Yazılımda Test Süreçleri & JUnit/Jupiter.
-* **3. Hafta (`005`–`006`):** Java 10 `var` Değişkenler (Type Inference), Kodun Çalışma Süresinin Ölçülmesi (`System.nanoTime`, `StopWatch`) → `TimeMeasurementTest.java` ✅
-* **4.–5. Hafta (`007`–`010`):** `currentTimeMillis` vs `nanoTime`, Varargs / Ellipsis (`...`) & Overload → `VarargsOverloadTest.java` ✅, Git Branching/Merging.
-* **6.–7. Hafta (`011`–`013`):** `BigDecimal` ve `BigInteger` (IEEE 754) → `PrecisionTest.java` ✅, Git Pull Request / Merge.
-* **8.–10. Hafta (`014`–`017`):** Linux & VM kurulumu, Dizin Yapısı, Kullanıcı/Grup, `chmod`, `stdin`/`stdout`/`stderr`.
-* **11.–12. Hafta (`018`–`021`):** Tarih-Zaman İşlemleri (`Date`, `Calendar`, `GregorianCalendar`, `LocalDate`/`LocalTime`/`LocalDateTime`, `Instant`, `ZonedDateTime`, `ChronoUnit`) → `DateTimeApiTest.java`, `ZonedAndInstantTest.java` ✅ *(+ `StringPoolTest`, `StringPerformanceTest`, `PassByValueTest`, `IntegerCacheTest` ✅)*
-
----
-
-## 🎯 13.–20. Haftalar (Şu Anki Çalışma Hattımız)
-
-### 📌 13. Hafta (`022` `11.11.2025` & `023` `13.11.2025`) — ŞU AN BURADAYIZ
-* **API, Library ve Framework Kavramları** (`022` • `00:40:45–00:54:18`)
-* **Nested Types Sınıflandırması** (`022` • `00:55:09–01:42:03`)
-* **Local Classes & Nested (Static) Classes** (`023` • `00:26:32–02:11:26`)
-* Anonim sınıflar ve Lambda karşılaştırmasına giriş (`023` • `00:40:31–01:27:52`)
-
-### 📌 14. Hafta (`024` `18.11.2025` & `025` `20.11.2025`)
-* **Inner Classes (Non-static Nested Classes)** (`024` • `00:05:01–01:29:47`)
-* **Builder Pattern** (`024` • `01:02:37`, `025` • `00:42:24–02:04:43`)
-
-### 📌 15. Hafta (`026` `25.11.2025`)
-* **Anonim Sınıflar (Anonymous Classes) & Local Classes** (`026` • `00:14:37–02:17:23`)
-* **`java.util.Timer` & `TimeUnit`** (`026` • `01:32:43–02:04:21`)
-
-### 📌 16. Hafta (`027` `02.12.2025` & `028` `04.12.2025`)
-* **Scheduler / Alarm / CountdownTimer (`TimeUnit`)** (`027` • `01:04:13–01:54:00`, `028` • `00:02:31–02:23:51`)
-* **Lambda İfadelerine Giriş** (`028` • `01:30:39–01:55:49`)
-
-### 📌 17.–18. Hafta (`029` `09.12.2025`, `030` `16.12.2025`, `031` `18.12.2025`)
-* **Lambda İfadeleri & `@FunctionalInterface`** (`029` • `00:52:27–02:25:21`, `030` • `00:09:16–01:59:23`)
-* **Method Reference (`::`)** (`031` • `00:01:06–02:25:39`)
-
-### 📌 19. Hafta (`032` `23.12.2025` & `033` `25.12.2025`)
-* **`@Annotation`** (`@Retention`, `@Target`, `@FunctionalInterface`, `@Override`, `@Deprecated`) (`032` • `00:24:05–01:49:41`)
-* **Temel Reflection İşlemleri** (`033` • `00:05:17–02:01:46`) & Logging/Lombok'a giriş
-
-### 📌 20. Hafta (`034` `30.12.2025`)
-* **Logging (`SLF4J` / `Logger`)** (`034` • `00:00:19–01:47:09`)
-* **Lombok (`@Builder` vb.)** (`034` • `00:55:39–01:53:26`)
-
----
-
-## 📚 21.–40. Haftalar (İleri Core Java, Generics & Collections)
-* **21.–26. Hafta (`035`–`044`):** Logging (`Log4j`, `SLF4J`, `Logback`), Lombok, Reflection derinleşme, Custom Annotations & `@SuppressWarnings`, `record`.
-* **27.–29. Hafta (`045`–`049`):** `Iterable` & `Iterator` (`046`–`048`), `Optional` / `OptionalInt` / `OptionalLong` / `OptionalDouble` (`048`–`049`).
-* **30.–31. Hafta (`050`–`051`):** Generics: **Invariance, Covariance, Contravariance & Wildcards** (`050` • `00:06:56–02:07:59`), `Objects` sınıfı & `Comparable` (`051`).
-* **32.–35. Hafta (`052`–`057`):** Collections (`Vector`, `Stack`, `Queue`, `Comparator`).
-* **36.–40. Hafta (`058`–`065`):** Hashing, `hashCode()` & `equals()` *(Bonus: `HashCodeEqualsContractTest.java` ✅)*, `HashSet`, `TreeSet`, `HashMap`, `TreeMap`, Javadoc.
-
----
-
-## 🚀 41.–61. Haftalar & `Dosyalar` Serisi (Stream API, I/O, NIO.2, Concurrency)
-* **41.–45. Hafta (`066`–`073`):** Stream API temelleri (`filter`, `Predicate`, `partition`), Reflection callbacks, `Enum`, `Factory`, `Singleton`, DTO Builder.
-* **46.–48. Hafta (`074`–`079`):** `java.nio.file` (`Files`, `DirectoryStream`, `walkFileTree`, `FileVisitor`).
-* **49.–58. Hafta (`080`–`101`):** Stream API derinleşme (`flatMap`, `MapReduce`, `Collectors.groupingBy`, `partitioningBy`, `IntStream`, `CSV`/text parse).
-* **59.–61. Hafta (`102`–`107`):** `Collectors.summarizing*`, `Future`, `Callable`, `Thread` & `Lock`, Database/SQL entegrasyonu.
-* **`Dosyalar` Paralel Serisi (29 Video):** `java.io` (`File`, `FileInputStream`/`OutputStream`, `DataOutputStream.writeUTF`, `Serialization`), NIO.2 (`Path.of`, `Channel`, `ByteBuffer`), Concurrency (`Executors`, Java 21 **Virtual Threads / Sanal İplikler**) ve TCP/Socket temelleri.
+- ✅ **1. Hafta:** Maven Temelleri, Git/GitHub & Kurs Yol Haritası — *pom.xml • 001 (12.08.2025), 002 (14.08.2025)*
+  - > Oğuz Hoca: Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo.
+- ✅ **2. Hafta:** Yazılımda Test Süreçleri, JUnit 5 (Jupiter) & Git Remote Repo — *003 (19.08.2025), 004 (21.08.2025)*
+  - > Oğuz Hoca: Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi).
+- 🔄 **3. Hafta:** Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime) — *TimeMeasurementTest.java ✅ • 005 (26.08.2025), 006 (28.08.2025 • 02:13:31)*
+  - > Oğuz Hoca: var bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime/StopWatch kullanılır.
+- ✅ **4. Hafta:** StopWatch, Varargs (Ellipsis ...) & Git Dağıtık VCS — *VarargsOverloadTest.java ✅ • 007 (02.09.2025 • 02:14:22), 008 (04.09.2025)*
+  - > Oğuz Hoca: Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır.
+- ✅ **5. Hafta:** Git Branching, Merging, Conflict & Maven pom.xml — *009 (09.09.2025), 010 (11.09.2025)*
+- ✅ **6. Hafta:** IEEE 754 Kayan Nokta Hassasiyeti, BigDecimal & BigInteger — *PrecisionTest.java ✅ • 011 (16.09.2025 • 00:28:16)*
+  - > Oğuz Hoca: BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; her ikisi de immutable'dır.
+- ✅ **7. Hafta:** Git Pull Request, Merge & BigDecimal Tekrar — *012 (23.09.2025), 013 (25.09.2025)*
+- ✅ **8. Hafta:** Linux & Sanal Makine (VM) Kurulumu (+ String Immutability) — *StringPerformanceTest.java ✅ • 014 (02.10.2025 • 00:24:06)*
+- ✅ **9. Hafta:** Linux Dizin Yapısı, Kullanıcı & Grup Yönetimi — *015 (07.10.2025), 016 (09.10.2025)*
+- ✅ **10. Hafta:** Linux Dosya Erişim Hakları (chmod) & Standart Akışlar — *017 (16.10.2025 • 00:40:52 & 01:36:28)*
+- ✅ **11. Hafta:** Tarih-Zaman İşlemlerine Giriş (Epoch, Gregorian, StopWatch) — *018 (21.10.2025 • 02:27:28), 019 (23.10.2025 • 00:12:25)*
+- ✅ **12. Hafta:** Java Date/Time API, Wrapper Sınıflar & Immutable Yapılar — *DateTimeApiTest.java, ZonedAndInstantTest.java, IntegerCacheTest.java ✅ • 020 (04.11.2025), 021 (06.11.2025)*
+  - > Oğuz Hoca: LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır.
+- 🔄 **13. Hafta:** API/Library/Framework & Nested Types (Static Nested, Local Classes) — *022 (11.11.2025 • 00:40:45 & 00:55:09), 023 (13.11.2025 • 00:26:32)*
+  - > Oğuz Hoca: Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda, method ref.
+- ⬜ **14. Hafta:** Inner Classes (Non-static) & Builder Pattern — *024 (18.11.2025 • 01:02:37), 025 (20.11.2025 • 00:42:24)*
+- ⬜ **15. Hafta:** Anonim Sınıflar (Anonymous Classes), Local Classes & Timer — *026 (25.11.2025 • 00:14:37 & 01:32:43)*
+- ⬜ **16. Hafta:** Alarm/CountdownTimer (TimeUnit) & Lambda'ya Giriş — *027 (02.12.2025 • 01:04:13), 028 (04.12.2025 • 00:02:31 & 01:30:39)*
+- ⬜ **17. Hafta:** Lambda İfadeleri & @FunctionalInterface — *029 (09.12.2025 • 00:52:27)*
+- ⬜ **18. Hafta:** Lambda Derinleşme & Method Reference (::) — *030 (16.12.2025 • 00:09:16), 031 (18.12.2025 • 00:01:06)*
+- ⬜ **19. Hafta:** @Annotation, @Override/@Deprecated & Temel Reflection — *032 (23.12.2025 • 00:24:05), 033 (25.12.2025 • 00:05:17)*
+- ⬜ **20. Hafta:** Logging (SLF4J / Logger) & Lombok (@Builder vb.) — *034 (30.12.2025 • 00:00:19 & 00:55:39)*
+- ⬜ **21. Hafta:** Logging (Log4j/Logback), Lombok & Reflection/Generics — *035 (06.01.2025 • 00:12:28 & 00:18:42)*
+- ⬜ **22. Hafta:** Reflection Devamı, Maven/Logging & Annotations — *036 (13.01.2026), 037 (15.01.2026)*
+- ⬜ **23. Hafta:** Reflection Derinleşme, Lambda & Maven Yapılandırma — *038 (20.01.2026 • 01:12:36), 039 (22.01.2026)*
+- ⬜ **24. Hafta:** Custom Annotations (@Retention) & Reflection — *040 (28.01.2026 • 00:36:32)*
+- ⬜ **25. Hafta:** Annotations, Comparator/Generics & Logging — *041 (03.02.2026), 042 (05.02.2026)*
+- ⬜ **26. Hafta:** Reflection, Record, @SuppressWarnings & Lombok — *043 (10.02.2026 • 00:37:35), 044 (12.02.2026 • 00:18:47)*
+- ⬜ **27. Hafta:** Annotations Tekrar & Iterable / Iterator Kalıbına Giriş — *045 (17.02.2026), 046 (19.02.2026 • 01:02:53)*
+- ⬜ **28. Hafta:** Iterable/Iterator Derinleşme & Optional Sınıfları — *047 (24.02.2026 • 00:20:33), 048 (26.02.2026 • 00:25:43)*
+- ⬜ **29. Hafta:** OptionalInt / OptionalLong / OptionalDouble & Record — *049 (03.03.2026 • 00:15:20)*
+- ⬜ **30. Hafta:** Generics: Invariance, Covariance, Contravariance & Wildcards — *050 (10.03.2026 • 00:06:56)*
+- ⬜ **31. Hafta:** Objects Sınıfı & Comparable Arayüzü — *051 (17.03.2026 • 00:14:49 & 01:45:07)*
+- ⬜ **32. Hafta:** Collections: Iterable, Vector, Stack & Comparator — *052 (24.03.2026), 053 (26.03.2026 • 00:01:37)*
+- ⬜ **33. Hafta:** Collections: Queue (Kuyruk), Stack & @SuppressWarnings — *054 (02.04.2026), 055 (07.04.2026)*
+- ⬜ **34. Hafta:** Queue & Comparator + Lambda İfadeleri — *056 (09.04.2026 • 00:00:00 & 00:33:23)*
+- ⬜ **35. Hafta:** Queue, Comparator & Collection Iterator Pratikleri — *057 (16.04.2026)*
+- ⬜ **36. Hafta:** Hashing, Hash Tabloları, hashCode() & Objects.hash — *058 (28.04.2026 • 01:10:46), 059 (30.04.2026 • 01:39:00)*
+- ✅ **37. Hafta:** HashSet, Hashing & Lombok/Record ile hashCode — *HashCodeEqualsContractTest.java ✅ • 060 (05.05.2026 • 00:00:44 & 00:44:46)*
+  - > Oğuz Hoca: equals true ise hashCode değerleri kesinlikle eşit olmalıdır.
+- ⬜ **38. Hafta:** TreeSet, SortedSet & HashSet/HashMap Geçişi — *061 (12.05.2026), 062 (17.05.2026)*
+- ⬜ **39. Hafta:** HashSet distinct & HashMap Temelleri — *063 (24.05.2026 • 00:01:05 & 00:28:41)*
+- ⬜ **40. Hafta:** TreeMap, HashMap, Optional & Javadoc/HTML — *064 (02.06.2026), 065 (04.06.2026)*
+- ⬜ **41. Hafta:** Stream API'ye Giriş (Predicate, Comparator, Partition) — *066 (09.06.2026), 067 (16.06.2026)*
+- ⬜ **42. Hafta:** Reflection Callbacks, Method Reference & Stream filter — *068 (23.06.2026 • 00:50:00 & 01:18:13)*
+- ⬜ **43. Hafta:** Dosya/I/O, Lambda, Runnable & Predicate — *069 (02.07.2026), 070 (07.07.2026)*
+- ⬜ **44. Hafta:** Enum, Factory Pattern, Stream & Spring/REST Bağlantısı — *071 (09.07.2026 • 00:01:17 & 00:02:45)*
+- ⬜ **45. Hafta:** DTO Builder, Singleton Pattern, Enum & Stream — *072 (14.07.2026), 073 (16.07.2026 • 00:28:18 & 00:49:33)*
+- ⬜ **46. Hafta:** NIO.2: Files.isDirectory, DirectoryStream & Callable — *074 (21.07.2026 • 01:14:33), 075 (23.07.2026 • 00:00:30)*
+- ⬜ **47. Hafta:** Files.walkFileTree & Metin Dosyasından Veri Okuma — *076 (30.07.2026 • 00:33:16), 077 (31.07.2026)*
+- ⬜ **48. Hafta:** FileVisitor, Thread & Maven Install Uygulamaları — *078 (04.08.2026), 079 (06.08.2026 • 00:21:43)*
+- ⬜ **49. Hafta:** Stream API: filter, Method Reference & MapReduce — *080 (12.08.2026 • 01:15:02), 081 (13.08.2026)*
+- ⬜ **50. Hafta:** Stream, Map, Function & Future — *082 (20.08.2026), 083 (25.08.2026)*
+- ⬜ **51. Hafta:** FileInputStream, IOException & Stream/Function — *084 (01.09.2026 • 00:29:54), 085 (02.09.2026)*
+- ⬜ **52. Hafta:** Ordered/Unordered Stream, Record & Java 21 Stream — *086 (07.09.2026), 087 (09.09.2026), 088 (10.09.2026)*
+- ⬜ **53. Hafta:** FlatMap, Concurrent Collections & Callable — *089 (14.09.2026), 090 (16.09.2026 • 01:00:43), 091 (17.09.2026)*
+- ⬜ **54. Hafta:** Collections + Stream + IO Bütünleşik Tekrar — *092 (21.09.2026)*
+- ⬜ **55. Hafta:** IntStream, Text File Parse, FlatMap & Grouping — *093 (28.09.2026), 094 (29.09.2026), 095 (30.09.2026)*
+- ⬜ **56. Hafta:** Collectors.partitioningBy & FlatMap Derinleşme — *096 (06.10.2026 • 00:02:10), 097 (11.10.2026)*
+- ⬜ **57. Hafta:** Collectors.groupingBy, Network & SQL/Veritabanı — *098 (13.10.2026 • 00:05:24 & 02:47:45)*
+- ⬜ **58. Hafta:** CSV İşleme, Enum, Iterable/Iterator & walkFileTree — *099 (19.10.2026), 100 (20.10.2026), 101 (22.10.2026)*
+- ⬜ **59. Hafta:** Collectors.summarizing, Future & Thread Mapping — *102 (27.10.2026 • 00:11:51), 103 (30.10.2026)*
+- ⬜ **60. Hafta:** Stream, Future, Callable & Reflection Uygulamaları — *104 (09.11.2026), 105 (10.11.2026), 106 (11.11.2026)*
+- ⬜ **61. Hafta:** Concurrency: Thread, Lock, Callable & Veritabanı — *107 (16.11.2026 • 01:06:18 & 01:12:01)*
+- ⬜ **Dosyalar Serisi (29 Video):** Java I/O, NIO.2, Serialization, Virtual Threads & TCP/Socket — *Dosyalar 01–31 (18.03.2026 – 26.11.2026)*

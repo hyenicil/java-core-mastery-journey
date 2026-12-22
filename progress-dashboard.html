@@ -549,298 +549,720 @@
     <div class="layout">
       <main>
         <h2 class="section-title">📚 İşlenen Konular &amp; Detaylı Ders Notları</h2>
-                <div class="topics-list" id="topicsList">
+                        <div class="topics-list" id="topicsList">
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">1.–2. Hafta: Maven, Git &amp; Yazılımda Test Süreçleri (JUnit 5)</h3>
+              <h3 class="topic-title">1. Hafta: Maven Temelleri, Git/GitHub & Kurs Yol Haritası</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">pom.xml</span>
-              <span class="meta-tag">🎥 1.–2.HAFTA (001–004) • Maven, Git &amp; JUnit/Jupiter</span>
-              <span>30 Kas 2026</span>
+              <span class="meta-tag">🎥 pom.xml • 001 (12.08.2025), 002 (14.08.2025)</span>
             </div>
-            <p>
-              Maven yerel (<code>.m2</code>), <code>&lt;systemPath&gt;</code>, GitHub remote repository ve Maven Central
-              yapıları; Git ile branch/commit yönetimi ve JUnit 5 (Jupiter) ile birim testi temelleri kuruldu.
-            </p>
+            <p>Maven yerel (.m2), systemPath, GitHub remote repo (mvn install:install-file), Maven Central ve Git temel kavramları.</p>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (1.–2. Hafta • OzetNotlar.md)</div>
-              <p>“Test işlemi en aşağı düzeyde programcının kendi yazdığı kodları test etmesi ile başlar; buna <strong>birim testi (unit testing)</strong> denir. Parçalar bir araya getirildiğinde yapılan teste entegrasyon testi denir.”</p>
-            </div>
-          </article>
-
-          <article class="topic-card" data-status="next">
-            <div class="topic-header">
-              <h3 class="topic-title">3. Hafta (Bölüm 1): Java 10 var Değişkenler (Type Inference)</h3>
-              <span class="badge badge-next">Eksik (Eklenecek)</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">🎥 3.HAFTA - 005 • 00:01:26 | 006 • 00:19:01</span>
-              <span class="meta-tag">OzetNotlar.md satır 122</span>
-            </div>
-            <p>
-              <code>var</code> anahtar sözcüğü bağlamsal (contextual) bir anahtar sözcüktür; yalnızca yerel değişkenlerde
-              (ve döngülerde) bildirim anında ilk değer ataması yapılarak tür çıkarımı (type inference) sağlar.
-            </p>
-            <div class="golden-rule">
-              <strong>Eklenecek Test:</strong> <code>VarTypeInferenceTest.java</code> ile <code>var</code> kuralları
-              (class field olamaz, <code>null</code> atanamaz, bildirimde ilk değer şartı) test edilebilir.
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo.</p>
             </div>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">3.–4. Hafta (Bölüm 2): Monotonik Zaman Ölçümü (System.nanoTime)</h3>
+              <h3 class="topic-title">2. Hafta: Yazılımda Test Süreçleri, JUnit 5 (Jupiter) & Git Remote Repo</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">TimeMeasurementTest.java</span>
-              <span class="meta-tag">commit: 32d389c</span>
-              <span class="meta-tag">🎥 3.HAFTA - 006 • 02:13:31 | 4.HAFTA - 007 • 00:00:07</span>
-              <span>01 Ara 2026</span>
+              <span class="meta-tag">🎥 003 (19.08.2025), 004 (21.08.2025)</span>
             </div>
-            <p>
-              Kod çalışma süresi (benchmarking) ölçülürken sistem saatine bağlı olan
-              <code>System.currentTimeMillis()</code> yerine monotonik ve nanosaniye çözünürlüklü
-              <code>System.nanoTime()</code> kullanılır.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Kural:</strong> <code>currentTimeMillis()</code> duvar saati içindir, geri gidebilir.
-              Performans ölçümünde daima <code>System.nanoTime()</code> ve <code>TimeUnit.NANOSECONDS.toMillis(...)</code> kullan.
-            </div>
+            <p>Birim testi (unit test), entegrasyon, modül ve kabul testleri; JUnit/Jupiter setup/teardown/expected/actual kavramları.</p>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 3.–4. Hafta)</div>
-              <p>“Takvim zamanı (calendar time) çok hassas işlemlerde kullanılamaz. <code>System.nanoTime()</code>, <code>currentTimeMillis</code> metodundan görece daha hassas olacak şekilde nano-saniye mertebesinde bilgi döndürür; hassas ölçümlerde bu metodun kullanılması tavsiye edilir.”</p>
-              <p>“Ayrıca pratikte <code>Google Guava</code> ve <code>Apache Commons</code> kütüphanelerindeki <code>StopWatch</code> sınıfları da bu iş için tasarlanmıştır.”</p>
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi).</p>
             </div>
-          </article>
-
-          <article class="topic-card" data-status="done">
-            <div class="topic-header">
-              <h3 class="topic-title">4. Hafta: Varargs (...) &amp; Overload Çözümleme Hiyerarşisi</h3>
-              <span class="badge badge-done">Tamamlandı</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">VarargsOverloadTest.java</span>
-              <span class="meta-tag">commit: 5084b7d</span>
-              <span class="meta-tag">🎥 4.HAFTA - 007 • 02:14:22 | 12.HAFTA - 021 • 00:32:26</span>
-              <span>01 Ara 2026</span>
-            </div>
-            <p>
-              Java derleyicisi (JLS §15.12.2) aşırı yüklenmiş metotları 3 aşamada seçer: Exact/Widening &gt; Boxing &gt; Varargs.
-              İlk aşamada eşleşme bulunursa sonraki aşamalara geçmez.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Kural:</strong> <code>foo(10)</code> çağrısı <code>foo(int...)</code> yerine
-              <code>foo(long)</code> metodunu seçer (Widening, Varargs'ı ezer).
-            </div>
-            <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 4. Hafta)</div>
-              <p>“Değişken sayıda argüman alan metotlara <strong>varargs</strong> veya <code>... (ellipsis)</code> parametreli metotlar denir. Ellipsis parametresi arka planda bir <strong>dizi referansıdır</strong> ve metodun <strong>son parametresi</strong> olmalıdır; birden fazla ellipsis parametresi olamaz.”</p>
-            </div>
-            <pre>foo(10); // foo(long) varsa -> "long"
-bar(10); // sadece bar(int...) ve bar(long...) varsa -> "int..."</pre>
-          </article>
-
-          <article class="topic-card" data-status="done">
-            <div class="topic-header">
-              <h3 class="topic-title">6.–7. Hafta: IEEE 754 Kayan Nokta Hassasiyeti &amp; BigDecimal</h3>
-              <span class="badge badge-done">Tamamlandı</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">PrecisionTest.java</span>
-              <span class="meta-tag">commit: b783f0d</span>
-              <span class="meta-tag">🎥 6.HAFTA - 011-16-09-2025 • 00:28:16 - 00:31:23</span>
-              <span>30 Kas 2026</span>
-            </div>
-            <p>
-              <code>double</code> ve <code>float</code> tipleri binary tabanda saklandığı için <code>0.1 + 0.2</code> tam olarak
-              <code>0.3</code> vermez (<code>0.30000000000000004</code>). Hassas hesaplamalarda <code>BigDecimal</code> kullanılır.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Kural:</strong> Finansal hesaplamalarda <code>double</code> kullanma; <code>BigDecimal</code>
-              oluştururken mutlaka <code>new BigDecimal("0.1")</code> (String kurucusu) veya <code>BigDecimal.valueOf(0.1)</code> kullan.
-            </div>
-            <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 6. Hafta)</div>
-              <p>“<code>IEEE 754</code> formatında yuvarlama hataları söz konusu olabilmektedir. <code>BigDecimal</code> ve <code>BigInteger</code> çok fazla makine komutu gerektirdiğinden <strong>maliyetli</strong> oldukları unutulmamalıdır; gerekmediği halde kullanılmamalıdır. Her ikisi de <code>immutable</code> sınıflardır.”</p>
-            </div>
-            <pre>BigDecimal a = new BigDecimal("0.1");
-BigDecimal b = new BigDecimal("0.2");
-assertEquals(new BigDecimal("0.3"), a.add(b));</pre>
-          </article>
-
-          <article class="topic-card" data-status="done">
-            <div class="topic-header">
-              <h3 class="topic-title">Temel Java Pekiştirme: String Pool, StringBuilder, Pass-by-Value &amp; Wrapper Cache</h3>
-              <span class="badge badge-done">Tamamlandı (4 Test)</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">StringPoolTest.java</span>
-              <span class="meta-tag">StringPerformanceTest.java</span>
-              <span class="meta-tag">PassByValueTest.java</span>
-              <span class="meta-tag">IntegerCacheTest.java</span>
-            </div>
-            <p>
-              <strong>String Pool (51bfadc):</strong> Literal String'ler havuzu paylaşır, <code>new String()</code> Heap'te yeni nesne açar.<br />
-              <strong>StringBuilder (75b9cb2):</strong> <code>String</code> immutable olduğu için döngüde <code>+=</code> yerine <code>StringBuilder</code> kullanılır.<br />
-              <strong>Pass-by-Value (098cb95):</strong> Java'da referansların bile değerinin kopyası aktarılır.<br />
-              <strong>Wrapper Cache (c455578):</strong> <code>Integer</code>/<code>Long</code> <code>-128..127</code> aralığını önbelleğe alır; <code>Float</code>/<code>Double</code> almaz.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Kurallar:</strong> Nesnelerde içerik eşitliği için daima <code>.equals()</code> kullan; döngüde <code>StringBuilder</code> tercih et.
-            </div>
-            <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (8., 12. &amp; 13. Haftalar)</div>
-              <p>“<code>String</code> ve tüm sarmalayan (wrapper) sınıflar <code>immutable</code>'dır. Java'da metotlara argüman aktarımı her zaman <strong>Pass-by-Value</strong> ile yapılır; referansın bir kopyası aktarılır.”</p>
-            </div>
-          </article>
-
-          <article class="topic-card" data-status="done">
-            <div class="topic-header">
-              <h3 class="topic-title">11.–12. Hafta: Modern Tarih-Zaman API (java.time, LocalDate, Instant &amp; ZonedDateTime)</h3>
-              <span class="badge badge-done">Tamamlandı (2 Test)</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">DateTimeApiTest.java (b91ac70)</span>
-              <span class="meta-tag">ZonedAndInstantTest.java (28af9d9)</span>
-              <span class="meta-tag">🎥 11.–12.HAFTA (019–021) • 00:13:59 | 00:02:40</span>
-            </div>
-            <p>
-              Java 8 <code>java.time</code> sınıfları (<code>LocalDate</code>, <code>LocalDateTime</code>, <code>Instant</code>, <code>ZonedDateTime</code>)
-              <strong>immutable</strong>'dır, <code>private</code> ctor'a sahiptir ve 1-tabanlı ay kullanır. <code>Instant</code> evrensel UTC anını,
-              <code>ZonedDateTime</code> ise bölge saat dilimini (<code>ZoneId</code>) temsil eder.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Kural:</strong> Veritabanında/loglarda <code>Instant</code>, bölgesel gösterimde <code>ZonedDateTime</code> kullan;
-              <code>plus*</code>/<code>minus*</code> dönüş değerini mutlaka bir değişkene ata.
-            </div>
-            <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Ders Notları &amp; 11.–12. Hafta)</div>
-              <p>“<code>Date</code> ve <code>Calendar</code> sınıflarının tasarımları kötüdür ve immutable değildir. <code>Java 8</code> ile eklenen <code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code> sınıflarının ctor'ları <strong>private</strong>'tır; <code>of</code> factory metotlarıyla oluşturulur, nano-saniye hassasiyetindedir ve <code>toString</code> metotları <code>ISO-8601</code> formatındadır.”</p>
-            </div>
-            <pre>Instant instant = Instant.parse("2026-12-21T05:45:00Z");
-ZonedDateTime istanbulTime = instant.atZone(ZoneId.of("Europe/Istanbul")); // 08:45
-assertEquals(istanbulTime.toInstant(), instant.atZone(ZoneId.of("UTC")).toInstant());</pre>
           </article>
 
           <article class="topic-card" data-status="wip">
             <div class="topic-header">
-              <h3 class="topic-title">13. Hafta: Nested Types (API/Library/Framework, Static Nested &amp; Local Classes)</h3>
-              <span class="badge badge-wip">Devam Ediyor</span>
+              <h3 class="topic-title">3. Hafta: Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime)</h3>
+              <span class="badge badge-wip">Kısmen (var Eklenecek)</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">feature/03-nested-classes-and-builder</span>
-              <span class="meta-tag">🎥 13.HAFTA - 022 • 00:40:45 &amp; 00:55:09 | 023 • 00:26:32</span>
-              <span>22 Ara 2026</span>
+              <span class="meta-tag">🎥 TimeMeasurementTest.java ✅ • 005 (26.08.2025), 006 (28.08.2025 • 02:13:31)</span>
             </div>
-            <p>
-              Top-level türler dışında Java'da sınıf içinde sınıf bildirimleri:
-              <strong>Local Classes</strong>, <strong>Nested (Static) Classes</strong>,
-              <strong>Inner (Non-static) Classes</strong>, <strong>Anonymous Classes</strong>,
-              <strong>Lambda Expressions</strong> ve <strong>Method References</strong>.
-            </p>
+            <p>Java 10 var (contextual keyword, type inference) ve System.nanoTime / StopWatch ile süre ölçümü.</p>
             <div class="instructor-note">
-              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor? (Nested Types — 13. Hafta)</div>
-              <p>“Herhangi bir UDT içerisinde bildirilmemiş türlere <strong>top level types</strong>, hiçbir UDT içinde bildirilmemiş sınıflara <strong>top level classes</strong> denir. İç içe sınıf bildirimleri: local, nested, inner, anonymous classes, lambda expressions ve method reference.”</p>
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: var bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime/StopWatch kullanılır.</p>
             </div>
-          </article>
-
-          <article class="topic-card" data-status="next">
-            <div class="topic-header">
-              <h3 class="topic-title">14.–15. Hafta: Inner Classes, Builder Pattern, Anonim Sınıflar &amp; Timer/TimeUnit</h3>
-              <span class="badge badge-next">Sıradaki</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">🎥 14.–15.HAFTA (024–026)</span>
-              <span class="meta-tag">OzetNotlar.md satır 2997–4309</span>
-            </div>
-            <p>
-              Non-static Inner Classes, Nested/Inner Class ile <strong>Builder Pattern</strong>, Anonim Sınıflar ve
-              <code>java.util.Timer</code> / <code>TimeUnit</code> zamanlama örnekleri.
-            </p>
-          </article>
-
-          <article class="topic-card" data-status="next">
-            <div class="topic-header">
-              <h3 class="topic-title">16.–18. Hafta: Alarm/GeriSayım Projeleri, Lambda Expressions &amp; Method Reference (::)</h3>
-              <span class="badge badge-next">Sıradaki</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">🎥 16.–18.HAFTA (027–031)</span>
-              <span class="meta-tag">OzetNotlar.md satır 4310–4962</span>
-            </div>
-            <p>
-              Scheduler, Alarm ve CountdownTimer uygulamaları; Java 8 Lambda İfadeleri, <code>@FunctionalInterface</code>
-              ve 4 tür Method Reference (<code>::</code>).
-            </p>
-          </article>
-
-          <article class="topic-card" data-status="next">
-            <div class="topic-header">
-              <h3 class="topic-title">19.–20. Hafta: @Annotation, Temel Reflection, Logging (SLF4J) &amp; Lombok</h3>
-              <span class="badge badge-next">Sıradaki</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">🎥 19.–20.HAFTA (032–034)</span>
-              <span class="meta-tag">OzetNotlar.md satır 4963–5882</span>
-            </div>
-            <p>
-              Custom Annotations, <code>@Retention</code> / <code>@Target</code>, <code>@Override</code> / <code>@Deprecated</code>,
-              temel Reflection API, <code>SLF4J</code> / <code>Logger</code> ile loglama ve Lombok temelleri.
-            </p>
-          </article>
-
-          <article class="topic-card" data-status="next">
-            <div class="topic-header">
-              <h3 class="topic-title">21.–31. Hafta: Iterable/Iterator, Optional, Generics (Invariance/Covariance) &amp; Comparable</h3>
-              <span class="badge badge-next">Sıradaki</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-tag">🎥 21.–31.HAFTA (035–051)</span>
-              <span class="meta-tag">OzetNotlar.md satır 6126–7814</span>
-            </div>
-            <p>
-              <code>Iterable</code> &amp; <code>Iterator</code> kalıbı, <code>Optional</code> / <code>OptionalInt</code>,
-              Generics Invariance / Covariance / Contravariance &amp; Wildcards, <code>Comparable</code> ve <code>Objects</code> sınıfı.
-            </p>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">32.–40. Hafta: Collections &amp; Hashing (Bonus: HashSet equals/hashCode ✅)</h3>
-              <span class="badge badge-done">Bonus Tamamlandı</span>
+              <h3 class="topic-title">4. Hafta: StopWatch, Varargs (Ellipsis ...) & Git Dağıtık VCS</h3>
+              <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">HashCodeEqualsContractTest.java (a3eff47)</span>
-              <span class="meta-tag">🎥 32.–40.HAFTA (052–065) • 24.HAFTA 01:55:58 | 32.HAFTA 00:14:03</span>
+              <span class="meta-tag">🎥 VarargsOverloadTest.java ✅ • 007 (02.09.2025 • 02:14:22), 008 (04.09.2025)</span>
             </div>
-            <p>
-              <strong>Önden Tamamlanan Test:</strong> <code>HashSet</code> / <code>HashMap</code> 2 aşamalı kova (bucket) arama mantığı;
-              <code>equals()</code> override edilip <code>hashCode()</code> edilmediğinde oluşan duplicate hatası test edildi.<br />
-              <strong>Kalan Kısım:</strong> <code>Vector</code>, <code>Stack</code>, <code>Queue</code>, <code>TreeSet</code>, <code>TreeMap</code> ve Javadoc.
-            </p>
-            <div class="golden-rule">
-              <strong>Altın Sözleşme:</strong> <code>a.equals(b) == true</code> ise kesinlikle <code>a.hashCode() == b.hashCode()</code> olmalıdır.
+            <p>currentTimeMillis vs nanoTime, Guava/Commons StopWatch, Varargs (...) overload önceliği ve Git clone/branch/merge.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır.</p>
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">5. Hafta: Git Branching, Merging, Conflict & Maven pom.xml</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 009 (09.09.2025), 010 (11.09.2025)</span>
+            </div>
+            <p>GitHub iş akışı, branch açma, merge çakışmaları (conflict) ve pom.xml yönetimi.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">6. Hafta: IEEE 754 Kayan Nokta Hassasiyeti, BigDecimal & BigInteger</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 PrecisionTest.java ✅ • 011 (16.09.2025 • 00:28:16)</span>
+            </div>
+            <p>IEEE 754 yuvarlama hataları, BigDecimal String ctor, rounding modları ve BigInteger.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; her ikisi de immutable'dır.</p>
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">7. Hafta: Git Pull Request, Merge & BigDecimal Tekrar</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 012 (23.09.2025), 013 (25.09.2025)</span>
+            </div>
+            <p>PR incelemeleri, branch birleştirme ve BigDecimal/BigInteger pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">8. Hafta: Linux & Sanal Makine (VM) Kurulumu (+ String Immutability)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 StringPerformanceTest.java ✅ • 014 (02.10.2025 • 00:24:06)</span>
+            </div>
+            <p>VMware/Ubuntu ortam kurulumu; ek olarak String immutability ve StringBuilder performans testi.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">9. Hafta: Linux Dizin Yapısı, Kullanıcı & Grup Yönetimi</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 015 (07.10.2025), 016 (09.10.2025)</span>
+            </div>
+            <p>Linux dosya sistemi, root, kullanıcı/grup oluşturma ve temel kabuk komutları.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">10. Hafta: Linux Dosya Erişim Hakları (chmod) & Standart Akışlar</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 017 (16.10.2025 • 00:40:52 & 01:36:28)</span>
+            </div>
+            <p>chmod ile erişim hakları ve stdin, stdout, stderr akışları.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">11. Hafta: Tarih-Zaman İşlemlerine Giriş (Epoch, Gregorian, StopWatch)</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 018 (21.10.2025 • 02:27:28), 019 (23.10.2025 • 00:12:25)</span>
+            </div>
+            <p>Takvim sistemleri, GregorianCalendar, Epoch (01.01.1970) ve zaman ölçüm kavramları.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">12. Hafta: Java Date/Time API, Wrapper Sınıflar & Immutable Yapılar</h3>
+              <span class="badge badge-done">Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 DateTimeApiTest.java, ZonedAndInstantTest.java, IntegerCacheTest.java ✅ • 020 (04.11.2025), 021 (06.11.2025)</span>
+            </div>
+            <p>Date/Calendar tasarım hataları, Java 8 LocalDate/LocalDateTime/Instant/ZonedDateTime, ChronoUnit ve Wrapper Cache.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır.</p>
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="wip">
+            <div class="topic-header">
+              <h3 class="topic-title">13. Hafta: API/Library/Framework & Nested Types (Static Nested, Local Classes)</h3>
+              <span class="badge badge-wip">Devam Ediyor</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 022 (11.11.2025 • 00:40:45 & 00:55:09), 023 (13.11.2025 • 00:26:32)</span>
+            </div>
+            <p>Top-level types vs Nested types sınıflandırması, Static Nested Classes ve Local Classes.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda, method ref.</p>
             </div>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">41.–61. Hafta &amp; Dosyalar: Stream API, NIO.2/I/O, Concurrency, Virtual Threads &amp; TCP</h3>
+              <h3 class="topic-title">14. Hafta: Inner Classes (Non-static) & Builder Pattern</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
-              <span class="meta-tag">🎥 41.–61.HAFTA (066–107) + Dosyalar (01–31)</span>
-              <span class="meta-tag">CURRICULUM_ROADMAP.md</span>
+              <span class="meta-tag">🎥 024 (18.11.2025 • 01:02:37), 025 (20.11.2025 • 00:42:24)</span>
             </div>
-            <p>
-              <strong>41.–58. Hafta:</strong> Stream API (<code>filter</code>, <code>flatMap</code>, <code>groupingBy</code>, <code>partitioningBy</code>, <code>IntStream</code>), <code>Files.walkFileTree</code>.<br />
-              <strong>59.–61. Hafta &amp; Dosyalar:</strong> <code>java.io</code> / NIO.2 (<code>Channel</code>, <code>ByteBuffer</code>, <code>Serialization</code>),
-              Concurrency (<code>Executors</code>, <code>Callable</code>, <code>Future</code>, Java 21 <strong>Virtual Threads</strong>) ve TCP/Socket.
-            </p>
+            <p>Inner class erişim kuralları ve Nested/Inner class kullanarak Builder Pattern tasarımı.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">15. Hafta: Anonim Sınıflar (Anonymous Classes), Local Classes & Timer</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 026 (25.11.2025 • 00:14:37 & 01:32:43)</span>
+            </div>
+            <p>İsimsiz sınıflar (anonymous classes) ve java.util.Timer / TimeUnit ile zamanlama.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">16. Hafta: Alarm/CountdownTimer (TimeUnit) & Lambda'ya Giriş</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 027 (02.12.2025 • 01:04:13), 028 (04.12.2025 • 00:02:31 & 01:30:39)</span>
+            </div>
+            <p>Scheduler, Alarm ve CountdownTimer projeleri; Lambda ifadelerine giriş.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">17. Hafta: Lambda İfadeleri & @FunctionalInterface</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 029 (09.12.2025 • 00:52:27)</span>
+            </div>
+            <p>Java 8 Lambda sözdizimi, fonksiyonel arayüzler ve Timer örnekleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">18. Hafta: Lambda Derinleşme & Method Reference (::)</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 030 (16.12.2025 • 00:09:16), 031 (18.12.2025 • 00:01:06)</span>
+            </div>
+            <p>Lambda ile Timer/TimeUnit uygulamaları ve 4 çeşit Method Reference.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">19. Hafta: @Annotation, @Override/@Deprecated & Temel Reflection</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 032 (23.12.2025 • 00:24:05), 033 (25.12.2025 • 00:05:17)</span>
+            </div>
+            <p>Custom annotations, @Retention, @Target, runtime reflection ve Logging/Lombok'a giriş.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">20. Hafta: Logging (SLF4J / Logger) & Lombok (@Builder vb.)</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 034 (30.12.2025 • 00:00:19 & 00:55:39)</span>
+            </div>
+            <p>SLF4J (Simple Logging Facade for Java) ile loglama ve Lombok anotasyonları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">21. Hafta: Logging (Log4j/Logback), Lombok & Reflection/Generics</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 035 (06.01.2025 • 00:12:28 & 00:18:42)</span>
+            </div>
+            <p>Logback/Log4j yapılandırması, Lombok bağımlılığı ve Reflection + Generics.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">22. Hafta: Reflection Devamı, Maven/Logging & Annotations</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 036 (13.01.2026), 037 (15.01.2026)</span>
+            </div>
+            <p>Reflection ile sınıf/metot inceleme ve SLF4J/Maven ayarları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">23. Hafta: Reflection Derinleşme, Lambda & Maven Yapılandırma</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 038 (20.01.2026 • 01:12:36), 039 (22.01.2026)</span>
+            </div>
+            <p>Reflection ileri örnekler, Lambda ve Custom Annotation pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">24. Hafta: Custom Annotations (@Retention) & Reflection</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 040 (28.01.2026 • 00:36:32)</span>
+            </div>
+            <p>Özel anotasyon yazımı, @Retention politikaları ve JUnit/SLF4J kullanımı.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">25. Hafta: Annotations, Comparator/Generics & Logging</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 041 (03.02.2026), 042 (05.02.2026)</span>
+            </div>
+            <p>Anotasyon pratikleri, Comparator, Javadoc ve SLF4J/Log4j.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">26. Hafta: Reflection, Record, @SuppressWarnings & Lombok</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 043 (10.02.2026 • 00:37:35), 044 (12.02.2026 • 00:18:47)</span>
+            </div>
+            <p>Java Record, @SuppressWarnings, Reflection ve Lombok anotasyonları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">27. Hafta: Annotations Tekrar & Iterable / Iterator Kalıbına Giriş</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 045 (17.02.2026), 046 (19.02.2026 • 01:02:53)</span>
+            </div>
+            <p>Iterable ve Iterator arayüzleri ile Generics temelleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">28. Hafta: Iterable/Iterator Derinleşme & Optional Sınıfları</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 047 (24.02.2026 • 00:20:33), 048 (26.02.2026 • 00:25:43)</span>
+            </div>
+            <p>Iterator kalıbı ve Optional ile null güvenliği.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">29. Hafta: OptionalInt / OptionalLong / OptionalDouble & Record</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 049 (03.03.2026 • 00:15:20)</span>
+            </div>
+            <p>İlkel türler için Optional sınıfları ve Record/Lombok karşılaştırması.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">30. Hafta: Generics: Invariance, Covariance, Contravariance & Wildcards</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 050 (10.03.2026 • 00:06:56)</span>
+            </div>
+            <p>Jenerik türlerde varyans kavramları, ? extends ve ? super wildcard kuralları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">31. Hafta: Objects Sınıfı & Comparable Arayüzü</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 051 (17.03.2026 • 00:14:49 & 01:45:07)</span>
+            </div>
+            <p>java.util.Objects yardımcı metotları ve Comparable ile doğal sıralama.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">32. Hafta: Collections: Iterable, Vector, Stack & Comparator</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 052 (24.03.2026), 053 (26.03.2026 • 00:01:37)</span>
+            </div>
+            <p>Collection hiyerarşisi, Vector, Stack (yığın) ve Comparator.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">33. Hafta: Collections: Queue (Kuyruk), Stack & @SuppressWarnings</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 054 (02.04.2026), 055 (07.04.2026)</span>
+            </div>
+            <p>Queue/Deque veri yapıları, Iterator ve @SuppressWarnings.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">34. Hafta: Queue & Comparator + Lambda İfadeleri</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 056 (09.04.2026 • 00:00:00 & 00:33:23)</span>
+            </div>
+            <p>PriorityQueue ve Lambda ile Comparator tanımlama.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">35. Hafta: Queue, Comparator & Collection Iterator Pratikleri</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 057 (16.04.2026)</span>
+            </div>
+            <p>Kuyruk ve Comparator uygulamaları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">36. Hafta: Hashing, Hash Tabloları, hashCode() & Objects.hash</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 058 (28.04.2026 • 01:10:46), 059 (30.04.2026 • 01:39:00)</span>
+            </div>
+            <p>Ayrı zincirleme (chaining), açık adresleme, hashCode ve equals ilişkisi.</p>
+          </article>
+
+          <article class="topic-card" data-status="done">
+            <div class="topic-header">
+              <h3 class="topic-title">37. Hafta: HashSet, Hashing & Lombok/Record ile hashCode</h3>
+              <span class="badge badge-done">Bonus Tamamlandı</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 HashCodeEqualsContractTest.java ✅ • 060 (05.05.2026 • 00:00:44 & 00:44:46)</span>
+            </div>
+            <p>HashSet tekillik mantığı, broken vs valid hashCode/equals sözleşmesi.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Oğuz Hoca: equals true ise hashCode değerleri kesinlikle eşit olmalıdır.</p>
+            </div>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">38. Hafta: TreeSet, SortedSet & HashSet/HashMap Geçişi</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 061 (12.05.2026), 062 (17.05.2026)</span>
+            </div>
+            <p>Comparator ile TreeSet sıralama ve HashSet/HashMap karşılaştırması.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">39. Hafta: HashSet distinct & HashMap Temelleri</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 063 (24.05.2026 • 00:01:05 & 00:28:41)</span>
+            </div>
+            <p>Set ile tekilleştirme ve Map (HashMap) anahtar-değer yapısı.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">40. Hafta: TreeMap, HashMap, Optional & Javadoc/HTML</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 064 (02.06.2026), 065 (04.06.2026)</span>
+            </div>
+            <p>Map.put, TreeMap vs HashMap, Optional ve Javadoc dokümantasyonu.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">41. Hafta: Stream API'ye Giriş (Predicate, Comparator, Partition)</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 066 (09.06.2026), 067 (16.06.2026)</span>
+            </div>
+            <p>Stream API temelleri, Predicate, partition ve Concurrent map.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">42. Hafta: Reflection Callbacks, Method Reference & Stream filter</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 068 (23.06.2026 • 00:50:00 & 01:18:13)</span>
+            </div>
+            <p>Stream filter, method reference ve Thread kavramına değinme.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">43. Hafta: Dosya/I/O, Lambda, Runnable & Predicate</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 069 (02.07.2026), 070 (07.07.2026)</span>
+            </div>
+            <p>IOException, File/Dosya işlemleri, Lambda ve Runnable.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">44. Hafta: Enum, Factory Pattern, Stream & Spring/REST Bağlantısı</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 071 (09.07.2026 • 00:01:17 & 00:02:45)</span>
+            </div>
+            <p>Enum türleri, Factory kalıbı ve gerçek dünya (Spring/DB) örnekleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">45. Hafta: DTO Builder, Singleton Pattern, Enum & Stream</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 072 (14.07.2026), 073 (16.07.2026 • 00:28:18 & 00:49:33)</span>
+            </div>
+            <p>DTO Builder kalıbı, Singleton, Enum ve Stream pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">46. Hafta: NIO.2: Files.isDirectory, DirectoryStream & Callable</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 074 (21.07.2026 • 01:14:33), 075 (23.07.2026 • 00:00:30)</span>
+            </div>
+            <p>java.nio.file ile dizin gezme ve DirectoryStream.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">47. Hafta: Files.walkFileTree & Metin Dosyasından Veri Okuma</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 076 (30.07.2026 • 00:33:16), 077 (31.07.2026)</span>
+            </div>
+            <p>Dosya ağacı gezme (walkFileTree) ve Stream ile dosya parse etme.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">48. Hafta: FileVisitor, Thread & Maven Install Uygulamaları</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 078 (04.08.2026), 079 (06.08.2026 • 00:21:43)</span>
+            </div>
+            <p>FileVisitor arayüzü ve çoklu iş parçacığı (Thread) giriş.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">49. Hafta: Stream API: filter, Method Reference & MapReduce</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 080 (12.08.2026 • 01:15:02), 081 (13.08.2026)</span>
+            </div>
+            <p>Stream üzerinde MapReduce kalıbı ve Map/Set yoğun pratikler.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">50. Hafta: Stream, Map, Function & Future</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 082 (20.08.2026), 083 (25.08.2026)</span>
+            </div>
+            <p>Stream, Function arayüzü ve asenkron Future kavramı.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">51. Hafta: FileInputStream, IOException & Stream/Function</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 084 (01.09.2026 • 00:29:54), 085 (02.09.2026)</span>
+            </div>
+            <p>Byte tabanlı dosya okuma (FileInputStream) ve Stream pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">52. Hafta: Ordered/Unordered Stream, Record & Java 21 Stream</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 086 (07.09.2026), 087 (09.09.2026), 088 (10.09.2026)</span>
+            </div>
+            <p>Stream sıralama özellikleri, Record ve Spring Boot / Thread güvenliği.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">53. Hafta: FlatMap, Concurrent Collections & Callable</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 089 (14.09.2026), 090 (16.09.2026 • 01:00:43), 091 (17.09.2026)</span>
+            </div>
+            <p>Stream flatMap, ConcurrentHashMap, partition ve Callable.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">54. Hafta: Collections + Stream + IO Bütünleşik Tekrar</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 092 (21.09.2026)</span>
+            </div>
+            <p>List/Set/Map, Stream ve IO birleşik uygulamaları.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">55. Hafta: IntStream, Text File Parse, FlatMap & Grouping</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 093 (28.09.2026), 094 (29.09.2026), 095 (30.09.2026)</span>
+            </div>
+            <p>IntStream, metin dosyası ayrıştırma, groupingBy ve Reflection.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">56. Hafta: Collectors.partitioningBy & FlatMap Derinleşme</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 096 (06.10.2026 • 00:02:10), 097 (11.10.2026)</span>
+            </div>
+            <p>Stream verilerini bölme (partitioning) ve flatMap pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">57. Hafta: Collectors.groupingBy, Network & SQL/Veritabanı</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 098 (13.10.2026 • 00:05:24 & 02:47:45)</span>
+            </div>
+            <p>groupingBy, Network temelleri ve SQL Server/Veritabanı bağlantısı.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">58. Hafta: CSV İşleme, Enum, Iterable/Iterator & walkFileTree</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 099 (19.10.2026), 100 (20.10.2026), 101 (22.10.2026)</span>
+            </div>
+            <p>CSV dosyalarından Stream ile veri işleme, Enum ve Runnable.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">59. Hafta: Collectors.summarizing, Future & Thread Mapping</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 102 (27.10.2026 • 00:11:51), 103 (30.10.2026)</span>
+            </div>
+            <p>İstatistiksel özetleme (summarizing), Future ve Thread eşleme.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">60. Hafta: Stream, Future, Callable & Reflection Uygulamaları</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 104 (09.11.2026), 105 (10.11.2026), 106 (11.11.2026)</span>
+            </div>
+            <p>Asenkron görevler (Callable/Future), Stream ve StringBuilder pratikleri.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">61. Hafta: Concurrency: Thread, Lock, Callable & Veritabanı</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 107 (16.11.2026 • 01:06:18 & 01:12:01)</span>
+            </div>
+            <p>Thread senkronizasyonu (Lock), Callable, Stream ve veritabanı finali.</p>
+          </article>
+
+          <article class="topic-card" data-status="next">
+            <div class="topic-header">
+              <h3 class="topic-title">Dosyalar Serisi (29 Video): Java I/O, NIO.2, Serialization, Virtual Threads & TCP/Socket</h3>
+              <span class="badge badge-next">Sıradaki</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">🎥 Dosyalar 01–31 (18.03.2026 – 26.11.2026)</span>
+            </div>
+            <p>File, Path.of, Channel, ByteBuffer, FileInputStream/OutputStream, DataOutputStream.writeUTF, Serialization (26-15-11-2026), Executors, Java 21 Virtual Threads (04-26-11-2026) ve TCP/Server IP-port.</p>
           </article>
 
         </div>
