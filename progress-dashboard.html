@@ -174,6 +174,84 @@
       margin-top: 4px;
     }
 
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--accent));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .week-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--surface-2);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+      margin-right: 10px;
+    }
+
+    .topic-card[data-status="done"] { border-left: 4px solid var(--green); }
+    .topic-card[data-status="wip"]  { border-left: 4px solid var(--amber); }
+    .topic-card[data-status="next"] { border-left: 4px solid var(--slate); }
+
+    .code-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -531,6 +609,16 @@
       </div>
     </section>
 
+    <section class="progress-wrap">
+      <div class="progress-top">
+        <span><strong>Genel Müfredat İlerlemesi</strong> (62 Modül / Hafta)</span>
+        <span id="progressText">Hesaplanıyor...</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+    </section>
+
     <div class="controls">
       <div class="search-box">
         <input type="text" id="searchInput"
@@ -541,6 +629,7 @@
         <button class="filter-btn" data-filter="done">Tamamlandı</button>
         <button class="filter-btn" data-filter="wip">Devam Ediyor</button>
         <button class="filter-btn" data-filter="next">Sıradaki</button>
+        <button class="filter-btn" id="jumpWipBtn" type="button">🎯 Aktif Haftaya Git</button>
         <button class="filter-btn" id="expandAllBtn" type="button">Tümünü Aç</button>
         <button class="filter-btn" id="collapseAllBtn" type="button">Tümünü Kapat</button>
       </div>
@@ -553,7 +642,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">1. Hafta: Maven ile Kütüphane Kullanımı ve Paketleme</h3>
+              <h3 class="topic-title"><span class="week-pill">H01</span>1. Hafta: Maven ile Kütüphane Kullanımı ve Paketleme</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -569,11 +658,12 @@
                 <li style="margin-bottom:6px;"><strong>Bağımlılık Arama Sırası &amp; Executable JAR:</strong> <code>&lt;systemPath&gt;</code> yoksa Maven bağımlılığı sırasıyla <strong>local repository (.m2) → Maven Central → remote repositories</strong> düzeninde arar; uzak repoda bulsa bile önce <code>.m2</code> içine indirip oradan kullanır. Ayrıca <code>JAR</code> arşiv yapısı, <code>MANIFEST.MF</code> metadata dosyası ve <code>main</code> giriş noktalı <code>Executable JAR</code> kavramı işlenir.</li>
               </ul>
             </div>
+                      <pre>mvn install:install-file -DgroupId=org.csystem -DartifactId=org-csystem-util -Dversion=1.0.0 -Dfile=util.jar -Dpackaging=jar -DgeneratePom=true -DlocalRepositoryPath=.</pre>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">2. Hafta: Yazılımda Test Süreçleri ve JUnit 5 (Jupiter)</h3>
+              <h3 class="topic-title"><span class="week-pill">H02</span>2. Hafta: Yazılımda Test Süreçleri ve JUnit 5 (Jupiter)</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -593,7 +683,7 @@
 
           <article class="topic-card" data-status="wip">
             <div class="topic-header">
-              <h3 class="topic-title">3. Hafta: Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime)</h3>
+              <h3 class="topic-title"><span class="week-pill">H03</span>3. Hafta: Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime)</h3>
               <span class="badge badge-wip">Kısmen (var Eklenecek)</span>
             </div>
             <div class="meta-row">
@@ -608,11 +698,14 @@
                 <li style="margin-bottom:6px;"><strong>always applicable Yaklaşımı:</strong> <code>for (var i = 0; ...)</code> ve <code>for (var val : arr)</code> döngülerinde de kullanılır. Oğuz Hoca, bazı geliştiricilerin primitive türler dışında <code>var</code> kullandığını ancak derste tür ne olursa olsun kullanılabildiği her yerde <strong>always applicable</strong> yaklaşımıyla <code>var</code> tercih edileceğini vurgular.</li>
               </ul>
             </div>
+                      <pre>var x = 10;              // int (derleme zamaninda sabitlenir)
+for (var i = 0; i &lt; 5; i++) { ... }
+// var y; y = 10;        // DERLEME HATASI: ilk deger sart!</pre>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">4. Hafta: StopWatch, Varargs (Ellipsis ...) & Git Dağıtık VCS</h3>
+              <h3 class="topic-title"><span class="week-pill">H04</span>4. Hafta: StopWatch, Varargs (Ellipsis ...) & Git Dağıtık VCS</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -628,11 +721,14 @@
                 <li style="margin-bottom:6px;"><strong>Varargs Overload Çözümleme Sırası:</strong> <code>Sample.foo(10)</code> çağrısında dönüşüm kalitesi sırası: <strong>Tam eşleşme (int) &gt; Genişletme (long) &gt; int... &gt; long...</strong></li>
               </ul>
             </div>
+                      <pre>long start = System.nanoTime();
+foo(10); // foo(long) varsa -&gt; &#39;long&#39; secilir (Widening &gt; Varargs)
+long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);</pre>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">5. Hafta: Git Branching, Merging, Conflict & GitHub İş Akışı</h3>
+              <h3 class="topic-title"><span class="week-pill">H05</span>5. Hafta: Git Branching, Merging, Conflict & GitHub İş Akışı</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -652,7 +748,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">6. Hafta: BigDecimal Sınıfı ve IEEE 754 Yuvarlama Hataları</h3>
+              <h3 class="topic-title"><span class="week-pill">H06</span>6. Hafta: BigDecimal Sınıfı ve IEEE 754 Yuvarlama Hataları</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -668,11 +764,14 @@
                 <li style="margin-bottom:6px;"><strong>divide() ve RoundingMode Kuralı:</strong> Tek parametreli <code>a.divide(b)</code> çağrısında sonuç sonsuz ondalıklıysa (<code>1 / 3</code>) exception oluşur. Çözüm: <code>a.divide(b, 10, RoundingMode.HALF_UP)</code> veya <code>setScale(20, RoundingMode.HALF_UP)</code> (yeni referans döndürür).</li>
               </ul>
             </div>
+                      <pre>BigDecimal a = new BigDecimal(&quot;0.1&quot;);
+BigDecimal b = new BigDecimal(&quot;0.2&quot;);
+BigDecimal c = a.divide(b, 10, RoundingMode.HALF_UP);</pre>
           </article>
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">7. Hafta: BigInteger Sınıfı ve Performans Karşılaştırması</h3>
+              <h3 class="topic-title"><span class="week-pill">H07</span>7. Hafta: BigInteger Sınıfı ve Performans Karşılaştırması</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -691,7 +790,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">8. Hafta: Linux VM Kurulumu (+ String Immutability & StringBuilder)</h3>
+              <h3 class="topic-title"><span class="week-pill">H08</span>8. Hafta: Linux VM Kurulumu (+ String Immutability & StringBuilder)</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -710,7 +809,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">9. Hafta: Linux Dizin Yapısı (FHS) ve Kullanıcı/Grup Yönetimi</h3>
+              <h3 class="topic-title"><span class="week-pill">H09</span>9. Hafta: Linux Dizin Yapısı (FHS) ve Kullanıcı/Grup Yönetimi</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -730,7 +829,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">10. Hafta: Dosya Sistemleri, Erişim Hakları (chmod) & stdin/stdout/stderr</h3>
+              <h3 class="topic-title"><span class="week-pill">H10</span>10. Hafta: Dosya Sistemleri, Erişim Hakları (chmod) & stdin/stdout/stderr</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -749,7 +848,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">11. Hafta: Redirection Uygulamaları ve Eski Date / Calendar Sınıfları</h3>
+              <h3 class="topic-title"><span class="week-pill">H11</span>11. Hafta: Redirection Uygulamaları ve Eski Date / Calendar Sınıfları</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -768,7 +867,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">12. Hafta: Java 8 Date-Time API, Wrapper Cache & Pass-by-Value</h3>
+              <h3 class="topic-title"><span class="week-pill">H12</span>12. Hafta: Java 8 Date-Time API, Wrapper Cache & Pass-by-Value</h3>
               <span class="badge badge-done">Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -784,11 +883,14 @@
                 <li style="margin-bottom:6px;"><strong>Wrapper Cache &amp; Pass-by-Value:</strong> <code>Integer</code>/<code>Long</code> <code>-128..127</code> aralığını önbelleğe alır, <code>Float</code>/<code>Double</code> almaz; referanslarda içerik için <code>.equals()</code>, metotlarda ise referansın kopyası aktarılır.</li>
               </ul>
             </div>
+                      <pre>LocalDate date = LocalDate.of(2026, Month.DECEMBER, 20);
+LocalDate next = date.plusDays(10); // immutable: yeni referans
+ZonedDateTime ist = Instant.now().atZone(ZoneId.of(&quot;Europe/Istanbul&quot;));</pre>
           </article>
 
           <article class="topic-card" data-status="wip">
             <div class="topic-header">
-              <h3 class="topic-title">13. Hafta: API/Library/Framework Ayrımı & Nested Types (Local Classes)</h3>
+              <h3 class="topic-title"><span class="week-pill">H13</span>13. Hafta: API/Library/Framework Ayrımı & Nested Types (Local Classes)</h3>
               <span class="badge badge-wip">Devam Ediyor</span>
             </div>
             <div class="meta-row">
@@ -804,11 +906,18 @@
                 <li style="margin-bottom:6px;"><strong>Capture &amp; Effectively Final:</strong> Yerel sınıfın dış blok değişkenini/parametresini kullanmasına <strong>capture</strong> denir (derleyici arka planda <code>private final</code> alan + ctor parametresi üretir). Yakalanan değişken <strong>effectively final</strong> olmalıdır (Java 8 öncesi <code>final</code> zorunluydu).</li>
               </ul>
             </div>
+                      <pre>class Outer {
+    static class StaticNested { } // Dis nesneye bagimli degil
+    void foo() {
+        int x = 10; // effectively final
+        class Local { void bar() { System.out.println(x); } }
+    }
+}</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">14. Hafta: Nested/Inner Classes & Builder Pattern (Memory Leak Tuzağı)</h3>
+              <h3 class="topic-title"><span class="week-pill">H14</span>14. Hafta: Nested/Inner Classes & Builder Pattern (Memory Leak Tuzağı)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -824,11 +933,13 @@
                 <li style="margin-bottom:6px;"><strong>Inner Class Bellek Sızıntısı (Memory Leak):</strong> Dış sınıf <code>m_b = new B()</code> ile inner'ı, inner da gizlice dış nesneyi tutarsa döngüde yaratılan dış nesnelerin hiçbiri GC tarafından toplanamaz! Çözüm: <code>m_b = null</code> veya domain uygunsa <code>static</code> nested kullanmak.</li>
               </ul>
             </div>
+                      <pre>Prompt prompt = Prompt.Builder.builder().setTitle(&quot;Menu&quot;).build();
+Outer.Inner inner = new Outer().new Inner(); // Dis nesneye bagli</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">15. Hafta: Anonim Sınıflar, Callback/VIP Metotlar & Timer/TimerTask</h3>
+              <h3 class="topic-title"><span class="week-pill">H15</span>15. Hafta: Anonim Sınıflar, Callback/VIP Metotlar & Timer/TimerTask</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -847,7 +958,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">16. Hafta: Alarm/CountDownScheduler Projeleri & TimeUnit</h3>
+              <h3 class="topic-title"><span class="week-pill">H16</span>16. Hafta: Alarm/CountDownScheduler Projeleri & TimeUnit</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -866,7 +977,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">17. Hafta: Lambda İfadeleri (8 Biçim) & @FunctionalInterface</h3>
+              <h3 class="topic-title"><span class="week-pill">H17</span>17. Hafta: Lambda İfadeleri (8 Biçim) & @FunctionalInterface</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -881,11 +992,14 @@
                 <li style="margin-bottom:6px;"><strong>Type Inference &amp; Java 11 var:</strong> Parametre türleri hedef arayüzden çıkarılır; açık tür yazılırsa tüm parametreler için yazılmalıdır (Java 11+ ile parametrelerde <code>var</code> kullanılabilir). <code>AddOperator</code> -&gt; anonim sınıf -&gt; lambda dönüşümü ve <code>AlarmLocalTimeConstructorTest</code> sadeleştirmesi yapılır.</li>
               </ul>
             </div>
+                      <pre>@FunctionalInterface
+interface IOp { int apply(int a, int b); }
+IOp add = (a, b) -&gt; a + b; // tek ifade: return yazilmaz</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">18. Hafta: Lambda Ambiguity, Scheduler & Method Reference (4 Tür)</h3>
+              <h3 class="topic-title"><span class="week-pill">H18</span>18. Hafta: Lambda Ambiguity, Scheduler & Method Reference (4 Tür)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -905,7 +1019,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">19. Hafta: @Annotation, @Target/@Retention & Logging Giriş</h3>
+              <h3 class="topic-title"><span class="week-pill">H19</span>19. Hafta: @Annotation, @Target/@Retention & Logging Giriş</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -925,7 +1039,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">20. Hafta: Log4j2, SLF4J Facade, Logback & Lombok Giriş</h3>
+              <h3 class="topic-title"><span class="week-pill">H20</span>20. Hafta: Log4j2, SLF4J Facade, Logback & Lombok Giriş</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -963,7 +1077,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">22. Hafta: Reflection: getDeclaredXXX, Singleton Kırma & Enum Singleton</h3>
+              <h3 class="topic-title"><span class="week-pill">H22</span>22. Hafta: Reflection: getDeclaredXXX, Singleton Kırma & Enum Singleton</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -982,7 +1096,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">23. Hafta: ReflectionUtil Tasarımı & Metadata Biçimlendirme</h3>
+              <h3 class="topic-title"><span class="week-pill">H23</span>23. Hafta: ReflectionUtil Tasarımı & Metadata Biçimlendirme</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1001,7 +1115,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">24. Hafta: Repeatable Annotations & Çalışma Zamanında Okuma</h3>
+              <h3 class="topic-title"><span class="week-pill">H24</span>24. Hafta: Repeatable Annotations & Çalışma Zamanında Okuma</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1020,7 +1134,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">25. Hafta: CSDFrameworkLibs & DemoRuntimePluginApp</h3>
+              <h3 class="topic-title"><span class="week-pill">H25</span>25. Hafta: CSDFrameworkLibs & DemoRuntimePluginApp</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1038,7 +1152,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">26. Hafta: DemoCommandPromptApp & Command Prompt Framework</h3>
+              <h3 class="topic-title"><span class="week-pill">H26</span>26. Hafta: DemoCommandPromptApp & Command Prompt Framework</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1056,7 +1170,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">27. Hafta: Command Prompt Tamamlama & Reflection Performans Uyarısı</h3>
+              <h3 class="topic-title"><span class="week-pill">H27</span>27. Hafta: Command Prompt Tamamlama & Reflection Performans Uyarısı</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1074,7 +1188,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">28. Hafta: Iterator Kalıbı, Iterable/Iterator & Optional'a Giriş</h3>
+              <h3 class="topic-title"><span class="week-pill">H28</span>28. Hafta: Iterator Kalıbı, Iterable/Iterator & Optional'a Giriş</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1093,7 +1207,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">29. Hafta: Optional Sınıfları, Nullable Kavramı & Tasarım Kuralları</h3>
+              <h3 class="topic-title"><span class="week-pill">H29</span>29. Hafta: Optional Sınıfları, Nullable Kavramı & Tasarım Kuralları</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1112,7 +1226,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">30. Hafta: Generics: Invariance, Covariance, Contravariance & PECS</h3>
+              <h3 class="topic-title"><span class="week-pill">H30</span>30. Hafta: Generics: Invariance, Covariance, Contravariance & PECS</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1127,11 +1241,15 @@
                 <li style="margin-bottom:6px;"><strong>PECS &amp; Use-Site Variance:</strong> <strong>Producer Extends, Consumer Super</strong> kuralı <code>NumberUtil.copy(List&lt;? extends Number&gt; src, List&lt;? super Number&gt; dest)</code> ile kanıtlanır. Java'daki yaklaşım <em>use-site variance</em> olup Kotlin'deki <em>declaration-site variance</em> Java'da yoktur.</li>
               </ul>
             </div>
+                      <pre>// PECS: Producer Extends, Consumer Super
+void copy(List&lt;? extends Number&gt; src, List&lt;? super Number&gt; dest) {
+    for (Number n : src) dest.add(n);
+}</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">31. Hafta: Objects Yardımcı Sınıfı & Comparable / Comparator</h3>
+              <h3 class="topic-title"><span class="week-pill">H31</span>31. Hafta: Objects Yardımcı Sınıfı & Comparable / Comparator</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1149,7 +1267,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">32. Hafta: Collection Sözleşmesi, List, Vector, Stack & LinkedList</h3>
+              <h3 class="topic-title"><span class="week-pill">H32</span>32. Hafta: Collection Sözleşmesi, List, Vector, Stack & LinkedList</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1168,7 +1286,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">33. Hafta: @SuppressWarnings (JLS) & Queue Arayüzü (FIFO)</h3>
+              <h3 class="topic-title"><span class="week-pill">H33</span>33. Hafta: @SuppressWarnings (JLS) & Queue Arayüzü (FIFO)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1186,7 +1304,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">34. Hafta: PriorityQueue & Comparator ile Önceliklendirme</h3>
+              <h3 class="topic-title"><span class="week-pill">H34</span>34. Hafta: PriorityQueue & Comparator ile Önceliklendirme</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1204,7 +1322,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">35. Hafta: Deque Arayüzü, ArrayDeque vs LinkedList</h3>
+              <h3 class="topic-title"><span class="week-pill">H35</span>35. Hafta: Deque Arayüzü, ArrayDeque vs LinkedList</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1222,7 +1340,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">36. Hafta: Hashing (Hash Tabloları), Separate Chaining & Open Addressing</h3>
+              <h3 class="topic-title"><span class="week-pill">H36</span>36. Hafta: Hashing (Hash Tabloları), Separate Chaining & Open Addressing</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1241,7 +1359,7 @@
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
-              <h3 class="topic-title">37. Hafta: equals() ve hashCode() Sözleşmesi & Objects.hash</h3>
+              <h3 class="topic-title"><span class="week-pill">H37</span>37. Hafta: equals() ve hashCode() Sözleşmesi & Objects.hash</h3>
               <span class="badge badge-done">Bonus Tamamlandı</span>
             </div>
             <div class="meta-row">
@@ -1255,11 +1373,13 @@
                 <li style="margin-bottom:6px;"><strong>Objects.hash vs Objects.hashCode:</strong> Birden fazla alan varsa varargs alan <code>Objects.hash(...)</code>, tek bir alan varsa doküman önerisi gereği <code>Objects.hashCode(m_r)</code> kullanılmalıdır.</li>
               </ul>
             </div>
+                      <pre>@Override public boolean equals(Object o) { ... }
+@Override public int hashCode() { return Objects.hash(id, name); }</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">38. Hafta: Set Arayüzü, TreeSet, NavigableSet & HashSet</h3>
+              <h3 class="topic-title"><span class="week-pill">H38</span>38. Hafta: Set Arayüzü, TreeSet, NavigableSet & HashSet</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1277,7 +1397,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">39. Hafta: HashSet areAllDistinct & Map Arayüzüne Giriş</h3>
+              <h3 class="topic-title"><span class="week-pill">H39</span>39. Hafta: HashSet areAllDistinct & Map Arayüzüne Giriş</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1295,7 +1415,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">40. Hafta: Map Uygulamaları (TreeMap/HashMap) & Javadoc</h3>
+              <h3 class="topic-title"><span class="week-pill">H40</span>40. Hafta: Map Uygulamaları (TreeMap/HashMap) & Javadoc</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1314,7 +1434,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">41. Hafta: Javadoc Detayları, Wildcards & Stream API Öncesi Hazırlık</h3>
+              <h3 class="topic-title"><span class="week-pill">H41</span>41. Hafta: Javadoc Detayları, Wildcards & Stream API Öncesi Hazırlık</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1332,7 +1452,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">42. Hafta: Stream API'ye Giriş, Pipeline Mimarisi & Lazy Evaluation</h3>
+              <h3 class="topic-title"><span class="week-pill">H42</span>42. Hafta: Stream API'ye Giriş, Pipeline Mimarisi & Lazy Evaluation</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1346,11 +1466,15 @@
                 <li style="margin-bottom:6px;"><strong>Intermediate vs Terminal &amp; Lazy Evaluation:</strong> Ara işlemlere geçilen callback'ler ara işlem çağrıldığında değil, yalnızca zincirin sonuna bir <strong>terminal operation</strong> eklendiğinde çalışır! Terminal işlemi sonrası stream kapanır ve aynı referansla ikinci pipeline kurulamaz.</li>
               </ul>
             </div>
+                      <pre>list.stream()
+    .filter(s -&gt; s.length() &gt; 3) // lazy: terminal gelene kadar calismaz
+    .map(String::toUpperCase)
+    .forEach(System.out::println); // terminal operation</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">43. Hafta: filter, forEach, ProductFactory & StaffFactory</h3>
+              <h3 class="topic-title"><span class="week-pill">H43</span>43. Hafta: filter, forEach, ProductFactory & StaffFactory</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1368,7 +1492,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">44. Hafta: DayOfWeek Enumu ile Stream Filtreleme & Doğrulama</h3>
+              <h3 class="topic-title"><span class="week-pill">H44</span>44. Hafta: DayOfWeek Enumu ile Stream Filtreleme & Doğrulama</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1386,7 +1510,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">45. Hafta: map, mapToDouble & DTO Pattern'i</h3>
+              <h3 class="topic-title"><span class="week-pill">H45</span>45. Hafta: map, mapToDouble & DTO Pattern'i</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1404,7 +1528,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">46. Hafta: Files, DirectoryStream & Files.walk ile Dizin Kopyalama</h3>
+              <h3 class="topic-title"><span class="week-pill">H46</span>46. Hafta: Files, DirectoryStream & Files.walk ile Dizin Kopyalama</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1422,7 +1546,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">47. Hafta: Files.walkFileTree, FileVisitor & count Optimizasyonu</h3>
+              <h3 class="topic-title"><span class="week-pill">H47</span>47. Hafta: Files.walkFileTree, FileVisitor & count Optimizasyonu</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1440,7 +1564,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">48. Hafta: anyMatch, allMatch, noneMatch, peek & Short-Circuiting</h3>
+              <h3 class="topic-title"><span class="week-pill">H48</span>48. Hafta: anyMatch, allMatch, noneMatch, peek & Short-Circuiting</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1458,7 +1582,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">49. Hafta: takeWhile, Sonsuz Stream'ler (generate/limit) & findFirst/findAny</h3>
+              <h3 class="topic-title"><span class="week-pill">H49</span>49. Hafta: takeWhile, Sonsuz Stream'ler (generate/limit) & findFirst/findAny</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1476,7 +1600,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">50. Hafta: reduce, sum, range/rangeClosed & iterate (2/3 Parametreli)</h3>
+              <h3 class="topic-title"><span class="week-pill">H50</span>50. Hafta: reduce, sum, range/rangeClosed & iterate (2/3 Parametreli)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1494,7 +1618,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">51. Hafta: Stream ile Byte Dosya I/O, toArray & ClassCastException</h3>
+              <h3 class="topic-title"><span class="week-pill">H51</span>51. Hafta: Stream ile Byte Dosya I/O, toArray & ClassCastException</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1512,7 +1636,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">52. Hafta: ordered/unordered Stream, distinct() & sorted()</h3>
+              <h3 class="topic-title"><span class="week-pill">H52</span>52. Hafta: ordered/unordered Stream, distinct() & sorted()</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1530,7 +1654,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">53. Hafta: collect, Collectors (toList/toSet/toMap) & flatMap (1-N)</h3>
+              <h3 class="topic-title"><span class="week-pill">H53</span>53. Hafta: collect, Collectors (toList/toSet/toMap) & flatMap (1-N)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1548,7 +1672,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">54. Hafta: Collectors.toCollection ile Somut Koleksiyon Belirleme</h3>
+              <h3 class="topic-title"><span class="week-pill">H54</span>54. Hafta: Collectors.toCollection ile Somut Koleksiyon Belirleme</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1565,7 +1689,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">55. Hafta: boxed(), summaryStatistics() & Collectors.joining</h3>
+              <h3 class="topic-title"><span class="week-pill">H55</span>55. Hafta: boxed(), summaryStatistics() & Collectors.joining</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1583,7 +1707,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">56. Hafta: Collectors.partitioningBy (Tek ve İki Parametreli)</h3>
+              <h3 class="topic-title"><span class="week-pill">H56</span>56. Hafta: Collectors.partitioningBy (Tek ve İki Parametreli)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1601,7 +1725,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">57. Hafta: Collectors.groupingBy & Mutlak Değerlendirme (Score)</h3>
+              <h3 class="topic-title"><span class="week-pill">H57</span>57. Hafta: Collectors.groupingBy & Mutlak Değerlendirme (Score)</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1619,7 +1743,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">58. Hafta: NavigableMap Optimizasyonu, StreamSupport & DirectoryList</h3>
+              <h3 class="topic-title"><span class="week-pill">H58</span>58. Hafta: NavigableMap Optimizasyonu, StreamSupport & DirectoryList</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1637,7 +1761,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">59. Hafta: Collectors.teeing (Java 12), collectingAndThen & flatMapping</h3>
+              <h3 class="topic-title"><span class="week-pill">H59</span>59. Hafta: Collectors.teeing (Java 12), collectingAndThen & flatMapping</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1651,11 +1775,14 @@
                 <li style="margin-bottom:6px;"><strong>collectingAndThen &amp; flatMapping (Java 9):</strong> Collector sonucunu son fonksiyondan geçirir (<code>Optional::orElseThrow</code>, <code>Double::intValue</code>); <code>flatMapping</code> ise <code>groupingBy</code> içinde alt akışları düzleştirir.</li>
               </ul>
             </div>
+                      <pre>var dto = products.stream().collect(Collectors.teeing(
+    Collectors.maxBy(cmp), Collectors.minBy(cmp),
+    (max, min) -&gt; new MinMaxDTO(min.orElse(null), max.orElse(null))));</pre>
           </article>
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">60. Hafta: Parallel Streams & Paralel Akış Kuralları</h3>
+              <h3 class="topic-title"><span class="week-pill">H60</span>60. Hafta: Parallel Streams & Paralel Akış Kuralları</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1673,7 +1800,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">61. Hafta: Concurrency: Thread, Callable, Lock & Proje Disiplini</h3>
+              <h3 class="topic-title"><span class="week-pill">H61</span>61. Hafta: Concurrency: Thread, Callable, Lock & Proje Disiplini</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1691,7 +1818,7 @@
 
           <article class="topic-card" data-status="next">
             <div class="topic-header">
-              <h3 class="topic-title">Dosyalar Serisi (29 Video): Java File I/O, NIO.2, Charset, DataStream & Buffered I/O</h3>
+              <h3 class="topic-title"><span class="week-pill">DOS</span>Dosyalar Serisi (29 Video): Java File I/O, NIO.2, Charset, DataStream & Buffered I/O</h3>
               <span class="badge badge-next">Sıradaki</span>
             </div>
             <div class="meta-row">
@@ -1706,6 +1833,10 @@
                 <li style="margin-bottom:6px;"><strong>DataStream, Buffered I/O &amp; Virtual Threads (Ders 23–31):</strong> <code>DataOutputStream.writeUTF</code> Modified UTF-8 yazar (sonu <code>EOFException</code>). <code>FileReader</code> yerine <code>Charset</code> alan <code>InputStreamReader</code> + <code>BufferedReader.readLine()</code> tercih edilir; ayrıca Serialization, Executors ve Java 21 Virtual Threads işlenir.</li>
               </ul>
             </div>
+                      <pre>try (var br = new BufferedReader(new InputStreamReader(new FileInputStream(path), StandardCharsets.UTF_8))) {
+    String line;
+    while ((line = br.readLine()) != null) { ... }
+}</pre>
           </article>
 
         </div>
@@ -1899,6 +2030,47 @@
     themeToggle.addEventListener('click', () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       applyTheme(isLight ? 'dark' : 'light');
+    });
+
+    // Dinamik İlerleme Çubuğu & İstatistikler
+    const totalCount = topicCards.length;
+    const doneCount = document.querySelectorAll('.topic-card[data-status="done"]').length;
+    const wipCount = document.querySelectorAll('.topic-card[data-status="wip"]').length;
+    const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+    document.getElementById('stat-done').textContent = doneCount;
+    document.getElementById('stat-wip').textContent = wipCount;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${doneCount} / ${totalCount} Tamamlandı (%${pct})`;
+
+    // Aktif Haftaya Git (13. Hafta veya ilk WIP)
+    document.getElementById('jumpWipBtn').addEventListener('click', () => {
+      const target = document.querySelector('.topic-card[data-status="wip"]') || topicCards[0];
+      if (target) {
+        target.classList.remove('collapsed');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Kod Bloklarına Kopyala Butonu
+    document.querySelectorAll('.topic-card pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '📋 Kopyala';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigator.clipboard.writeText(pre.textContent).then(() => {
+          btn.textContent = '✓ Kopyalandı';
+          setTimeout(() => { btn.textContent = '📋 Kopyala'; }, 1500);
+        });
+      });
+      wrap.appendChild(btn);
     });
   </script>
 </body>
