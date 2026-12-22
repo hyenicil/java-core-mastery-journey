@@ -3,72 +3,126 @@
 Her hafta tek tek 	ranscripts/ altındaki 138 video transkripti ve OzetNotlar.md ile eşleştirilerek çıkarılmıştır.
 
 - ✅ **1. Hafta:** Maven Temelleri, Git/GitHub & Kurs Yol Haritası — *pom.xml • 001 (12.08.2025), 002 (14.08.2025)*
-  - > Oğuz Hoca: Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo.
+  - > 👨‍🏫 **Oğuz Hoca:** Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo. systemPath kullanımı deprecated olduğu için remote Maven repo tercih edilir.
 - ✅ **2. Hafta:** Yazılımda Test Süreçleri, JUnit 5 (Jupiter) & Git Remote Repo — *003 (19.08.2025), 004 (21.08.2025)*
-  - > Oğuz Hoca: Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi).
+  - > 👨‍🏫 **Oğuz Hoca:** Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi). Bir yazılımda parçalar bir araya getirildiğinde entegrasyon testi yapılır.
 - 🔄 **3. Hafta:** Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime) — *TimeMeasurementTest.java ✅ • 005 (26.08.2025), 006 (28.08.2025 • 02:13:31)*
-  - > Oğuz Hoca: var bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime/StopWatch kullanılır.
+  - > 👨‍🏫 **Oğuz Hoca:** var bağlamsal anahtar sözcüktür ve bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime veya StopWatch kullanılmalıdır.
 - ✅ **4. Hafta:** StopWatch, Varargs (Ellipsis ...) & Git Dağıtık VCS — *VarargsOverloadTest.java ✅ • 007 (02.09.2025 • 02:14:22), 008 (04.09.2025)*
-  - > Oğuz Hoca: Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır.
+  - > 👨‍🏫 **Oğuz Hoca:** Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır. Overload çözümlemede tekil/widening metotlar her zaman varargs'tan önce gelir.
 - ✅ **5. Hafta:** Git Branching, Merging, Conflict & Maven pom.xml — *009 (09.09.2025), 010 (11.09.2025)*
+  - > 👨‍🏫 **Oğuz Hoca:** Dağıtık versiyon kontrol sisteminde her geliştirici kendi yerel deposunda çalışır; branch stratejisiyle ana dal (main) kirletilmeden geliştirme yapılır.
 - ✅ **6. Hafta:** IEEE 754 Kayan Nokta Hassasiyeti, BigDecimal & BigInteger — *PrecisionTest.java ✅ • 011 (16.09.2025 • 00:28:16)*
-  - > Oğuz Hoca: BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; her ikisi de immutable'dır.
+  - > 👨‍🏫 **Oğuz Hoca:** BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; gerekmediği halde kullanılmamalıdır. Her ikisi de immutable sınıflardır.
 - ✅ **7. Hafta:** Git Pull Request, Merge & BigDecimal Tekrar — *012 (23.09.2025), 013 (25.09.2025)*
+  - > 👨‍🏫 **Oğuz Hoca:** Pull Request mekanizması kodun ana dala birleştirilmeden önce ekip tarafından gözden geçirilmesini ve kalitenin korunmasını sağlar.
 - ✅ **8. Hafta:** Linux & Sanal Makine (VM) Kurulumu (+ String Immutability) — *StringPerformanceTest.java ✅ • 014 (02.10.2025 • 00:24:06)*
+  - > 👨‍🏫 **Oğuz Hoca:** String immutable olduğu için döngüde += ile birleştirme her adımda yeni nesne üretir; dinamik metin birleştirmede StringBuilder kullanılmalıdır.
 - ✅ **9. Hafta:** Linux Dizin Yapısı, Kullanıcı & Grup Yönetimi — *015 (07.10.2025), 016 (09.10.2025)*
+  - > 👨‍🏫 **Oğuz Hoca:** Unix/Linux sistemlerinde her şey dosya mantığıyla ele alınır ve hiyerarşik dizin yapısı tek bir kök (/) altından başlar.
 - ✅ **10. Hafta:** Linux Dosya Erişim Hakları (chmod) & Standart Akışlar — *017 (16.10.2025 • 00:40:52 & 01:36:28)*
+  - > 👨‍🏫 **Oğuz Hoca:** Programlar varsayılan olarak stdin'den okur, stdout'a yazar ve hataları stderr'a yönlendirir; erişim hakları sahip/grup/diğerleri (rwx) olarak yönetilir.
 - ✅ **11. Hafta:** Tarih-Zaman İşlemlerine Giriş (Epoch, Gregorian, StopWatch) — *018 (21.10.2025 • 02:27:28), 019 (23.10.2025 • 00:12:25)*
+  - > 👨‍🏫 **Oğuz Hoca:** Epoch zamanı 01.01.1970 00:00:00 UTC başlangıcını referans alır; eski Date ve Calendar sınıfları tasarım açısından sorunludur.
 - ✅ **12. Hafta:** Java Date/Time API, Wrapper Sınıflar & Immutable Yapılar — *DateTimeApiTest.java, ZonedAndInstantTest.java, IntegerCacheTest.java ✅ • 020 (04.11.2025), 021 (06.11.2025)*
-  - > Oğuz Hoca: LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır.
+  - > 👨‍🏫 **Oğuz Hoca:** LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır. Wrapper sınıflarda == yerine equals kullanılmalıdır.
 - 🔄 **13. Hafta:** API/Library/Framework & Nested Types (Static Nested, Local Classes) — *022 (11.11.2025 • 00:40:45 & 00:55:09), 023 (13.11.2025 • 00:26:32)*
-  - > Oğuz Hoca: Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda, method ref.
+  - > 👨‍🏫 **Oğuz Hoca:** Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda ve method reference.
 - ⬜ **14. Hafta:** Inner Classes (Non-static) & Builder Pattern — *024 (18.11.2025 • 01:02:37), 025 (20.11.2025 • 00:42:24)*
+  - > 👨‍🏫 **Oğuz Hoca:** Non-static inner class nesnesi ancak dış sınıfın (outer) bir nesnesi üzerinden var olabilir. Çok parametreli nesnelerde okunaklı üretim için Builder kalıbı kullanılır.
 - ⬜ **15. Hafta:** Anonim Sınıflar (Anonymous Classes), Local Classes & Timer — *026 (25.11.2025 • 00:14:37 & 01:32:43)*
+  - > 👨‍🏫 **Oğuz Hoca:** Anonim sınıflar tek seferlik arayüz implementasyonu veya sınıf türetmesi için isim vermeden anlık nesne yaratmayı sağlar.
 - ⬜ **16. Hafta:** Alarm/CountdownTimer (TimeUnit) & Lambda'ya Giriş — *027 (02.12.2025 • 01:04:13), 028 (04.12.2025 • 00:02:31 & 01:30:39)*
+  - > 👨‍🏫 **Oğuz Hoca:** TimeUnit okunabilir zaman dönüşümleri sunar; anonim sınıfların yarattığı kalabalık sözdizimi Java 8 ile Lambda ifadelerine evrilmiştir.
 - ⬜ **17. Hafta:** Lambda İfadeleri & @FunctionalInterface — *029 (09.12.2025 • 00:52:27)*
+  - > 👨‍🏫 **Oğuz Hoca:** Yalnızca bir tane abstract metodu bulunan arayüzlere functional interface denir ve Lambda ifadeleri bu arayüzlerin yerine geçer.
 - ⬜ **18. Hafta:** Lambda Derinleşme & Method Reference (::) — *030 (16.12.2025 • 00:09:16), 031 (18.12.2025 • 00:01:06)*
+  - > 👨‍🏫 **Oğuz Hoca:** Lambda gövdesi yalnızca mevcut bir metodu çağırıyorsa, kodu daha kısa ve okunaklı yazmak için Method Reference (::) kullanılır.
 - ⬜ **19. Hafta:** @Annotation, @Override/@Deprecated & Temel Reflection — *032 (23.12.2025 • 00:24:05), 033 (25.12.2025 • 00:05:17)*
+  - > 👨‍🏫 **Oğuz Hoca:** Annotation'lar kodun kendisine meta-veri ekler; @Retention(RUNTIME) ile işaretlenenler çalışma zamanında Reflection ile okunabilir.
 - ⬜ **20. Hafta:** Logging (SLF4J / Logger) & Lombok (@Builder vb.) — *034 (30.12.2025 • 00:00:19 & 00:55:39)*
+  - > 👨‍🏫 **Oğuz Hoca:** Uygulamada doğrudan Log4j/Logback yerine bir cephe (facade) olan SLF4J kullanmak, alt log kütüphanesini değiştirmeyi kolaylaştırır.
 - ⬜ **21. Hafta:** Logging (Log4j/Logback), Lombok & Reflection/Generics — *035 (06.01.2025 • 00:12:28 & 00:18:42)*
+  - > 👨‍🏫 **Oğuz Hoca:** Lombok derleme aşamasında (annotation processor) getter, setter, constructor ve builder kodlarını otomatik üreterek boilerplate'i azaltır.
 - ⬜ **22. Hafta:** Reflection Devamı, Maven/Logging & Annotations — *036 (13.01.2026), 037 (15.01.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Reflection çalışma zamanında sınıfların alanlarına, metotlarına ve anotasyonlarına dinamik olarak erişip onları çağırmamızı sağlar.
 - ⬜ **23. Hafta:** Reflection Derinleşme, Lambda & Maven Yapılandırma — *038 (20.01.2026 • 01:12:36), 039 (22.01.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Reflection güçlüdür ama tip güvenliğini derleme zamanından çalışma zamanına taşır ve doğrudan çağrıya göre performans maliyeti vardır.
 - ⬜ **24. Hafta:** Custom Annotations (@Retention) & Reflection — *040 (28.01.2026 • 00:36:32)*
+  - > 👨‍🏫 **Oğuz Hoca:** Framework'ler (Spring, JUnit gibi) sınıfları ve metotları tarayıp yönetmek için custom annotation + Reflection ikilisini kullanır.
 - ⬜ **25. Hafta:** Annotations, Comparator/Generics & Logging — *041 (03.02.2026), 042 (05.02.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Comparator arayüzü bir sınıfın kendi doğal sıralaması dışında farklı sıralama kriterleri tanımlamamıza olanak tanır.
 - ⬜ **26. Hafta:** Reflection, Record, @SuppressWarnings & Lombok — *043 (10.02.2026 • 00:37:35), 044 (12.02.2026 • 00:18:47)*
+  - > 👨‍🏫 **Oğuz Hoca:** Java Record sınıfları yalnızca veri taşımak (immutable DTO) için tasarlanmıştır; equals, hashCode ve toString otomatik üretilir.
 - ⬜ **27. Hafta:** Annotations Tekrar & Iterable / Iterator Kalıbına Giriş — *045 (17.02.2026), 046 (19.02.2026 • 01:02:53)*
+  - > 👨‍🏫 **Oğuz Hoca:** Bir sınıfın enhanced-for (for-each) döngüsüyle gezilebilmesi için Iterable arayüzünü implemente etmesi gerekir.
 - ⬜ **28. Hafta:** Iterable/Iterator Derinleşme & Optional Sınıfları — *047 (24.02.2026 • 00:20:33), 048 (26.02.2026 • 00:25:43)*
+  - > 👨‍🏫 **Oğuz Hoca:** Optional sınıfı bir metodun değer döndürmeyebileceğini (null riskini) tür sisteminde açıkça ifade etmek için dönüş türü olarak tasarlanmıştır.
 - ⬜ **29. Hafta:** OptionalInt / OptionalLong / OptionalDouble & Record — *049 (03.03.2026 • 00:15:20)*
+  - > 👨‍🏫 **Oğuz Hoca:** Primitive türlerde gereksiz boxing maliyetinden kaçınmak için Optional<Integer> yerine OptionalInt, OptionalLong ve OptionalDouble kullanılmalıdır.
 - ⬜ **30. Hafta:** Generics: Invariance, Covariance, Contravariance & Wildcards — *050 (10.03.2026 • 00:06:56)*
+  - > 👨‍🏫 **Oğuz Hoca:** Java'da Generics invariant'tır (List<Integer>, List<Number> değildir). Okuma için ? extends (covariant), yazma için ? super (contravariant) kullanılır.
 - ⬜ **31. Hafta:** Objects Sınıfı & Comparable Arayüzü — *051 (17.03.2026 • 00:14:49 & 01:45:07)*
+  - > 👨‍🏫 **Oğuz Hoca:** Objects.equals ve Objects.requireNonNull null-safe kod yazmayı kolaylaştırır. Comparable sınıfın doğal sıralamasını (natural ordering) belirler.
 - ⬜ **32. Hafta:** Collections: Iterable, Vector, Stack & Comparator — *052 (24.03.2026), 053 (26.03.2026 • 00:01:37)*
+  - > 👨‍🏫 **Oğuz Hoca:** Vector ve Stack Java'nın eski (synchronized) sınıflarıdır; tek thread'li yapılarda ArrayList ve ArrayDeque tercih edilmelidir.
 - ⬜ **33. Hafta:** Collections: Queue (Kuyruk), Stack & @SuppressWarnings — *054 (02.04.2026), 055 (07.04.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Queue FIFO (ilk giren ilk çıkar), Stack LIFO (son giren ilk çıkar) mantığıyla çalışır; Deque her iki uçtan işlem yapabilir.
 - ⬜ **34. Hafta:** Queue & Comparator + Lambda İfadeleri — *056 (09.04.2026 • 00:00:00 & 00:33:23)*
+  - > 👨‍🏫 **Oğuz Hoca:** PriorityQueue elemanları ekleme sırasına göre değil, Comparable veya verilen Comparator önceliğine göre kuyruktan çıkarır.
 - ⬜ **35. Hafta:** Queue, Comparator & Collection Iterator Pratikleri — *057 (16.04.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Koleksiyon üzerinde dönerken eleman silmek için doğrudan remove() değil, Iterator'ın kendi remove() metodu kullanılmalıdır (ConcurrentModificationException).
 - ⬜ **36. Hafta:** Hashing, Hash Tabloları, hashCode() & Objects.hash — *058 (28.04.2026 • 01:10:46), 059 (30.04.2026 • 01:39:00)*
+  - > 👨‍🏫 **Oğuz Hoca:** Hash tabloları ortalama O(1) sürede arama yapar; çakışmalar (collision) ayrı zincirleme veya açık adresleme yöntemleriyle çözülür.
 - ✅ **37. Hafta:** HashSet, Hashing & Lombok/Record ile hashCode — *HashCodeEqualsContractTest.java ✅ • 060 (05.05.2026 • 00:00:44 & 00:44:46)*
-  - > Oğuz Hoca: equals true ise hashCode değerleri kesinlikle eşit olmalıdır.
+  - > 👨‍🏫 **Oğuz Hoca:** a.equals(b) == true ise a.hashCode() == b.hashCode() olmak zorundadır; aksi halde HashSet aynı nesneyi farklı kovaya koyar.
 - ⬜ **38. Hafta:** TreeSet, SortedSet & HashSet/HashMap Geçişi — *061 (12.05.2026), 062 (17.05.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** HashSet sırasızdır ve O(1) erişim sunar; TreeSet ise Red-Black Tree kullanarak elemanları sıralı tutar (O(log n)).
 - ⬜ **39. Hafta:** HashSet distinct & HashMap Temelleri — *063 (24.05.2026 • 00:01:05 & 00:28:41)*
+  - > 👨‍🏫 **Oğuz Hoca:** Map arayüzü Collection'dan türemez; anahtar-değer (key-value) çiftleri tutar ve anahtarlar (key) tekil olmak zorundadır.
 - ⬜ **40. Hafta:** TreeMap, HashMap, Optional & Javadoc/HTML — *064 (02.06.2026), 065 (04.06.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Javadoc açıklamaları /** ... */ bloklarıyla yazılır ve API kullanıcıları için HTML dokümantasyonu üretir.
 - ⬜ **41. Hafta:** Stream API'ye Giriş (Predicate, Comparator, Partition) — *066 (09.06.2026), 067 (16.06.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Stream bir veri yapısı değildir; bir kaynaktan gelen veriler üzerinde fonksiyonel boru hattı (pipeline) kurar ve tembel (lazy) çalışır.
 - ⬜ **42. Hafta:** Reflection Callbacks, Method Reference & Stream filter — *068 (23.06.2026 • 00:50:00 & 01:18:13)*
+  - > 👨‍🏫 **Oğuz Hoca:** filter ara işlemi (intermediate operation) Predicate alır ve yalnızca koşulu sağlayan elemanları sonraki aşamaya geçirir.
 - ⬜ **43. Hafta:** Dosya/I/O, Lambda, Runnable & Predicate — *069 (02.07.2026), 070 (07.07.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Dosya ve I/O işlemleri dış dünyayla temas ettiği için checked exception (IOException) fırlatır ve kaynakların kapatılması (try-with-resources) gerekir.
 - ⬜ **44. Hafta:** Enum, Factory Pattern, Stream & Spring/REST Bağlantısı — *071 (09.07.2026 • 00:01:17 & 00:02:45)*
+  - > 👨‍🏫 **Oğuz Hoca:** Java'da enum sabitleri aslında birer sınıf nesnesidir; metot, alan ve private constructor barındırabilirler.
 - ⬜ **45. Hafta:** DTO Builder, Singleton Pattern, Enum & Stream — *072 (14.07.2026), 073 (16.07.2026 • 00:28:18 & 00:49:33)*
+  - > 👨‍🏫 **Oğuz Hoca:** Singleton kalıbında uygulamada tek bir nesne örneği garanti edilir; Java'da enum tabanlı Singleton Reflection'a karşı en güvenli yoldur.
 - ⬜ **46. Hafta:** NIO.2: Files.isDirectory, DirectoryStream & Callable — *074 (21.07.2026 • 01:14:33), 075 (23.07.2026 • 00:00:30)*
+  - > 👨‍🏫 **Oğuz Hoca:** Eski java.io.File yerine Java 7 NIO.2 (Path, Files, DirectoryStream) daha performanslı ve tutarlı dosya/dizin yönetimi sunar.
 - ⬜ **47. Hafta:** Files.walkFileTree & Metin Dosyasından Veri Okuma — *076 (30.07.2026 • 00:33:16), 077 (31.07.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Files.walkFileTree alt dizinleri özyinelemeli (recursive) gezmek için FileVisitor tasarım kalıbını kullanır.
 - ⬜ **48. Hafta:** FileVisitor, Thread & Maven Install Uygulamaları — *078 (04.08.2026), 079 (06.08.2026 • 00:21:43)*
+  - > 👨‍🏫 **Oğuz Hoca:** Kendi yardımcı kütüphanelerimizi mvn install ile yerel/uzak depoya kurarak diğer projelerde modüler biçimde tekrar kullanabiliriz.
 - ⬜ **49. Hafta:** Stream API: filter, Method Reference & MapReduce — *080 (12.08.2026 • 01:15:02), 081 (13.08.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** MapReduce kalıbı önce veriyi dönüştürür (map), sonra birleştirip tek bir sonuca indirger (reduce).
 - ⬜ **50. Hafta:** Stream, Map, Function & Future — *082 (20.08.2026), 083 (25.08.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Future arayüzü başka bir thread'de yürütülen asenkron işlemin gelecekte hazır olacak sonucunu temsil eder.
 - ⬜ **51. Hafta:** FileInputStream, IOException & Stream/Function — *084 (01.09.2026 • 00:29:54), 085 (02.09.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Metin dışı ikili (binary) dosyalar byte akışlarıyla (InputStream/OutputStream), metin dosyaları karakter akışlarıyla (Reader/Writer) okunmalıdır.
 - ⬜ **52. Hafta:** Ordered/Unordered Stream, Record & Java 21 Stream — *086 (07.09.2026), 087 (09.09.2026), 088 (10.09.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Paralel stream'lerde sıra zorunluluğu (ordered) performansı düşürebilir; sıra önemli değilse unordered() performansı artırır.
 - ⬜ **53. Hafta:** FlatMap, Concurrent Collections & Callable — *089 (14.09.2026), 090 (16.09.2026 • 01:00:43), 091 (17.09.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** flatMap iç içe akışları (ör. Stream<List<T>>) tek bir düz Stream<T> haline getirir. Çoklu thread'de HashMap yerine ConcurrentHashMap kullanılır.
 - ⬜ **54. Hafta:** Collections + Stream + IO Bütünleşik Tekrar — *092 (21.09.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Files.lines() gibi metotlar Stream döndürür ve altta dosya tanıtıcısı tuttuğu için mutlaka try-with-resources içinde kapatılmalıdır.
 - ⬜ **55. Hafta:** IntStream, Text File Parse, FlatMap & Grouping — *093 (28.09.2026), 094 (29.09.2026), 095 (30.09.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Sayısal döngülerde ve toplam/ortalama işlemlerinde boxing maliyeti olmaması için IntStream, LongStream ve DoubleStream kullanılmalıdır.
 - ⬜ **56. Hafta:** Collectors.partitioningBy & FlatMap Derinleşme — *096 (06.10.2026 • 00:02:10), 097 (11.10.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** partitioningBy bir Predicate'e göre veriyi true ve false olarak iki gruba bölen özel bir groupingBy biçimidir.
 - ⬜ **57. Hafta:** Collectors.groupingBy, Network & SQL/Veritabanı — *098 (13.10.2026 • 00:05:24 & 02:47:45)*
+  - > 👨‍🏫 **Oğuz Hoca:** Collectors.groupingBy SQL'deki GROUP BY mantığıyla veriyi belirlenen anahtara göre Map<K, List<V>> biçiminde gruplar.
 - ⬜ **58. Hafta:** CSV İşleme, Enum, Iterable/Iterator & walkFileTree — *099 (19.10.2026), 100 (20.10.2026), 101 (22.10.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Stream terminal işlemi (collect, forEach, count vb.) çağrılana kadar hiçbir ara işlem (map, filter) yürütülmez (lazy evaluation).
 - ⬜ **59. Hafta:** Collectors.summarizing, Future & Thread Mapping — *102 (27.10.2026 • 00:11:51), 103 (30.10.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** summarizingInt/Double tek bir geçişte count, sum, min, average ve max değerlerinin tamamını hesaplar.
 - ⬜ **60. Hafta:** Stream, Future, Callable & Reflection Uygulamaları — *104 (09.11.2026), 105 (10.11.2026), 106 (11.11.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Runnable değer döndürmez ve checked exception fırlatamaz; değer döndüren asenkron görevler için Callable<V> kullanılır.
 - ⬜ **61. Hafta:** Concurrency: Thread, Lock, Callable & Veritabanı — *107 (16.11.2026 • 01:06:18 & 01:12:01)*
+  - > 👨‍🏫 **Oğuz Hoca:** Paylaşılan değiştirilebilir veriye (shared mutable state) birden fazla thread erişirken yarış durumunu (race condition) önlemek için Lock/senkronizasyon gerekir.
 - ⬜ **Dosyalar Serisi (29 Video):** Java I/O, NIO.2, Serialization, Virtual Threads & TCP/Socket — *Dosyalar 01–31 (18.03.2026 – 26.11.2026)*
+  - > 👨‍🏫 **Oğuz Hoca:** Java 21 Virtual Threads (sanal iplikler) işletim sistemi thread'ini bloklamadan yüksek eşzamanlılık (throughput) sağlar; NIO Channel/Buffer ise yüksek hızlı I/O sunar.

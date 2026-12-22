@@ -549,7 +549,7 @@
     <div class="layout">
       <main>
         <h2 class="section-title">📚 İşlenen Konular &amp; Detaylı Ders Notları</h2>
-                        <div class="topics-list" id="topicsList">
+                                <div class="topics-list" id="topicsList">
 
           <article class="topic-card" data-status="done">
             <div class="topic-header">
@@ -562,7 +562,7 @@
             <p>Maven yerel (.m2), systemPath, GitHub remote repo (mvn install:install-file), Maven Central ve Git temel kavramları.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo.</p>
+              <p>Maven bağımlılık çözümleme sırası: local repo (.m2) -> Maven Central -> remote repo. systemPath kullanımı deprecated olduğu için remote Maven repo tercih edilir.</p>
             </div>
           </article>
 
@@ -577,7 +577,7 @@
             <p>Birim testi (unit test), entegrasyon, modül ve kabul testleri; JUnit/Jupiter setup/teardown/expected/actual kavramları.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi).</p>
+              <p>Test işlemi en aşağı düzeyde programcının kendi yazdığı metodu test etmesiyle başlar (birim testi). Bir yazılımda parçalar bir araya getirildiğinde entegrasyon testi yapılır.</p>
             </div>
           </article>
 
@@ -592,7 +592,7 @@
             <p>Java 10 var (contextual keyword, type inference) ve System.nanoTime / StopWatch ile süre ölçümü.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: var bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime/StopWatch kullanılır.</p>
+              <p>var bağlamsal anahtar sözcüktür ve bildirim noktasında ilk değer almalıdır. Performans ölçümünde takvim zamanı değil nanoTime veya StopWatch kullanılmalıdır.</p>
             </div>
           </article>
 
@@ -607,7 +607,7 @@
             <p>currentTimeMillis vs nanoTime, Guava/Commons StopWatch, Varargs (...) overload önceliği ve Git clone/branch/merge.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır.</p>
+              <p>Ellipsis parametresi arka planda dizi referansıdır ve metodun son parametresi olmalıdır. Overload çözümlemede tekil/widening metotlar her zaman varargs'tan önce gelir.</p>
             </div>
           </article>
 
@@ -620,6 +620,10 @@
               <span class="meta-tag">🎥 009 (09.09.2025), 010 (11.09.2025)</span>
             </div>
             <p>GitHub iş akışı, branch açma, merge çakışmaları (conflict) ve pom.xml yönetimi.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Dağıtık versiyon kontrol sisteminde her geliştirici kendi yerel deposunda çalışır; branch stratejisiyle ana dal (main) kirletilmeden geliştirme yapılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -633,7 +637,7 @@
             <p>IEEE 754 yuvarlama hataları, BigDecimal String ctor, rounding modları ve BigInteger.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; her ikisi de immutable'dır.</p>
+              <p>BigDecimal ve BigInteger çok fazla makine komutu gerektirdiğinden maliyetlidir; gerekmediği halde kullanılmamalıdır. Her ikisi de immutable sınıflardır.</p>
             </div>
           </article>
 
@@ -646,6 +650,10 @@
               <span class="meta-tag">🎥 012 (23.09.2025), 013 (25.09.2025)</span>
             </div>
             <p>PR incelemeleri, branch birleştirme ve BigDecimal/BigInteger pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Pull Request mekanizması kodun ana dala birleştirilmeden önce ekip tarafından gözden geçirilmesini ve kalitenin korunmasını sağlar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -657,6 +665,10 @@
               <span class="meta-tag">🎥 StringPerformanceTest.java ✅ • 014 (02.10.2025 • 00:24:06)</span>
             </div>
             <p>VMware/Ubuntu ortam kurulumu; ek olarak String immutability ve StringBuilder performans testi.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>String immutable olduğu için döngüde += ile birleştirme her adımda yeni nesne üretir; dinamik metin birleştirmede StringBuilder kullanılmalıdır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -668,6 +680,10 @@
               <span class="meta-tag">🎥 015 (07.10.2025), 016 (09.10.2025)</span>
             </div>
             <p>Linux dosya sistemi, root, kullanıcı/grup oluşturma ve temel kabuk komutları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Unix/Linux sistemlerinde her şey dosya mantığıyla ele alınır ve hiyerarşik dizin yapısı tek bir kök (/) altından başlar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -679,6 +695,10 @@
               <span class="meta-tag">🎥 017 (16.10.2025 • 00:40:52 & 01:36:28)</span>
             </div>
             <p>chmod ile erişim hakları ve stdin, stdout, stderr akışları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Programlar varsayılan olarak stdin'den okur, stdout'a yazar ve hataları stderr'a yönlendirir; erişim hakları sahip/grup/diğerleri (rwx) olarak yönetilir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -690,6 +710,10 @@
               <span class="meta-tag">🎥 018 (21.10.2025 • 02:27:28), 019 (23.10.2025 • 00:12:25)</span>
             </div>
             <p>Takvim sistemleri, GregorianCalendar, Epoch (01.01.1970) ve zaman ölçüm kavramları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Epoch zamanı 01.01.1970 00:00:00 UTC başlangıcını referans alır; eski Date ve Calendar sınıfları tasarım açısından sorunludur.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -703,7 +727,7 @@
             <p>Date/Calendar tasarım hataları, Java 8 LocalDate/LocalDateTime/Instant/ZonedDateTime, ChronoUnit ve Wrapper Cache.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır.</p>
+              <p>LocalDate/LocalTime/LocalDateTime ctor'ları private'tır, of() factory ile üretilir, immutable'dır ve 1-tabanlı ay kullanır. Wrapper sınıflarda == yerine equals kullanılmalıdır.</p>
             </div>
           </article>
 
@@ -718,7 +742,7 @@
             <p>Top-level types vs Nested types sınıflandırması, Static Nested Classes ve Local Classes.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda, method ref.</p>
+              <p>Hiçbir UDT içinde bildirilmemiş sınıflara top-level class denir. İç içe sınıflar: local, nested, inner, anonymous, lambda ve method reference.</p>
             </div>
           </article>
 
@@ -731,6 +755,10 @@
               <span class="meta-tag">🎥 024 (18.11.2025 • 01:02:37), 025 (20.11.2025 • 00:42:24)</span>
             </div>
             <p>Inner class erişim kuralları ve Nested/Inner class kullanarak Builder Pattern tasarımı.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Non-static inner class nesnesi ancak dış sınıfın (outer) bir nesnesi üzerinden var olabilir. Çok parametreli nesnelerde okunaklı üretim için Builder kalıbı kullanılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -742,6 +770,10 @@
               <span class="meta-tag">🎥 026 (25.11.2025 • 00:14:37 & 01:32:43)</span>
             </div>
             <p>İsimsiz sınıflar (anonymous classes) ve java.util.Timer / TimeUnit ile zamanlama.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Anonim sınıflar tek seferlik arayüz implementasyonu veya sınıf türetmesi için isim vermeden anlık nesne yaratmayı sağlar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -753,6 +785,10 @@
               <span class="meta-tag">🎥 027 (02.12.2025 • 01:04:13), 028 (04.12.2025 • 00:02:31 & 01:30:39)</span>
             </div>
             <p>Scheduler, Alarm ve CountdownTimer projeleri; Lambda ifadelerine giriş.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>TimeUnit okunabilir zaman dönüşümleri sunar; anonim sınıfların yarattığı kalabalık sözdizimi Java 8 ile Lambda ifadelerine evrilmiştir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -764,6 +800,10 @@
               <span class="meta-tag">🎥 029 (09.12.2025 • 00:52:27)</span>
             </div>
             <p>Java 8 Lambda sözdizimi, fonksiyonel arayüzler ve Timer örnekleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Yalnızca bir tane abstract metodu bulunan arayüzlere functional interface denir ve Lambda ifadeleri bu arayüzlerin yerine geçer.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -775,6 +815,10 @@
               <span class="meta-tag">🎥 030 (16.12.2025 • 00:09:16), 031 (18.12.2025 • 00:01:06)</span>
             </div>
             <p>Lambda ile Timer/TimeUnit uygulamaları ve 4 çeşit Method Reference.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Lambda gövdesi yalnızca mevcut bir metodu çağırıyorsa, kodu daha kısa ve okunaklı yazmak için Method Reference (::) kullanılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -786,6 +830,10 @@
               <span class="meta-tag">🎥 032 (23.12.2025 • 00:24:05), 033 (25.12.2025 • 00:05:17)</span>
             </div>
             <p>Custom annotations, @Retention, @Target, runtime reflection ve Logging/Lombok'a giriş.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Annotation'lar kodun kendisine meta-veri ekler; @Retention(RUNTIME) ile işaretlenenler çalışma zamanında Reflection ile okunabilir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -797,6 +845,10 @@
               <span class="meta-tag">🎥 034 (30.12.2025 • 00:00:19 & 00:55:39)</span>
             </div>
             <p>SLF4J (Simple Logging Facade for Java) ile loglama ve Lombok anotasyonları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Uygulamada doğrudan Log4j/Logback yerine bir cephe (facade) olan SLF4J kullanmak, alt log kütüphanesini değiştirmeyi kolaylaştırır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -808,6 +860,10 @@
               <span class="meta-tag">🎥 035 (06.01.2025 • 00:12:28 & 00:18:42)</span>
             </div>
             <p>Logback/Log4j yapılandırması, Lombok bağımlılığı ve Reflection + Generics.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Lombok derleme aşamasında (annotation processor) getter, setter, constructor ve builder kodlarını otomatik üreterek boilerplate'i azaltır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -819,6 +875,10 @@
               <span class="meta-tag">🎥 036 (13.01.2026), 037 (15.01.2026)</span>
             </div>
             <p>Reflection ile sınıf/metot inceleme ve SLF4J/Maven ayarları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Reflection çalışma zamanında sınıfların alanlarına, metotlarına ve anotasyonlarına dinamik olarak erişip onları çağırmamızı sağlar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -830,6 +890,10 @@
               <span class="meta-tag">🎥 038 (20.01.2026 • 01:12:36), 039 (22.01.2026)</span>
             </div>
             <p>Reflection ileri örnekler, Lambda ve Custom Annotation pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Reflection güçlüdür ama tip güvenliğini derleme zamanından çalışma zamanına taşır ve doğrudan çağrıya göre performans maliyeti vardır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -841,6 +905,10 @@
               <span class="meta-tag">🎥 040 (28.01.2026 • 00:36:32)</span>
             </div>
             <p>Özel anotasyon yazımı, @Retention politikaları ve JUnit/SLF4J kullanımı.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Framework'ler (Spring, JUnit gibi) sınıfları ve metotları tarayıp yönetmek için custom annotation + Reflection ikilisini kullanır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -852,6 +920,10 @@
               <span class="meta-tag">🎥 041 (03.02.2026), 042 (05.02.2026)</span>
             </div>
             <p>Anotasyon pratikleri, Comparator, Javadoc ve SLF4J/Log4j.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Comparator arayüzü bir sınıfın kendi doğal sıralaması dışında farklı sıralama kriterleri tanımlamamıza olanak tanır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -863,6 +935,10 @@
               <span class="meta-tag">🎥 043 (10.02.2026 • 00:37:35), 044 (12.02.2026 • 00:18:47)</span>
             </div>
             <p>Java Record, @SuppressWarnings, Reflection ve Lombok anotasyonları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Java Record sınıfları yalnızca veri taşımak (immutable DTO) için tasarlanmıştır; equals, hashCode ve toString otomatik üretilir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -874,6 +950,10 @@
               <span class="meta-tag">🎥 045 (17.02.2026), 046 (19.02.2026 • 01:02:53)</span>
             </div>
             <p>Iterable ve Iterator arayüzleri ile Generics temelleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Bir sınıfın enhanced-for (for-each) döngüsüyle gezilebilmesi için Iterable arayüzünü implemente etmesi gerekir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -885,6 +965,10 @@
               <span class="meta-tag">🎥 047 (24.02.2026 • 00:20:33), 048 (26.02.2026 • 00:25:43)</span>
             </div>
             <p>Iterator kalıbı ve Optional ile null güvenliği.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Optional sınıfı bir metodun değer döndürmeyebileceğini (null riskini) tür sisteminde açıkça ifade etmek için dönüş türü olarak tasarlanmıştır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -896,6 +980,10 @@
               <span class="meta-tag">🎥 049 (03.03.2026 • 00:15:20)</span>
             </div>
             <p>İlkel türler için Optional sınıfları ve Record/Lombok karşılaştırması.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Primitive türlerde gereksiz boxing maliyetinden kaçınmak için Optional<Integer> yerine OptionalInt, OptionalLong ve OptionalDouble kullanılmalıdır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -907,6 +995,10 @@
               <span class="meta-tag">🎥 050 (10.03.2026 • 00:06:56)</span>
             </div>
             <p>Jenerik türlerde varyans kavramları, ? extends ve ? super wildcard kuralları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Java'da Generics invariant'tır (List<Integer>, List<Number> değildir). Okuma için ? extends (covariant), yazma için ? super (contravariant) kullanılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -918,6 +1010,10 @@
               <span class="meta-tag">🎥 051 (17.03.2026 • 00:14:49 & 01:45:07)</span>
             </div>
             <p>java.util.Objects yardımcı metotları ve Comparable ile doğal sıralama.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Objects.equals ve Objects.requireNonNull null-safe kod yazmayı kolaylaştırır. Comparable sınıfın doğal sıralamasını (natural ordering) belirler.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -929,6 +1025,10 @@
               <span class="meta-tag">🎥 052 (24.03.2026), 053 (26.03.2026 • 00:01:37)</span>
             </div>
             <p>Collection hiyerarşisi, Vector, Stack (yığın) ve Comparator.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Vector ve Stack Java'nın eski (synchronized) sınıflarıdır; tek thread'li yapılarda ArrayList ve ArrayDeque tercih edilmelidir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -940,6 +1040,10 @@
               <span class="meta-tag">🎥 054 (02.04.2026), 055 (07.04.2026)</span>
             </div>
             <p>Queue/Deque veri yapıları, Iterator ve @SuppressWarnings.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Queue FIFO (ilk giren ilk çıkar), Stack LIFO (son giren ilk çıkar) mantığıyla çalışır; Deque her iki uçtan işlem yapabilir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -951,6 +1055,10 @@
               <span class="meta-tag">🎥 056 (09.04.2026 • 00:00:00 & 00:33:23)</span>
             </div>
             <p>PriorityQueue ve Lambda ile Comparator tanımlama.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>PriorityQueue elemanları ekleme sırasına göre değil, Comparable veya verilen Comparator önceliğine göre kuyruktan çıkarır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -962,6 +1070,10 @@
               <span class="meta-tag">🎥 057 (16.04.2026)</span>
             </div>
             <p>Kuyruk ve Comparator uygulamaları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Koleksiyon üzerinde dönerken eleman silmek için doğrudan remove() değil, Iterator'ın kendi remove() metodu kullanılmalıdır (ConcurrentModificationException).</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -973,6 +1085,10 @@
               <span class="meta-tag">🎥 058 (28.04.2026 • 01:10:46), 059 (30.04.2026 • 01:39:00)</span>
             </div>
             <p>Ayrı zincirleme (chaining), açık adresleme, hashCode ve equals ilişkisi.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Hash tabloları ortalama O(1) sürede arama yapar; çakışmalar (collision) ayrı zincirleme veya açık adresleme yöntemleriyle çözülür.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="done">
@@ -986,7 +1102,7 @@
             <p>HashSet tekillik mantığı, broken vs valid hashCode/equals sözleşmesi.</p>
             <div class="instructor-note">
               <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
-              <p>Oğuz Hoca: equals true ise hashCode değerleri kesinlikle eşit olmalıdır.</p>
+              <p>a.equals(b) == true ise a.hashCode() == b.hashCode() olmak zorundadır; aksi halde HashSet aynı nesneyi farklı kovaya koyar.</p>
             </div>
           </article>
 
@@ -999,6 +1115,10 @@
               <span class="meta-tag">🎥 061 (12.05.2026), 062 (17.05.2026)</span>
             </div>
             <p>Comparator ile TreeSet sıralama ve HashSet/HashMap karşılaştırması.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>HashSet sırasızdır ve O(1) erişim sunar; TreeSet ise Red-Black Tree kullanarak elemanları sıralı tutar (O(log n)).</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1010,6 +1130,10 @@
               <span class="meta-tag">🎥 063 (24.05.2026 • 00:01:05 & 00:28:41)</span>
             </div>
             <p>Set ile tekilleştirme ve Map (HashMap) anahtar-değer yapısı.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Map arayüzü Collection'dan türemez; anahtar-değer (key-value) çiftleri tutar ve anahtarlar (key) tekil olmak zorundadır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1021,6 +1145,10 @@
               <span class="meta-tag">🎥 064 (02.06.2026), 065 (04.06.2026)</span>
             </div>
             <p>Map.put, TreeMap vs HashMap, Optional ve Javadoc dokümantasyonu.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Javadoc açıklamaları /** ... */ bloklarıyla yazılır ve API kullanıcıları için HTML dokümantasyonu üretir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1032,6 +1160,10 @@
               <span class="meta-tag">🎥 066 (09.06.2026), 067 (16.06.2026)</span>
             </div>
             <p>Stream API temelleri, Predicate, partition ve Concurrent map.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Stream bir veri yapısı değildir; bir kaynaktan gelen veriler üzerinde fonksiyonel boru hattı (pipeline) kurar ve tembel (lazy) çalışır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1043,6 +1175,10 @@
               <span class="meta-tag">🎥 068 (23.06.2026 • 00:50:00 & 01:18:13)</span>
             </div>
             <p>Stream filter, method reference ve Thread kavramına değinme.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>filter ara işlemi (intermediate operation) Predicate alır ve yalnızca koşulu sağlayan elemanları sonraki aşamaya geçirir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1054,6 +1190,10 @@
               <span class="meta-tag">🎥 069 (02.07.2026), 070 (07.07.2026)</span>
             </div>
             <p>IOException, File/Dosya işlemleri, Lambda ve Runnable.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Dosya ve I/O işlemleri dış dünyayla temas ettiği için checked exception (IOException) fırlatır ve kaynakların kapatılması (try-with-resources) gerekir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1065,6 +1205,10 @@
               <span class="meta-tag">🎥 071 (09.07.2026 • 00:01:17 & 00:02:45)</span>
             </div>
             <p>Enum türleri, Factory kalıbı ve gerçek dünya (Spring/DB) örnekleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Java'da enum sabitleri aslında birer sınıf nesnesidir; metot, alan ve private constructor barındırabilirler.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1076,6 +1220,10 @@
               <span class="meta-tag">🎥 072 (14.07.2026), 073 (16.07.2026 • 00:28:18 & 00:49:33)</span>
             </div>
             <p>DTO Builder kalıbı, Singleton, Enum ve Stream pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Singleton kalıbında uygulamada tek bir nesne örneği garanti edilir; Java'da enum tabanlı Singleton Reflection'a karşı en güvenli yoldur.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1087,6 +1235,10 @@
               <span class="meta-tag">🎥 074 (21.07.2026 • 01:14:33), 075 (23.07.2026 • 00:00:30)</span>
             </div>
             <p>java.nio.file ile dizin gezme ve DirectoryStream.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Eski java.io.File yerine Java 7 NIO.2 (Path, Files, DirectoryStream) daha performanslı ve tutarlı dosya/dizin yönetimi sunar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1098,6 +1250,10 @@
               <span class="meta-tag">🎥 076 (30.07.2026 • 00:33:16), 077 (31.07.2026)</span>
             </div>
             <p>Dosya ağacı gezme (walkFileTree) ve Stream ile dosya parse etme.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Files.walkFileTree alt dizinleri özyinelemeli (recursive) gezmek için FileVisitor tasarım kalıbını kullanır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1109,6 +1265,10 @@
               <span class="meta-tag">🎥 078 (04.08.2026), 079 (06.08.2026 • 00:21:43)</span>
             </div>
             <p>FileVisitor arayüzü ve çoklu iş parçacığı (Thread) giriş.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Kendi yardımcı kütüphanelerimizi mvn install ile yerel/uzak depoya kurarak diğer projelerde modüler biçimde tekrar kullanabiliriz.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1120,6 +1280,10 @@
               <span class="meta-tag">🎥 080 (12.08.2026 • 01:15:02), 081 (13.08.2026)</span>
             </div>
             <p>Stream üzerinde MapReduce kalıbı ve Map/Set yoğun pratikler.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>MapReduce kalıbı önce veriyi dönüştürür (map), sonra birleştirip tek bir sonuca indirger (reduce).</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1131,6 +1295,10 @@
               <span class="meta-tag">🎥 082 (20.08.2026), 083 (25.08.2026)</span>
             </div>
             <p>Stream, Function arayüzü ve asenkron Future kavramı.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Future arayüzü başka bir thread'de yürütülen asenkron işlemin gelecekte hazır olacak sonucunu temsil eder.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1142,6 +1310,10 @@
               <span class="meta-tag">🎥 084 (01.09.2026 • 00:29:54), 085 (02.09.2026)</span>
             </div>
             <p>Byte tabanlı dosya okuma (FileInputStream) ve Stream pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Metin dışı ikili (binary) dosyalar byte akışlarıyla (InputStream/OutputStream), metin dosyaları karakter akışlarıyla (Reader/Writer) okunmalıdır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1153,6 +1325,10 @@
               <span class="meta-tag">🎥 086 (07.09.2026), 087 (09.09.2026), 088 (10.09.2026)</span>
             </div>
             <p>Stream sıralama özellikleri, Record ve Spring Boot / Thread güvenliği.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Paralel stream'lerde sıra zorunluluğu (ordered) performansı düşürebilir; sıra önemli değilse unordered() performansı artırır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1164,6 +1340,10 @@
               <span class="meta-tag">🎥 089 (14.09.2026), 090 (16.09.2026 • 01:00:43), 091 (17.09.2026)</span>
             </div>
             <p>Stream flatMap, ConcurrentHashMap, partition ve Callable.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>flatMap iç içe akışları (ör. Stream<List<T>>) tek bir düz Stream<T> haline getirir. Çoklu thread'de HashMap yerine ConcurrentHashMap kullanılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1175,6 +1355,10 @@
               <span class="meta-tag">🎥 092 (21.09.2026)</span>
             </div>
             <p>List/Set/Map, Stream ve IO birleşik uygulamaları.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Files.lines() gibi metotlar Stream döndürür ve altta dosya tanıtıcısı tuttuğu için mutlaka try-with-resources içinde kapatılmalıdır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1186,6 +1370,10 @@
               <span class="meta-tag">🎥 093 (28.09.2026), 094 (29.09.2026), 095 (30.09.2026)</span>
             </div>
             <p>IntStream, metin dosyası ayrıştırma, groupingBy ve Reflection.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Sayısal döngülerde ve toplam/ortalama işlemlerinde boxing maliyeti olmaması için IntStream, LongStream ve DoubleStream kullanılmalıdır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1197,6 +1385,10 @@
               <span class="meta-tag">🎥 096 (06.10.2026 • 00:02:10), 097 (11.10.2026)</span>
             </div>
             <p>Stream verilerini bölme (partitioning) ve flatMap pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>partitioningBy bir Predicate'e göre veriyi true ve false olarak iki gruba bölen özel bir groupingBy biçimidir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1208,6 +1400,10 @@
               <span class="meta-tag">🎥 098 (13.10.2026 • 00:05:24 & 02:47:45)</span>
             </div>
             <p>groupingBy, Network temelleri ve SQL Server/Veritabanı bağlantısı.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Collectors.groupingBy SQL'deki GROUP BY mantığıyla veriyi belirlenen anahtara göre Map<K, List<V>> biçiminde gruplar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1219,6 +1415,10 @@
               <span class="meta-tag">🎥 099 (19.10.2026), 100 (20.10.2026), 101 (22.10.2026)</span>
             </div>
             <p>CSV dosyalarından Stream ile veri işleme, Enum ve Runnable.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Stream terminal işlemi (collect, forEach, count vb.) çağrılana kadar hiçbir ara işlem (map, filter) yürütülmez (lazy evaluation).</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1230,6 +1430,10 @@
               <span class="meta-tag">🎥 102 (27.10.2026 • 00:11:51), 103 (30.10.2026)</span>
             </div>
             <p>İstatistiksel özetleme (summarizing), Future ve Thread eşleme.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>summarizingInt/Double tek bir geçişte count, sum, min, average ve max değerlerinin tamamını hesaplar.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1241,6 +1445,10 @@
               <span class="meta-tag">🎥 104 (09.11.2026), 105 (10.11.2026), 106 (11.11.2026)</span>
             </div>
             <p>Asenkron görevler (Callable/Future), Stream ve StringBuilder pratikleri.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Runnable değer döndürmez ve checked exception fırlatamaz; değer döndüren asenkron görevler için Callable<V> kullanılır.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1252,6 +1460,10 @@
               <span class="meta-tag">🎥 107 (16.11.2026 • 01:06:18 & 01:12:01)</span>
             </div>
             <p>Thread senkronizasyonu (Lock), Callable, Stream ve veritabanı finali.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Paylaşılan değiştirilebilir veriye (shared mutable state) birden fazla thread erişirken yarış durumunu (race condition) önlemek için Lock/senkronizasyon gerekir.</p>
+            </div>
           </article>
 
           <article class="topic-card" data-status="next">
@@ -1263,6 +1475,10 @@
               <span class="meta-tag">🎥 Dosyalar 01–31 (18.03.2026 – 26.11.2026)</span>
             </div>
             <p>File, Path.of, Channel, ByteBuffer, FileInputStream/OutputStream, DataOutputStream.writeUTF, Serialization (26-15-11-2026), Executors, Java 21 Virtual Threads (04-26-11-2026) ve TCP/Server IP-port.</p>
+            <div class="instructor-note">
+              <div class="instructor-note-title">👨‍🏫 Oğuz Hoca Ne Diyor?</div>
+              <p>Java 21 Virtual Threads (sanal iplikler) işletim sistemi thread'ini bloklamadan yüksek eşzamanlılık (throughput) sağlar; NIO Channel/Buffer ise yüksek hızlı I/O sunar.</p>
+            </div>
           </article>
 
         </div>
