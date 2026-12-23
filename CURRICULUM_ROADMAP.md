@@ -93,15 +93,15 @@ Bu dosya OzetNotlar.md (17.335 satır) ve 	ranscripts/ altındaki 138 video tran
   * Ayın Son Günü (Maliyet): TemporalAdjusters.lastDayOfMonth() veya plusMonths(1).minusDays(1) yerine en düşük maliyetli yol today.withDayOfMonth(today.lengthOfMonth()) (veya YearMonth.of(y, m).atEndOfMonth()) şeklindedir.
   * Wrapper Cache & Pass-by-Value: Integer/Long -128..127 aralığını önbelleğe alır, Float/Double almaz; referanslarda içerik için .equals(), metotlarda ise referansın kopyası aktarılır.
 
-### 🔄 13. Hafta: API/Library/Framework Ayrımı & Nested Types (Local Classes)
-* **Kaynak:** 022 (11.11.2025 • 00:40:45 & 00:55:09), 023 (13.11.2025 • 00:26:32)
+### ✅ 13. Hafta: API/Library/Framework Ayrımı & Nested Types (Local Classes)
+* **Kaynak:** NestedTypesTest.java ✅ • 022 (11.11.2025 • 00:40:45 & 00:55:09), 023 (13.11.2025 • 00:26:32)
 * **Özet:** IoC kavramı, Enum ile tasarım iyileştirme, Top-level vs Nested Types, Local Classes ve Effectively Final.
   * Library vs Framework (IoC): Framework yalnızca karmaşıklığı gizlemez, kod akışını ele geçirir (Inversion of Control) ve yeri geldiğinde programcının kodunu çağırır (Spring, Android, Qt).
   * Fighter & Enum Tasarımı: Yeni yetenek eklendiğinde abilityTotal() ve abilityAverage() metotlarının değişmemesi için değerler dizide, indeksler sınıf içi private enum ABILITY içinde tutulur.
   * Local Classes & Bytecode: Hiçbir UDT içinde bildirilmeyen sınıflara top-level class denir. Blok içi local class'lar derleyicide Application.class, Application.class diye isimlendirilir ve static metotlara sahip olabilir.
   * Capture & Effectively Final: Yerel sınıfın dış blok değişkenini/parametresini kullanmasına capture denir (derleyici arka planda private final alan + ctor parametresi üretir). Yakalanan değişken effectively final olmalıdır (Java 8 öncesi final zorunluydu).
 
-### ⬜ 14. Hafta: Nested/Inner Classes & Builder Pattern (Memory Leak Tuzağı)
+### 🔄 14. Hafta: Nested/Inner Classes & Builder Pattern (Memory Leak Tuzağı)
 * **Kaynak:** 024 (18.11.2025 • 01:02:37), 025 (20.11.2025 • 00:42:24)
 * **Özet:** Static nested name lookup, Fluent Builder Pattern, Inner class (a.new B()) ve Memory Leak.
   * Static Nested & Name Lookup: static iç sınıfta niteliksiz isim aramada dış sınıfla aynı isimde metot varsa (A.bar() ve A.B.bar()) içteki bar() çağrısı kendini çağırarak recursion oluşturur; dış sınıftaki için A.bar() gerekir. Nested sınıflar dış sınıfın private üyelerine erişebilir.
