@@ -18,8 +18,8 @@ Bu dosya OzetNotlar.md (17.335 satır) ve 	ranscripts/ altındaki 138 video tran
   * JUnit ve Temel Test Terimleri: Otomatik test araçları tekrarlı şablon kodları ortadan kaldırıp programcıyı senaryolara odaklar. Temel terimler: setup (test öncesi hazırlık), teardown (test sonrası temizlik), input (girdi), expected (beklenen çıktı) ve actual (elde edilen gerçek çıktı).
   * Verification & Validation (V&V) Ayrımı: Verification yazılmış olan kodun teknik olarak doğru çalışması, Validation ise kodun doğru işi (müşteri gereksinimini/amacı) yapması anlamına gelir.
 
-### 🔄 3. Hafta: Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime)
-* **Kaynak:** TimeMeasurementTest.java ✅ • 005 (26.08.2025), 006 (28.08.2025 • 02:13:31)
+### ✅ 3. Hafta: Java 10 var Değişkenler & Kod Çalışma Süresi (System.nanoTime)
+* **Kaynak:** VarTypeInferenceTest.java, TimeMeasurementTest.java ✅ • 005 (26.08.2025), 006 (28.08.2025 • 02:13:31)
 * **Özet:** Contextual keyword var (type inference) kuralları ve System.nanoTime ile hassas süre ölçümü.
   * var ve Contextual Keyword Kavramı: Java 10 ile dile sonradan eklendiği için geriye dönük uyumluluk amacıyla contextual keyword (bağlamsal anahtar sözcük) olarak tasarlanmıştır; kullanıldığı bağlama göre anahtar sözcük veya değişken adı olabilir. Yalnızca yerel değişkenlerde, döngülerde ve Java 11+ ile lambda ifadelerinde kullanılabilir; sınıf veri elemanı, metot parametresi veya geri dönüş türü olamaz.
   * Type Inference (Tür Çıkarımı) & Kesin Yasaklar: Derleyici ilk değer atama ifadesinin türüne bakarak değişkenin türünü derleme zamanında sabitler (çalışma zamanında asla değişmez). (1) İlk değer verilmeden var a; a = 10; şeklinde bildirilemez, (2) Virgülle ayrılarak var a = 10, b = 20; biçiminde tek deyimde birden fazla var bildirilemez.
